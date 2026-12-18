@@ -8,16 +8,23 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f3f5fa;color:#172442}
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:#101e3c}
+.login-box{background:white;padding:30px;border-radius:18px;width:100%;max-width:390px}
+.login-box h2{text-align:center;color:#172c53}
+.login-box p{text-align:center;color:#7d899f;margin:12px 0 20px}
+.login-box input{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
+.login-box button{width:100%;padding:14px;background:#1d3c70;color:white;border:0;border-radius:8px;margin-top:12px;font-weight:bold}
+#loginError{color:#c0392b;font-size:13px;line-height:1.5}
 .container{display:flex;min-height:100vh}
 .sidebar{width:230px;background:#101e3c;color:white;padding:25px 15px}
 .logo{font-size:21px;font-weight:bold;margin-bottom:35px;color:#e6bd68}
 .nav a{display:block;color:#dce5f5;text-decoration:none;padding:14px;border-radius:9px;margin:5px 0}
-.nav a:first-child,.nav a:hover{background:#294878;color:white}
+.nav a:hover{background:#294878;color:white}
 .main{flex:1;padding:28px;min-width:0}
-.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:10px}
 .header h1{font-size:25px}
 .welcome{background:linear-gradient(120deg,#14274e,#315b9a);color:white;padding:30px;border-radius:18px;margin-bottom:24px}
-.welcome h2{font-size:25px;margin-bottom:12px}
+.welcome h2{margin-bottom:12px}
 .welcome p{line-height:1.7;color:#e0e9f7}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}
 .card,.panel{background:white;padding:22px;border-radius:14px;box-shadow:0 4px 18px #18294b0c}
@@ -29,34 +36,50 @@ body{font-family:Arial,sans-serif;background:#f3f5fa;color:#172442}
 .line{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #edf0f5;font-size:14px;gap:10px}
 .muted{color:#7d899f;font-size:13px;line-height:1.6}
 footer{text-align:center;color:#8791a4;padding:25px;font-size:12px}
+#logoutBtn{padding:10px 15px;background:#b33b3b;color:white;border:0;border-radius:8px}
 @media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.sidebar{width:190px}}
 @media(max-width:580px){.container{display:block}.sidebar{width:100%;padding:18px}.logo{margin-bottom:15px}.nav{display:flex;overflow-x:auto}.nav a{white-space:nowrap;padding:10px}.main{padding:16px}.cards{gap:10px}.card{padding:15px}.card h2{font-size:19px}.panels{grid-template-columns:1fr}.welcome{padding:22px}}
 </style>
 </head>
 <body>
-<div class="container">
+
+<div id="loginScreen">
+ <div class="login-box">
+  <h2>ONLINE COMMITTEE</h2>
+  <p>Secure Member Login</p>
+  <input id="loginEmail" type="email" placeholder="Email Address">
+  <input id="loginPassword" type="password" placeholder="Password">
+  <button id="loginBtn">LOGIN</button>
+  <p id="loginError"></p>
+ </div>
+</div>
+
+<div class="container" id="app" style="display:none">
 <aside class="sidebar">
 <div class="logo">ONLINE COMMITTEE</div>
 <nav class="nav">
-<a href="#dashboard">▦ Dashboard</a>
-<a href="#account">♙ My Account</a>
-<a href="#payments">▤ Payment History</a>
-<a href="#committee">◷ Committee Record</a>
-<a href="#winner">★ Winner Details</a>
-<a href="#messages">✉ Messages</a>
-<a href="#settings">⚙ Settings</a>
+<a href="#dashboard">Dashboard</a>
+<a href="#account">My Account</a>
+<a href="#payments">Payment History</a>
+<a href="#committee">Committee Record</a>
+<a href="#winner">Winner Details</a>
+<a href="#messages">Messages</a>
+<a href="#settings">Settings</a>
 </nav>
 </aside>
 
 <main class="main" id="dashboard">
 <header class="header">
-<div><h1>Dashboard</h1><p class="muted">Welcome to your financial portal</p></div>
-<strong>ADMIN PORTAL</strong>
+<div>
+<h1>Dashboard</h1>
+<p class="muted" id="userRole">Welcome</p>
+</div>
+<button id="logoutBtn">Logout</button>
 </header>
 
 <section class="welcome">
 <h2>Welcome to Online Committee!</h2>
-<p>Manage your committee, monthly contributions and member records with a clean and modern dashboard.</p>
+<p>Manage your committee, monthly contributions and member records.</p>
 </section>
 
 <section class="cards">
@@ -73,41 +96,131 @@ footer{text-align:center;color:#8791a4;padding:25px;font-size:12px}
 <div class="line"><span>Monthly Contribution</span><strong>Rs. 1,500</strong></div>
 <div class="line"><span>Monthly Fund</span><strong>Rs. 28,500</strong></div>
 <div class="line"><span>Total Duration</span><strong>19 Months</strong></div>
-<p class="muted" style="margin-top:16px">Live progress will appear after database integration.</p>
 </div>
-
 <div class="panel" id="winner">
 <h3>Winner Details</h3>
 <div class="line"><span>Current Winner</span><strong>Not Assigned</strong></div>
 <div class="line"><span>Prize Amount</span><strong>Rs. 28,500</strong></div>
 <div class="line"><span>Payment Status</span><strong>Pending Record</strong></div>
 </div>
-
 <div class="panel" id="account">
 <h3>My Account</h3>
-<div class="line"><span>Member ID</span><strong>Not Connected</strong></div>
-<div class="line"><span>Account Status</span><strong>Demo</strong></div>
+<div class="line"><span>Email</span><strong id="accountEmail">-</strong></div>
+<div class="line"><span>Role</span><strong id="accountRole">-</strong></div>
 </div>
-
 <div class="panel" id="payments">
 <h3>Payment History</h3>
 <div class="line"><span>Monthly Payment</span><strong>Rs. 1,500</strong></div>
 <div class="line"><span>Payment Records</span><strong>Not Connected</strong></div>
 </div>
-
 <div class="panel" id="messages">
 <h3>Messages</h3>
-<p class="muted">Private member messaging will be added after secure database integration.</p>
+<p class="muted">Messages will be added after database integration.</p>
 </div>
-
 <div class="panel" id="settings">
 <h3>Settings</h3>
-<p class="muted">Account settings will be available in a future update.</p>
+<p class="muted">Account settings.</p>
 </div>
 </section>
 <footer>© 2026 Online Committee. All Rights Reserved.</footer>
 </main>
-</div> 
-  <!-- Firebase code will go here -->
-</body> 
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut,
+ setPersistence,
+ browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {
+ getFirestore,
+ doc,
+ getDoc
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyARQTqaZFgFeBYWk1FrlCY2GU6MGoSh37A",
+ authDomain: "hk--online-committee-67ba9.firebaseapp.com",
+ projectId: "hk--online-committee-67ba9",
+ storageBucket: "hk--online-committee-67ba9.firebasestorage.app",
+ messagingSenderId: "988779090688",
+ appId: "1:988779090688:web:282bc7fdf30da31358d9e5",
+ measurementId: "G-BY5VCNEMB6"
+};
+
+const appFirebase = initializeApp(firebaseConfig);
+const auth = getAuth(appFirebase);
+const db = getFirestore(appFirebase);
+
+const loginScreen = document.getElementById("loginScreen");
+const appScreen = document.getElementById("app");
+const errorBox = document.getElementById("loginError");
+
+document.getElementById("loginBtn").addEventListener("click", async () => {
+ errorBox.textContent = "";
+ const email = document.getElementById("loginEmail").value.trim();
+ const password = document.getElementById("loginPassword").value;
+
+ if (!email || !password) {
+  errorBox.textContent = "Please enter email and password.";
+  return;
+ }
+
+ try {
+  await setPersistence(auth, browserLocalPersistence);
+  await signInWithEmailAndPassword(auth, email, password);
+ } catch (error) {
+  errorBox.textContent = "Login failed: " + error.message;
+ }
+});
+
+onAuthStateChanged(auth, async (user) => {
+ if (!user) {
+  loginScreen.style.display = "flex";
+  appScreen.style.display = "none";
+  return;
+ }
+
+ try {
+  const memberRef = doc(db, "members", user.uid);
+  const memberSnap = await getDoc(memberRef);
+
+  if (!memberSnap.exists() || memberSnap.data().active !== true) {
+   await signOut(auth);
+   errorBox.textContent = "Account record not found or inactive. Contact admin.";
+   return;
+  }
+
+  const member = memberSnap.data();
+  const role = member.role;
+
+  if (role !== "admin" && role !== "member") {
+   await signOut(auth);
+   errorBox.textContent = "Account role is not valid.";
+   return;
+  }
+
+  loginScreen.style.display = "none";
+  appScreen.style.display = "flex";
+  document.getElementById("userRole").textContent =
+   role === "admin" ? "ADMIN PORTAL" : "MEMBER PORTAL";
+  document.getElementById("accountEmail").textContent = user.email || "-";
+  document.getElementById("accountRole").textContent = role.toUpperCase();
+
+ } catch (error) {
+  loginScreen.style.display = "flex";
+  appScreen.style.display = "none";
+  errorBox.textContent = "Database access error. Check Firestore Security Rules.";
+ }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+ await signOut(auth);
+});
+</script>
+</body>
 </html>
