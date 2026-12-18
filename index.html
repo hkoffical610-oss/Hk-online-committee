@@ -5,129 +5,460 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HK Committee</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f3f5fa;color:#172442}
-#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:#101e3c}
-.login-box{background:white;padding:30px;border-radius:18px;width:100%;max-width:390px}
-.login-box h2{text-align:center;color:#172c53}
-.login-box p{text-align:center;color:#7d899f;margin:12px 0 20px}
-.login-box input{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:8px}
-.login-box button{width:100%;padding:14px;background:#1d3c70;color:white;border:0;border-radius:8px;margin-top:12px;font-weight:bold}
-#loginError{color:#c0392b;font-size:13px;line-height:1.5}
-.container{display:flex;min-height:100vh}
-.sidebar{width:230px;background:#101e3c;color:white;padding:25px 15px}
-.logo{font-size:21px;font-weight:bold;margin-bottom:35px;color:#e6bd68}
-.nav a{display:block;color:#dce5f5;text-decoration:none;padding:14px;border-radius:9px;margin:5px 0}
-.nav a:hover{background:#294878;color:white}
-.main{flex:1;padding:28px;min-width:0}
-.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:10px}
-.header h1{font-size:25px}
-.welcome{background:linear-gradient(120deg,#14274e,#315b9a);color:white;padding:30px;border-radius:18px;margin-bottom:24px}
-.welcome h2{margin-bottom:12px}
-.welcome p{line-height:1.7;color:#e0e9f7}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}
-.card,.panel{background:white;padding:22px;border-radius:14px;box-shadow:0 4px 18px #18294b0c}
-.card small{color:#7d899f}
-.card h2{font-size:23px;margin-top:12px;color:#172c53}
-.icon{font-size:24px;color:#c69b48;margin-bottom:12px}
-.panels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.panel h3{margin-bottom:18px}
-.line{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #edf0f5;font-size:14px;gap:10px}
-.muted{color:#7d899f;font-size:13px;line-height:1.6}
-footer{text-align:center;color:#8791a4;padding:25px;font-size:12px}
-#logoutBtn{padding:10px 15px;background:#b33b3b;color:white;border:0;border-radius:8px}
-@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.sidebar{width:190px}}
-@media(max-width:580px){.container{display:block}.sidebar{width:100%;padding:18px}.logo{margin-bottom:15px}.nav{display:flex;overflow-x:auto}.nav a{white-space:nowrap;padding:10px}.main{padding:16px}.cards{gap:10px}.card{padding:15px}.card h2{font-size:19px}.panels{grid-template-columns:1fr}.welcome{padding:22px}}
+body{
+ font-family:Arial,sans-serif;
+ background:#f3f5fa;
+ color:#172442;
+}
+#loginScreen{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:#101e3c;
+}
+.login-box{
+ background:white;
+ padding:30px;
+ border-radius:18px;
+ width:100%;
+ max-width:390px;
+ box-shadow:0 10px 35px #0002;
+}
+.login-box h2{
+ text-align:center;
+ color:#172c53;
+}
+.login-box p{
+ text-align:center;
+ color:#7d899f;
+ margin:12px 0 20px;
+}
+.login-box input{
+ width:100%;
+ padding:14px;
+ margin:8px 0;
+ border:1px solid #ddd;
+ border-radius:8px;
+ font-size:15px;
+}
+button{
+ cursor:pointer;
+}
+.login-box button{
+ width:100%;
+ padding:14px;
+ background:#1d3c70;
+ color:white;
+ border:0;
+ border-radius:8px;
+ margin-top:12px;
+ font-weight:bold;
+}
+.login-box button:disabled{
+ opacity:.6;
+ cursor:wait;
+}
+#loginError{
+ color:#c0392b;
+ font-size:13px;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+}
+.container{
+ display:flex;
+ min-height:100vh;
+}
+.sidebar{
+ width:230px;
+ background:#101e3c;
+ color:white;
+ padding:25px 15px;
+ flex-shrink:0;
+}
+.logo{
+ font-size:21px;
+ font-weight:bold;
+ margin-bottom:35px;
+ color:#e6bd68;
+}
+.nav a{
+ display:block;
+ color:#dce5f5;
+ text-decoration:none;
+ padding:14px;
+ border-radius:9px;
+ margin:5px 0;
+}
+.nav a:hover{
+ background:#294878;
+ color:white;
+}
+.main{
+ flex:1;
+ padding:28px;
+ min-width:0;
+}
+.header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:25px;
+ gap:10px;
+}
+.header h1{
+ font-size:25px;
+}
+.welcome{
+ background:linear-gradient(120deg,#14274e,#315b9a);
+ color:white;
+ padding:30px;
+ border-radius:18px;
+ margin-bottom:24px;
+}
+.welcome h2{
+ margin-bottom:12px;
+}
+.welcome p{
+ line-height:1.7;
+ color:#e0e9f7;
+}
+.cards{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:15px;
+ margin-bottom:22px;
+}
+.card,.panel{
+ background:white;
+ padding:22px;
+ border-radius:14px;
+ box-shadow:0 4px 18px #18294b0c;
+}
+.card small{
+ color:#7d899f;
+}
+.card h2{
+ font-size:22px;
+ margin-top:12px;
+ color:#172c53;
+}
+.icon{
+ font-size:24px;
+ color:#c69b48;
+ margin-bottom:12px;
+}
+.panels{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
+}
+.panel h3{
+ margin-bottom:18px;
+}
+.line{
+ display:flex;
+ justify-content:space-between;
+ padding:13px 0;
+ border-bottom:1px solid #edf0f5;
+ font-size:14px;
+ gap:10px;
+}
+.muted{
+ color:#7d899f;
+ font-size:13px;
+ line-height:1.6;
+}
+.notice{
+ background:#fff7e6;
+ border:1px solid #f0dba8;
+ color:#775719;
+ border-radius:10px;
+ padding:14px;
+ margin-bottom:20px;
+ font-size:13px;
+ line-height:1.6;
+}
+footer{
+ text-align:center;
+ color:#8791a4;
+ padding:25px;
+ font-size:12px;
+}
+#logoutBtn{
+ padding:10px 15px;
+ background:#b33b3b;
+ color:white;
+ border:0;
+ border-radius:8px;
+}
+#loading{
+ color:#7d899f;
+ font-size:13px;
+ text-align:center;
+ margin-top:12px;
+}
+@media(max-width:900px){
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .sidebar{width:190px}
+}
+@media(max-width:580px){
+ .container{display:block}
+ .sidebar{width:100%;padding:18px}
+ .logo{margin-bottom:15px}
+ .nav{display:flex;overflow-x:auto}
+ .nav a{white-space:nowrap;padding:10px}
+ .main{padding:16px}
+ .cards{gap:10px}
+ .card{padding:15px}
+ .card h2{font-size:18px}
+ .panels{grid-template-columns:1fr}
+ .welcome{padding:22px}
+ .header h1{font-size:21px}
+}
 </style>
 </head>
+
 <body>
 
+<!-- LOGIN -->
 <div id="loginScreen">
  <div class="login-box">
   <h2>HK COMMITTEE</h2>
   <p>Secure Member Login</p>
-  <input id="loginEmail" type="email" placeholder="Email Address">
-  <input id="loginPassword" type="password" placeholder="Password">
-  <button id="loginBtn">LOGIN</button>
+
+  <form id="loginForm">
+   <input
+    id="loginEmail"
+    type="email"
+    placeholder="Email Address"
+    autocomplete="username"
+    required
+   >
+
+   <input
+    id="loginPassword"
+    type="password"
+    placeholder="Password"
+    autocomplete="current-password"
+    required
+   >
+
+   <button id="loginBtn" type="submit">LOGIN</button>
+  </form>
+
   <p id="loginError"></p>
+  <p id="loading"></p>
  </div>
 </div>
 
+<!-- MAIN APP -->
 <div class="container" id="app" style="display:none">
-<aside class="sidebar">
-<div class="logo">HK COMMITTEE</div>
-<nav class="nav">
-<a href="#dashboard">Dashboard</a>
-<a href="#account">My Account</a>
-<a href="#payments">Payment History</a>
-<a href="#committee">Committee Record</a>
-<a href="#winner">Winner Details</a>
-<a href="#messages">Messages</a>
-<a href="#settings">Settings</a>
-</nav>
-</aside>
 
-<main class="main" id="dashboard">
-<header class="header">
-<div>
-<h1>Dashboard</h1>
-<p class="muted" id="userRole">Welcome</p>
-</div>
-<button id="logoutBtn">Logout</button>
-</header>
+ <aside class="sidebar">
+  <div class="logo">HK COMMITTEE</div>
 
-<section class="welcome">
-<h2>Welcome to HK Committee!</h2>
-<p>Manage your committee, monthly contributions and member records.</p>
-</section>
+  <nav class="nav">
+   <a href="#dashboard">Dashboard</a>
+   <a href="#account">My Account</a>
+   <a href="#payments">Payment History</a>
+   <a href="#committee">Committee Record</a>
+   <a href="#winner">Winner Details</a>
+   <a href="#messages">Messages</a>
+   <a href="#settings">Settings</a>
+  </nav>
+ </aside>
 
-<section class="cards">
-<div class="card"><div class="icon">♙</div><small>Total Members</small><h2>19</h2></div>
-<div class="card"><div class="icon">₹</div><small>Monthly Contribution</small><h2>Rs. 1,500</h2></div>
-<div class="card"><div class="icon">▤</div><small>Monthly Collection</small><h2>Rs. 28,500</h2></div>
-<div class="card"><div class="icon">★</div><small>Duration</small><h2>19 Months</h2></div>
-</section>
+ <main class="main" id="dashboard">
 
-<section class="panels">
-<div class="panel" id="committee">
-<h3>Committee Overview</h3>
-<div class="line"><span>Total Members</span><strong>19</strong></div>
-<div class="line"><span>Monthly Contribution</span><strong>Rs. 1,500</strong></div>
-<div class="line"><span>Monthly Fund</span><strong>Rs. 28,500</strong></div>
-<div class="line"><span>Total Duration</span><strong>19 Months</strong></div>
-</div>
-<div class="panel" id="winner">
-<h3>Winner Details</h3>
-<div class="line"><span>Current Winner</span><strong>Not Assigned</strong></div>
-<div class="line"><span>Prize Amount</span><strong>Rs. 28,500</strong></div>
-<div class="line"><span>Payment Status</span><strong>Pending Record</strong></div>
-</div>
-<div class="panel" id="account">
-<h3>My Account</h3>
-<div class="line"><span>Email</span><strong id="accountEmail">-</strong></div>
-<div class="line"><span>Role</span><strong id="accountRole">-</strong></div>
-</div>
-<div class="panel" id="payments">
-<h3>Payment History</h3>
-<div class="line"><span>Monthly Payment</span><strong>Rs. 1,500</strong></div>
-<div class="line"><span>Payment Records</span><strong>Not Connected</strong></div>
-</div>
-<div class="panel" id="messages">
-<h3>Messages</h3>
-<p class="muted">Messages will be added after database integration.</p>
-</div>
-<div class="panel" id="settings">
-<h3>Settings</h3>
-<p class="muted">Account settings.</p>
-</div>
-</section>
-<footer>© 2026 HK Committee. All Rights Reserved.</footer>
-</main>
+  <header class="header">
+   <div>
+    <h1>Dashboard</h1>
+    <p class="muted" id="userRole">Welcome</p>
+   </div>
+   <button id="logoutBtn">Logout</button>
+  </header>
+
+  <section class="welcome">
+   <h2>Welcome to HK Committee!</h2>
+   <p>
+    Manage your committee, monthly contributions
+    and member records.
+   </p>
+  </section>
+
+  <div class="notice">
+   Committee progress and payment history will show
+   actual figures after the committee records are connected.
+  </div>
+
+  <section class="cards">
+
+   <div class="card">
+    <div class="icon">♙</div>
+    <small>Total Members</small>
+    <h2>19</h2>
+   </div>
+
+   <div class="card">
+    <div class="icon">₹</div>
+    <small>Monthly Contribution</small>
+    <h2>Rs. 1,500</h2>
+   </div>
+
+   <div class="card">
+    <div class="icon">▤</div>
+    <small>Monthly Collection</small>
+    <h2>Rs. 28,500</h2>
+   </div>
+
+   <div class="card">
+    <div class="icon">★</div>
+    <small>Total Duration</small>
+    <h2>19 Months</h2>
+   </div>
+
+   <div class="card">
+    <div class="icon">✓</div>
+    <small>Completed Committees</small>
+    <h2>Not Connected</h2>
+   </div>
+
+   <div class="card">
+    <div class="icon">⌛</div>
+    <small>Remaining Committees</small>
+    <h2>Not Connected</h2>
+   </div>
+
+   <div class="card">
+    <div class="icon">#</div>
+    <small>Current Committee</small>
+    <h2>Not Assigned</h2>
+   </div>
+
+   <div class="card">
+    <div class="icon">💰</div>
+    <small>Current Winner</small>
+    <h2>Not Assigned</h2>
+   </div>
+
+  </section>
+
+  <section class="panels">
+
+   <div class="panel" id="committee">
+    <h3>Committee Overview</h3>
+
+    <div class="line">
+     <span>Total Members</span>
+     <strong>19</strong>
+    </div>
+
+    <div class="line">
+     <span>Monthly Contribution</span>
+     <strong>Rs. 1,500</strong>
+    </div>
+
+    <div class="line">
+     <span>Monthly Fund</span>
+     <strong>Rs. 28,500</strong>
+    </div>
+
+    <div class="line">
+     <span>Total Duration</span>
+     <strong>19 Months</strong>
+    </div>
+
+    <div class="line">
+     <span>Committee Progress</span>
+     <strong>Awaiting Records</strong>
+    </div>
+   </div>
+
+   <div class="panel" id="winner">
+    <h3>Winner Details</h3>
+
+    <div class="line">
+     <span>Current Winner</span>
+     <strong>Not Assigned</strong>
+    </div>
+
+    <div class="line">
+     <span>Prize Amount</span>
+     <strong>Rs. 28,500</strong>
+    </div>
+
+    <div class="line">
+     <span>Payment Status</span>
+     <strong>Not Connected</strong>
+    </div>
+   </div>
+
+   <div class="panel" id="account">
+    <h3>My Account</h3>
+
+    <div class="line">
+     <span>Email</span>
+     <strong id="accountEmail">-</strong>
+    </div>
+
+    <div class="line">
+     <span>Role</span>
+     <strong id="accountRole">-</strong>
+    </div>
+
+    <div class="line">
+     <span>Account Status</span>
+     <strong>Active</strong>
+    </div>
+   </div>
+
+   <div class="panel" id="payments">
+    <h3>Payment History</h3>
+
+    <div class="line">
+     <span>Monthly Payment</span>
+     <strong>Rs. 1,500</strong>
+    </div>
+
+    <div class="line">
+     <span>Payment Records</span>
+     <strong>Not Connected</strong>
+    </div>
+   </div>
+
+   <div class="panel" id="messages">
+    <h3>Messages</h3>
+    <p class="muted">
+     Messages will appear here after database integration.
+    </p>
+   </div>
+
+   <div class="panel" id="settings">
+    <h3>Settings</h3>
+    <p class="muted">
+     Account settings will be added in the next stage.
+    </p>
+   </div>
+
+  </section>
+
+  <footer>
+   © 2026 HK Committee. All Rights Reserved.
+  </footer>
+
+ </main>
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
 import {
  getAuth,
  signInWithEmailAndPassword,
@@ -136,11 +467,15 @@ import {
  setPersistence,
  browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
 import {
  getFirestore,
  doc,
  getDoc
 } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+
+/* FIREBASE CONFIGURATION */
 
 const firebaseConfig = {
  apiKey: "AIzaSyARQTqaZFgFeBYWk1FrlCY2GU6MGoSh37A",
@@ -152,75 +487,190 @@ const firebaseConfig = {
  measurementId: "G-BY5VCNEMB6"
 };
 
-const appFirebase = initializeApp(firebaseConfig);
-const auth = getAuth(appFirebase);
-const db = getFirestore(appFirebase);
+
+/* INITIALIZE FIREBASE */
+
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+
+
+/* HTML ELEMENTS */
 
 const loginScreen = document.getElementById("loginScreen");
 const appScreen = document.getElementById("app");
 const errorBox = document.getElementById("loginError");
+const loadingBox = document.getElementById("loading");
+const loginBtn = document.getElementById("loginBtn");
 
-document.getElementById("loginBtn").addEventListener("click", async () => {
+
+/* SHOW ERROR */
+
+function showError(message){
+ errorBox.textContent = message;
+ loadingBox.textContent = "";
+ loginBtn.disabled = false;
+}
+
+
+/* LOGIN */
+
+document.getElementById("loginForm")
+.addEventListener("submit", async (event) => {
+
+ event.preventDefault();
+
  errorBox.textContent = "";
- const email = document.getElementById("loginEmail").value.trim();
- const password = document.getElementById("loginPassword").value;
+ loadingBox.textContent = "";
 
- if (!email || !password) {
-  errorBox.textContent = "Please enter email and password.";
+ const email =
+ document.getElementById("loginEmail").value.trim();
+
+ const password =
+ document.getElementById("loginPassword").value;
+
+ if(!email || !password){
+  showError("Please enter email and password.");
   return;
  }
 
- try {
+ loginBtn.disabled = true;
+ loadingBox.textContent = "Please wait...";
+
+ try{
+
   await setPersistence(auth, browserLocalPersistence);
-  await signInWithEmailAndPassword(auth, email, password);
- } catch (error) {
-  errorBox.textContent = "Login failed: " + error.message;
+
+  await signInWithEmailAndPassword(
+   auth,
+   email,
+   password
+  );
+
+  loadingBox.textContent = "Login successful. Loading account...";
+
+ }catch(error){
+
+  console.error("Login Error:",error);
+
+  showError(
+   "Error: " + error.code + " - " + error.message
+  );
+
  }
+
 });
 
+
+/* CHECK USER LOGIN AND MEMBER RECORD */
+
 onAuthStateChanged(auth, async (user) => {
- if (!user) {
+
+ if(!user){
+
   loginScreen.style.display = "flex";
   appScreen.style.display = "none";
+
+  loginBtn.disabled = false;
+  loadingBox.textContent = "";
+
   return;
  }
 
- try {
-  const memberRef = doc(db, "members", user.uid);
+ loadingBox.textContent = "Checking member account...";
+
+ try{
+
+  const memberRef = doc(db,"members",user.uid);
+
   const memberSnap = await getDoc(memberRef);
 
-  if (!memberSnap.exists() || memberSnap.data().active !== true) {
+  if(!memberSnap.exists()){
+
    await signOut(auth);
-   errorBox.textContent = "Account record not found or inactive. Contact admin.";
+
+   showError(
+    "Member record not found. Contact administrator."
+   );
+
    return;
   }
 
   const member = memberSnap.data();
-  const role = member.role;
 
-  if (role !== "admin" && role !== "member") {
+  if(member.active !== true){
+
    await signOut(auth);
-   errorBox.textContent = "Account role is not valid.";
+
+   showError(
+    "Your account is inactive. Contact administrator."
+   );
+
    return;
   }
 
-  loginScreen.style.display = "none";
-  appScreen.style.display = "flex";
+  const role = member.role;
+
+  if(role !== "admin" && role !== "member"){
+
+   await signOut(auth);
+
+   showError(
+    "Invalid account role. Contact administrator."
+   );
+
+   return;
+  }
+
   document.getElementById("userRole").textContent =
    role === "admin" ? "ADMIN PORTAL" : "MEMBER PORTAL";
-  document.getElementById("accountEmail").textContent = user.email || "-";
-  document.getElementById("accountRole").textContent = role.toUpperCase();
 
- } catch (error) {
+  document.getElementById("accountEmail").textContent =
+   user.email || "-";
+
+  document.getElementById("accountRole").textContent =
+   role.toUpperCase();
+
+  loginScreen.style.display = "none";
+  appScreen.style.display = "flex";
+
+  loadingBox.textContent = "";
+
+ }catch(error){
+
+  console.error("Database Error:",error);
+
   loginScreen.style.display = "flex";
   appScreen.style.display = "none";
-  errorBox.textContent = "Database access error. Check Firestore Security Rules.";
+
+  showError(
+   "Database Error: " + error.code + " - " + error.message
+  );
+
  }
+
 });
 
-document.getElementById("logoutBtn").addEventListener("click", async () => {
- await signOut(auth);
+
+/* LOGOUT */
+
+document.getElementById("logoutBtn")
+.addEventListener("click", async () => {
+
+ try{
+
+  await signOut(auth);
+
+ }catch(error){
+
+  console.error("Logout Error:",error);
+  alert("Logout failed: " + error.message);
+
+ }
+
 });
+
 </script>
+
 </body>
 </html>
