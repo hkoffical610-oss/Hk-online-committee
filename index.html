@@ -469,6 +469,42 @@ body{background:white}
 }
 
 
+
+/* Enhanced member and monthly payment tools */
+.enhanced-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.enhanced-form label{display:block;font-size:13px;font-weight:700;color:#30425f;margin-bottom:5px}
+.enhanced-form input,.enhanced-form select,.enhanced-form textarea{width:100%;padding:12px;border:1px solid #d7dfec;border-radius:10px;background:#fbfcff;color:#102448}
+.enhanced-form .wide{grid-column:1/-1}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.form-actions button{flex:1;min-width:120px}
+.member-payment-line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;padding:10px;border-radius:12px;background:#f4f7fc}
+.status-paid{background:#e4f7ed;color:#087443}
+.status-unpaid{background:#fff0ef;color:#b42332}
+.status-pending{background:#fff6df;color:#875900}
+.mini-action{border:0;border-radius:8px;padding:9px 12px;font-weight:700;background:#061b3d;color:#fff}
+.mini-action.alt{background:#e8edf6;color:#102448}
+.member-extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px;color:#5c6b83;font-size:13px}
+.form-hint{font-size:12px;color:#71809a;margin-top:5px}
+@media(max-width:480px){.enhanced-form,.member-extra{grid-template-columns:1fr}.enhanced-form .wide{grid-column:auto}}
+
+
+.profile-hero{background:linear-gradient(125deg,#061b3d,#0b3972);color:#fff;padding:16px;border-radius:14px;margin:10px 0}
+.profile-hero h2{font-size:20px;margin-bottom:5px}.profile-hero p{opacity:.9;font-size:13px}
+.profile-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.profile-tabs button{padding:11px 8px;border:1px solid #dce3ef;background:#f5f7fb;border-radius:10px;color:#102448;font-weight:700}
+.profile-section{border:1px solid #e0e6f0;border-radius:12px;padding:12px;margin:10px 0;background:#fff}
+.profile-section h4{color:#0b3972;margin-bottom:9px}
+.profile-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.profile-kv div{background:#f5f7fb;border-radius:9px;padding:9px;min-width:0}
+.profile-kv small{display:block;color:#71809a;font-size:11px;margin-bottom:4px}
+.profile-kv b{font-size:13px;overflow-wrap:anywhere}
+.profile-record{padding:10px;border:1px solid #e2e8f2;border-radius:10px;margin:7px 0}
+.profile-record button{margin-top:8px}
+.profile-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.profile-actions button{flex:1;min-width:110px}
+.paid-pill{display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:800;background:#e3f8ed;color:#087443}
+.unpaid-pill{display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:800;background:#fff0ef;color:#b42332}
+
 </style>
 </head>
 <body>
@@ -580,6 +616,8 @@ body{background:white}
 <span>View All →</span>
 </div>
 <div class="quick-grid">
+<button class="quick" onclick="showPage('editing')">
+<span>✏️</span>Editing Center</button>
 <button class="quick" onclick="showPage('members')">
 <span>👥</span>Member Profiles</button>
 <button class="quick" onclick="showPage('payments')">
@@ -610,6 +648,13 @@ body{background:white}
 <div class="activity">No recent activity yet.</div>
 </div>
 </div>
+</section>
+<section id="editing" class="page">
+<div class="page-title"><h2>✏️ Editing Center</h2><button class="action" onclick="memberForm()">+ Add Member</button></div>
+<div class="notice">یہاں تمام ممبرز کے نمبر، ادائیگی، کمیٹی کی باری اور ہر مہینے کا ریکارڈ ایک جگہ سے دیکھیں اور ایڈٹ کریں۔</div>
+<div class="panel"><div class="section-head"><h3>👥 تمام ممبرز</h3><span id="editingMemberCount">0 Members</span></div><input class="search" id="editingMemberSearch" placeholder="ممبر کا نام یا نمبر تلاش کریں" oninput="renderEditingMembers()"><div id="editingMemberList"></div></div>
+<div class="panel"><div class="section-head"><h3>🏆 کمیٹی باری / آئندہ وصولی</h3><button class="action" onclick="planCommitteeTurn()">+ باری شامل کریں</button></div><div class="notice">Planned = آئندہ باری، Received = کمیٹی لے لی، Not Taken = ابھی نہیں لی۔ ہر ریکارڈ کو Edit کیا جا سکتا ہے۔</div><div id="editingTurnList"></div></div>
+<div class="panel"><div class="section-head"><h3>📅 ماہانہ کیلنڈر اور حساب</h3><button class="action" onclick="window.print()">Print</button></div><div class="toolbar"><select id="calendarMonth" onchange="renderMonthlyCalendar()"></select><select id="calendarYear" onchange="renderMonthlyCalendar()"></select></div><div id="monthlyCalendar"></div></div>
 </section>
 <section id="members" class="page">
 <div class="page-title">
@@ -744,8 +789,8 @@ body{background:white}
 <span>⌂</span>Dashboard</button>
 <button data-page="members" onclick="showPage('members')">
 <span>👥</span>Members</button>
-<button data-page="reports" onclick="showPage('reports')">
-<span>▥</span>Reports</button>
+<button data-page="editing" onclick="showPage('editing')">
+<span>✏️</span>Editing</button>
 <button data-page="payments" onclick="showPage('payments')">
 <span>💳</span>Payments</button>
 <button data-page="settings" onclick="showPage('settings')">
@@ -833,6 +878,7 @@ async function logActivity(action,collectionName,recordId,description){try{await
 async function refresh(){await loadAll()}
 
 function renderAll(){renderDashboard();
+renderEditing();
 renderMembers();
 renderPayments();
 renderWinners();
@@ -862,6 +908,7 @@ $("recentActivity").innerHTML=recent.length?recent.map(a=>`<div class="activity"
 
 window.showPage=id=>{document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
 $(id)?.classList.add("active");
+if(id==="editing")renderEditing();
 document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
 
 window.scrollTo({top:0,behavior:"smooth"})};
@@ -884,72 +931,198 @@ if(kind==="remaining"){const paidIds=new Set(rows.map(p=>p.memberId));
 recordModal("Monthly Remaining — "+month,members.filter(m=>m.active!==false&&!paidIds.has(m.id)).map(m=>[m.name||"Member",money(1500)+" due"]))}};
 
 
-function renderMembers(){const q=($("memberSearch")?.value||"").toLowerCase(),list=members.filter(m=>[m.name,m.phone,m.registrationNumber,m.memberNumber].some(v=>String(v||"").toLowerCase().includes(q)));
-$("memberList").innerHTML=list.map(m=>`<div class="record"><h4>👤 ${safe(m.name||"Unnamed Member")}</h4><p>Registration No: ${safe(m.registrationNumber||"-")} · Member No: ${safe(m.memberNumber||"-")}</p><p>${safe(m.relationType||"Relation")}: ${safe(m.relatedPersonName||m.fatherName||"-")}</p><p>Phone: ${safe(m.phone||"-")} · Address: ${safe(m.address||"-")}</p><p>Status: <span class="pill ${m.active===false?"off":""}">${m.active===false?"Inactive":"Active"}</span></p><div class="record-actions"><button class="view" onclick="viewMember('${m.id}')">Full Details</button><button class="edit" onclick="editMember('${m.id}')">Edit</button><button class="del" onclick="removeMember('${m.id}')">Deactivate</button></div></div>`).join("")||empty("No members found.")}
+function memberKey(m){return String(m.memberId||m.id||m.memberNumber||"")}
+function memberPaidForMonth(m,month=monthNow()){const key=memberKey(m);return memberMonthAmount(m,month)>=Number(m.monthlyAmount||1500)}
+function paymentBelongsToMember(p,m){const keys=[m.id,memberKey(m),String(m.memberNumber||""),String(m.registrationNumber||"")].filter(Boolean);return keys.includes(String(p.memberId||""))||keys.includes(String(p.memberDocId||""))||keys.includes(String(p.memberNumber||""))||String(p.memberName||"").toLowerCase()===String(m.name||"").toLowerCase()}
+function memberPayments(m){return payments.filter(p=>paymentBelongsToMember(p,m)).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")))}
+function memberPayouts(m){return winners.filter(w=>[m.id,memberKey(m),m.memberNumber,m.registrationNumber].filter(Boolean).map(String).includes(String(w.memberId||""))||String(w.memberName||"").toLowerCase()===String(m.name||"").toLowerCase()).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")))}
+function memberGiftRecords(m){return gifts.filter(g=>[g.memberId,g.donorId,g.recipientId].filter(Boolean).map(String).includes(String(m.id))||[g.donor,g.recipient].some(x=>String(x||"").toLowerCase()===String(m.name||"").toLowerCase()))}
+function memberMonthAmount(m,month){return memberPayments(m).filter(p=>String(p.month||"").toLowerCase()===String(month||"").toLowerCase()&&(p.status==="Paid"||p.status==="Partial")).reduce((s,p)=>s+Number(p.amount||0),0)}
 
-window.viewMember=id=>{const m=members.find(x=>x.id===id);
-if(!m)return;
-const ownPayments=payments.filter(p=>p.memberId===id);
-recordModal("Member Full Profile",[["Name",m.name],["Registration Number",m.registrationNumber],["Member Number",m.memberNumber],["Phone",m.phone],["Relation",m.relationType],["Related Person",m.relatedPersonName||m.fatherName],["Address",m.address],["Joined",dateText(m.createdAt)],["Status",m.active===false?"Inactive":"Active"],["Payment Records",ownPayments.length],["Total Paid",money(ownPayments.filter(p=>p.status==="Paid").reduce((s,p)=>s+Number(p.amount||0),0))]])};
+function renderEditing(){
+  renderEditingMembers();renderEditingTurns();initCalendar();renderMonthlyCalendar();
+}
+window.renderEditingMembers=()=>{
+ const q=($("editingMemberSearch")?.value||"").toLowerCase();
+ const list=members.filter(m=>[m.name,m.memberId,m.memberNumber,m.registrationNumber].some(v=>String(v||"").toLowerCase().includes(q)));
+ $("editingMemberCount").textContent=list.length+" / "+members.length+" Members";
+ $("editingMemberList").innerHTML=list.map((m,i)=>`<div class="record"><h4>${i+1}. ${safe(m.name||"Unnamed Member")}</h4><p>Member No: <b>${safe(m.memberId||m.memberNumber||m.registrationNumber||"-")}</b> · ${m.active===false?"Inactive":"Active"}</p><div class="record-actions"><button class="view" onclick="viewMember('${m.id}')">تفصیل</button><button class="edit" onclick="editMember('${m.id}')">Edit</button><button class="view" onclick="openMemberMonthHistory('${m.id}')">ماہانہ ریکارڈ</button></div></div>`).join("")||empty("No members found.");
+};
+window.openMemberMonthHistory=id=>{const m=members.find(x=>x.id===id);if(!m)return;const rows=payments.filter(p=>paymentBelongsToMember(p,m)).sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")));recordModal("Monthly Payments — "+(m.name||"Member"),rows.map(p=>[p.month||"Month",`${money(p.amount)} · ${p.status||"Unmarked"}`,`Given by: ${p.givenBy||m.name||"-"} | Handed to: ${p.handedTo||"-"} | Received by: ${p.receivedBy||"-"} | Witness: ${p.witness||"-"}`,`Date/time: ${p.date||"-"} ${p.time||""}`]));};
+function renderEditingTurns(){
+ const list=[...winners].sort((a,b)=>Number(a.turnNumber||a.committeeNumber||0)-Number(b.turnNumber||b.committeeNumber||0));
+ $("editingTurnList").innerHTML=list.map(w=>`<div class="record"><h4>Turn #${safe(w.turnNumber||w.committeeNumber||"-")} — ${safe(w.memberName||"Not assigned")}</h4><p>مہینہ: ${safe(w.month||"-")} · رقم: <b>${money(w.amount)}</b></p><p>اسٹیٹس: <span class="pill ${w.status==="Received"?"":"pending"}">${safe(w.status||"Planned")}</span> · لینے والا: ${safe(w.receivedBy||w.memberName||"-")}</p><div class="record-actions"><button class="view" onclick="viewWinner('${w.id}')">تفصیل</button><button class="edit" onclick="editWinner('${w.id}')">Edit Status</button></div></div>`).join("")||empty("ابھی کمیٹی کی باریوں کا ریکارڈ موجود نہیں۔");
+}
+window.planCommitteeTurn=async()=>{
+ if(!members.length)return alert("پہلے ممبرز شامل کریں۔");
+ const turn=prompt("کمیٹی باری نمبر:",String(winners.length+1));if(!turn)return;
+ const names=members.map((m,i)=>`${i+1}. ${m.name} (${m.memberId||m.memberNumber||"No ID"})`).join("\n");
+ const chosen=prompt("کس ممبر کی باری ہے؟ نام بالکل اسی طرح لکھیں:\n"+names);if(!chosen)return;
+ const m=members.find(x=>String(x.name||"").toLowerCase()===chosen.trim().toLowerCase());if(!m)return alert("یہ ممبر نہیں ملا۔");
+ const month=prompt("کس مہینے میں باری ہوگی؟ مثال: January 2027",monthNow());if(!month)return;
+ const amount=Number(prompt("کمیٹی کی رقم:","28500"));if(!Number.isFinite(amount)||amount<=0)return alert("درست رقم لکھیں۔");
+ try{const ref=await addDoc(collection(db,"winners"),{turnNumber:String(turn),committeeNumber:String(turn),memberId:m.id,memberName:m.name,amount,month,status:"Planned",givenBy:"",receivedBy:"",date:"",time:"",witness:"",remarks:"Planned committee turn",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});await logActivity("Committee Turn Planned","winners",ref.id,`Planned turn ${turn} for ${m.name}`);await refresh();showPage("editing");}catch(e){showErr(e)}
+};
+function initCalendar(){
+ const monthEl=$("calendarMonth"),yearEl=$("calendarYear");if(!monthEl||!yearEl)return;
+ if(!monthEl.options.length){monthEl.innerHTML=Array.from({length:12},(_,i)=>`<option value="${i}">${new Date(2026,i,1).toLocaleString("en-US",{month:"long"})}</option>`).join("");monthEl.value=String(new Date().getMonth());}
+ if(!yearEl.options.length){const y=new Date().getFullYear();yearEl.innerHTML=Array.from({length:8},(_,i)=>`<option>${y-3+i}</option>`).join("");yearEl.value=String(y);}
+}
+window.renderMonthlyCalendar=()=>{
+ const me=$("calendarMonth"),ye=$("calendarYear"),out=$("monthlyCalendar");if(!me||!ye||!out)return;
+ const monthName=new Date(2000,Number(me.value),1).toLocaleString("en-US",{month:"long"}),year=ye.value,label=monthName+" "+year;
+ const rows=payments.filter(p=>String(p.month||"").toLowerCase()===label.toLowerCase()||String(p.date||"").startsWith(`${year}-${String(Number(me.value)+1).padStart(2,"0")}`));
+ const total=rows.reduce((s,p)=>s+Number(p.amount||0),0),paid=rows.filter(p=>["Paid","Partial"].includes(p.status)).reduce((s,p)=>s+Number(p.amount||0),0);
+ const payoutRows=winners.filter(w=>String(w.month||"").toLowerCase()===label.toLowerCase()||String(w.date||"").startsWith(`${year}-${String(Number(me.value)+1).padStart(2,"0")}`));
+ const memberStatusHtml=members.filter(m=>m.active!==false).map(m=>{const got=memberMonthAmount(m,label),due=Math.max(0,Number(m.monthlyAmount||1500)-got),status=got>=Number(m.monthlyAmount||1500)?"Paid":got>0?"Partial":"Not Paid";return `<div class="profile-record"><b>${safe(m.name||"Member")} · ${safe(m.memberId||m.memberNumber||"-")}</b><p><span class="pill ${status==="Paid"?"":"pending"}">${status}</span> · جمع: ${money(got)} · باقی: ${money(due)}</p></div>`}).join("")||empty("No active members.");
+ const paymentHtml=rows.map(p=>`<div class="profile-record"><b>${safe(p.memberName||members.find(m=>paymentBelongsToMember(p,m))?.name||"Member")} — ${money(p.amount)}</b><p>${safe(p.status||"Unmarked")} · تاریخ: ${safe(p.date||"-")} · وقت: ${safe(p.time||"-")}</p><p>کس نے دیے: ${safe(p.givenBy||p.memberName||"-")} · کس کے ہاتھ دیے: ${safe(p.handedTo||"-")} · کس نے وصول کیے: ${safe(p.receivedBy||"-")} · گواہ: ${safe(p.witness||"-")}</p><button class="mini-action" onclick="viewPayment('${p.id}')">مکمل تفصیل / Edit</button></div>`).join("")||empty("اس مہینے کی ادائیگی ابھی درج نہیں۔");
+ const payoutHtml=payoutRows.map(w=>`<div class="profile-record"><b>کمیٹی باری #${safe(w.turnNumber||w.committeeNumber||"-")} — ${safe(w.memberName||"-")}</b><p>${money(w.amount)} · اسٹیٹس: ${safe(w.status||"-")}</p><p>رقم دی: ${safe(w.givenBy||"-")} · وصول کی: ${safe(w.receivedBy||"-")} · تاریخ: ${safe(w.date||"-")}</p><button class="mini-action" onclick="editWinner('${w.id}')">کمیٹی ریکارڈ Edit</button></div>`).join("")||empty("اس مہینے کمیٹی لینے کا ریکارڈ نہیں۔");
+ out.innerHTML=`<div class="stats"><div class="stat"><h3>${safe(label)}</h3><strong>${rows.length}</strong><small>Payment Records</small></div><div class="stat"><h3>کل جمع رقم</h3><strong>${money(total)}</strong></div><div class="stat"><h3>Paid / Partial</h3><strong>${money(paid)}</strong></div></div><h4 style="margin:14px 0 8px">👥 اس مہینے کس نے دیا اور کس نے نہیں دیا</h4>${memberStatusHtml}<h4 style="margin:14px 0 8px">💳 وصول شدہ ادائیگیوں کی مکمل تفصیل</h4>${paymentHtml}<h4 style="margin:18px 0 8px">🏆 کمیٹی کس نے لی</h4>${payoutHtml}`;
+};
+
+function renderMembers(){const q=($("memberSearch")?.value||"").toLowerCase(),list=members.filter(m=>[m.name,m.phone,m.registrationNumber,m.memberNumber,m.memberId,m.relatedPersonName,m.address].some(v=>String(v||"").toLowerCase().includes(q))),month=monthNow();
+$("memberList").innerHTML=list.map(m=>{const monthPaid=memberMonthAmount(m,month),monthly=Number(m.monthlyAmount||1500),payStatus=monthPaid>=monthly?"PAID":monthPaid>0?"PARTIAL":"NOT PAID";return `<div class="record"><h4 style="cursor:pointer" onclick="viewMember('${m.id}')">👤 ${safe(m.name||"Unnamed Member")} <small style="font-size:11px;color:#0b3972">— View Profile ↗</small></h4><p>Member ID: <b>${safe(m.memberId||m.memberNumber||"-")}</b> · Registration: ${safe(m.registrationNumber||"-")}</p><p>${safe(m.relationType||"Father")}: ${safe(m.relatedPersonName||m.fatherName||"-")}</p><p>Phone: ${safe(m.phone||"-")} · Address: ${safe(m.address||"-")}</p><div class="member-extra"><span>Monthly fee: <b>${money(m.monthlyAmount||1500)}</b></span><span>Joined: ${safe(m.joiningDate||"-")}</span></div><div class="member-payment-line"><span><b>${safe(month)}</b> — <span class="pill ${payStatus==="PAID"?"status-paid":payStatus==="PARTIAL"?"status-pending":"status-unpaid"}">${payStatus} · ${money(monthPaid)}</span></span><button class="mini-action ${paid?"alt":""}" onclick="quickMemberPayment('${m.id}')">${paid?"View payment":"Mark as paid"}</button></div><p style="margin-top:8px">Account: <span class="pill ${m.active===false?"off":""}">${m.active===false?"Inactive":"Active"}</span></p><div class="record-actions"><button class="view" onclick="viewMember('${m.id}')">Full Details</button><button class="edit" onclick="editMember('${m.id}')">Edit</button><button class="del" onclick="removeMember('${m.id}')">Deactivate</button></div></div>`}).join("")||empty("No members found.")}
+
+window.viewMember=id=>{
+const m=members.find(x=>x.id===id);if(!m)return;
+const ps=memberPayments(m),ws=memberPayouts(m),gs=memberGiftRecords(m),month=monthNow(),paidAmount=memberMonthAmount(m,month),due=Math.max(0,Number(m.monthlyAmount||1500)-paidAmount);
+const kv=items=>`<div class="profile-kv">${items.map(([k,v])=>`<div><small>${safe(k)}</small><b>${safe(v===undefined||v===null||v===""?"-":v)}</b></div>`).join("")}</div>`;
+const paymentRows=ps.map(p=>`<div class="profile-record"><b>${safe(p.month||"Payment")} · ${money(p.amount)}</b><p>${safe(p.date||"-")} · <span class="${p.status==="Paid"?"paid-pill":"unpaid-pill"}">${safe(p.status||"Unmarked")}</span></p><p>دینے والا: ${safe(p.givenBy||p.memberName||m.name)} · وصول کرنے والا: ${safe(p.receivedBy||"-")}</p><button class="mini-action" onclick="viewPayment('${p.id}')">ادائیگی کی مکمل تفصیل</button></div>`).join("")||'<p class="form-hint">ابھی کوئی ادائیگی ریکارڈ نہیں۔</p>';
+const payoutRows=ws.map(w=>`<div class="profile-record"><b>کمیٹی #${safe(w.turnNumber||w.committeeNumber||"-")} · ${money(w.amount)}</b><p>${safe(w.date||"-")} · ${safe(w.status||"-")}</p><p>دینے والا: ${safe(w.givenBy||"-")} · لینے والا: ${safe(w.receivedBy||w.memberName||"-")}</p><button class="mini-action" onclick="viewWinner('${w.id}')">کمیٹی کی مکمل تفصیل</button></div>`).join("")||'<p class="form-hint">ابھی کمیٹی وصولی کا ریکارڈ نہیں۔</p>';
+const giftRows=gs.map(g=>`<div class="profile-record"><b>${money(g.amount)} · ${safe(g.date||"-")}</b><p>کس کی طرف سے: ${safe(g.donor||"-")} · کس کو: ${safe(g.recipient||"-")}</p><p>${safe(g.reason||g.notes||"-")}</p><button class="mini-action" onclick="viewGift('${g.id}')">Gift کی تفصیل</button></div>`).join("")||'<p class="form-hint">اس ممبر سے متعلق کوئی گفٹ ریکارڈ نہیں۔</p>';
+$("modalRoot").innerHTML=`<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h3>ممبر کی مکمل فائل</h3><button class="close" onclick="closeModal()">بند کریں ✕</button></div>
+<div class="profile-hero"><h2>👤 ${safe(m.name||"Member")}</h2><p>${safe(m.memberId||m.memberNumber||"-")} · ${safe(m.registrationNumber||"-")}</p><p>اس ماہ: <b>${paidAmount>0?"کچھ رقم جمع":"ابھی ادائیگی نہیں"}</b> · ${money(paidAmount)} / ${money(m.monthlyAmount||1500)}</p></div>
+<div class="profile-actions"><button class="primary" onclick="editMember('${m.id}')">✏️ مکمل Edit</button><button class="secondary" onclick="paymentFormForMember('${m.id}')">＋ Payment درج کریں</button><button class="secondary" onclick="giftFormForMember('${m.id}')">🎁 Gift درج کریں</button></div>
+<div class="profile-section"><h4>1. ذاتی معلومات</h4>${kv([["پورا نام",m.name],["Member ID",m.memberId],["Member Number",m.memberNumber],["Registration Number",m.registrationNumber],["فون",m.phone],["متبادل فون",m.alternatePhone],["والد / سرپرست",m.relatedPersonName||m.fatherName],["رشتہ",m.relationType],["مکمل پتہ",m.address],["شمولیت کی تاریخ",m.joiningDate||dateText(m.createdAt)],["ماہانہ کمیٹی",money(m.monthlyAmount||1500)],["Emergency Contact",m.emergencyName],["Emergency Phone",m.emergencyPhone],["اکاؤنٹ",m.active===false?"Inactive":"Active"],["نوٹس",m.notes]])}</div>
+<div class="profile-section"><h4>2. اس ماہ کی ادائیگی</h4>${kv([["مہینہ",month],["اس ماہ جمع رقم",money(paidAmount)],["ماہانہ واجب رقم",money(m.monthlyAmount||1500)],["باقی رقم",money(due)],["حالت",due<=0?"مکمل ادا":"باقی ہے"]])}<div class="profile-actions"><button class="mini-action" onclick="paymentFormForMember('${m.id}')">ادائیگی درج کریں</button></div></div>
+<div class="profile-section"><h4>3. Payment History (${ps.length})</h4>${paymentRows}</div>
+<div class="profile-section"><h4>4. کمیٹی وصولی کی تاریخ (${ws.length})</h4>${payoutRows}</div>
+<div class="profile-section"><h4>5. Gift Records (${gs.length})</h4>${giftRows}</div>
+<div class="profile-section"><h4>6. مجموعی حساب</h4>${kv([["کل ادا شدہ رقم",money(ps.filter(p=>p.status==="Paid"||p.status==="Partial").reduce((s,p)=>s+Number(p.amount||0),0))],["کل Pending رقم",money(ps.filter(p=>p.status==="Pending").reduce((s,p)=>s+Number(p.amount||0),0))],["کمیٹی وصولیوں کی تعداد",ws.length],["کل وصول شدہ کمیٹی",money(ws.filter(w=>w.status==="Received").reduce((s,w)=>s+Number(w.amount||0),0))],["گفٹ ریکارڈز",gs.length]])}</div>
+</div></div>`;
+};
+
+window.memberForm=async()=>{
+const root=$("modalRoot");
+root.innerHTML=`<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h3>➕ Add New Member</h3><button class="close" onclick="closeModal()">Close ✕</button></div>
+<p class="form-hint">ممبر کی معلومات درج کریں۔ Member ID منفرد رکھیں، مثلاً M001، M002۔</p>
+<form id="newMemberForm" class="enhanced-form">
+<div><label>Full Name *</label><input name="name" required placeholder="Member full name"></div>
+<div><label>Member ID *</label><input name="memberId" required placeholder="M001"></div>
+<div><label>Registration Number *</label><input name="registrationNumber" required placeholder="REG-001"></div>
+<div><label>Member Number</label><input name="memberNumber" placeholder="001"></div>
+<div><label>Phone Number *</label><input name="phone" type="tel" required placeholder="03XXXXXXXXX"></div>
+<div><label>Alternative Phone</label><input name="alternatePhone" type="tel" placeholder="Optional"></div>
+<div><label>Father / Guardian Name</label><input name="relatedPersonName" placeholder="Father or guardian name"></div>
+<div><label>Relation</label><select name="relationType"><option>Father</option><option>Guardian</option><option>Husband</option><option>Brother</option><option>Other</option></select></div>
+<div class="wide"><label>Complete Address</label><textarea name="address" rows="2" placeholder="Village, street, city"></textarea></div>
+<div><label>Joining Date</label><input name="joiningDate" type="date" value="${todayISO()}"></div>
+<div><label>Monthly Contribution (Rs.)</label><input name="monthlyAmount" type="number" min="1" value="1500" required></div>
+<div><label>Emergency Contact Name</label><input name="emergencyName" placeholder="Optional"></div>
+<div><label>Emergency Contact Phone</label><input name="emergencyPhone" type="tel" placeholder="Optional"></div>
+<div><label>Account Status</label><select name="active"><option value="true">Active</option><option value="false">Inactive</option></select></div>
+<div><label>Profile Photo URL</label><input name="photoURL" type="url" placeholder="Optional image link"></div>
+<div class="wide"><label>Notes</label><textarea name="notes" rows="2" placeholder="Any additional notes"></textarea></div>
+<div class="wide form-actions"><button class="primary" type="submit">Save Member</button><button class="secondary" type="button" onclick="closeModal()">Cancel</button></div>
+</form></div></div>`;
+$("newMemberForm").addEventListener("submit",async e=>{
+e.preventDefault();const f=new FormData(e.currentTarget),v=Object.fromEntries(f.entries());
+const memberId=v.memberId.trim().toUpperCase(),registrationNumber=v.registrationNumber.trim();
+if(members.some(m=>String(m.memberId||"").toUpperCase()===memberId))return alert("This Member ID already exists.");
+if(members.some(m=>String(m.registrationNumber||"").toLowerCase()===registrationNumber.toLowerCase()))return alert("Registration number already exists.");
+const monthlyAmount=Number(v.monthlyAmount);if(!Number.isFinite(monthlyAmount)||monthlyAmount<=0)return alert("Enter a valid monthly contribution.");
+try{const ref=await addDoc(collection(db,"members"),{name:v.name.trim(),memberId,memberNumber:v.memberNumber.trim(),registrationNumber,phone:v.phone.trim(),alternatePhone:v.alternatePhone.trim(),relationType:v.relationType,relatedPersonName:v.relatedPersonName.trim(),fatherName:v.relatedPersonName.trim(),address:v.address.trim(),joiningDate:v.joiningDate,monthlyAmount,emergencyName:v.emergencyName.trim(),emergencyPhone:v.emergencyPhone.trim(),photoURL:v.photoURL.trim(),notes:v.notes.trim(),active:v.active==="true",role:"member",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+await logActivity("Member Added","members",ref.id,"Added "+v.name.trim()+" ("+memberId+")");closeModal();await refresh();alert("Member profile saved. Login account/password setup is separate.");}catch(err){showErr(err)}
+});
+};
+
+window.quickMemberPayment=async id=>{
+const m=members.find(x=>x.id===id);if(!m)return;
+const month=monthNow();
+const existing=payments.find(p=>p.status==="Paid"&&String(p.month||"").toLowerCase()===month.toLowerCase()&&(String(p.memberId||"")===memberKey(m)||String(p.memberDocId||"")===m.id));
+if(existing){viewPayment(existing.id);return}
+const amount=Number(m.monthlyAmount||1500);
+if(!confirm(`${m.name} کی ${month} کی ${money(amount)} ادائیگی وصول ہوئی ہے؟ صرف رقم حقیقتاً ملنے کے بعد OK کریں۔`))return;
+try{const ref=await addDoc(collection(db,"payments"),{memberId:memberKey(m),memberDocId:m.id,memberNumber:m.memberNumber||"",memberName:m.name,amount,date:todayISO(),time:new Date().toLocaleTimeString("en-PK"),month,status:"Paid",method:"Cash",givenBy:m.name,receivedBy:"Hamza Khan",witness:"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+await logActivity("Payment Marked Paid","payments",ref.id,`${m.name} paid ${money(amount)} for ${month}`);await refresh();}catch(err){showErr(err)}
+};
 
 
-window.memberForm=async()=>{const name=prompt("Member full name:");
-if(!name)return;
-const registrationNumber=prompt("Registration Number:");
-if(!registrationNumber)return;
-if(members.some(m=>(m.registrationNumber||"").toLowerCase()===registrationNumber.trim().toLowerCase()))return alert("Registration number already exists.");
-const phone=prompt("Phone number:")||"",memberNumber=prompt("Member number (optional):")||"",relationType=prompt("Relation type: Father / Husband / Mother / Brother","Father")||"Father",relatedPersonName=prompt("Related person's name:")||"",address=prompt("Address:")||"",photoURL=prompt("Photo URL (optional):")||"";
-try{const ref=await addDoc(collection(db,"members"),{name:name.trim(),registrationNumber:registrationNumber.trim(),phone,memberNumber,relationType,relatedPersonName,address,photoURL,active:true,role:"member",createdAt:serverTimestamp()});
-await logActivity("Member Added","members",ref.id,"Added member "+name.trim());
-await refresh();
-alert("Member profile saved. Login password is not created here; secure account provisioning is a separate step.")}catch(e){showErr(e)}};
+window.editMember=async id=>{
+const m=members.find(x=>x.id===id);if(!m)return;
+$("modalRoot").innerHTML=`<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h3>✏️ ممبر کی مکمل Editing</h3><button class="close" onclick="closeModal()">بند کریں ✕</button></div>
+<form id="editMemberForm" class="enhanced-form">
+<div><label>Full Name *</label><input name="name" required value="${safe(m.name||"")}"></div>
+<div><label>Member ID *</label><input name="memberId" required value="${safe(m.memberId||"")}"></div>
+<div><label>Registration Number *</label><input name="registrationNumber" required value="${safe(m.registrationNumber||"")}"></div>
+<div><label>Member Number</label><input name="memberNumber" value="${safe(m.memberNumber||"")}"></div>
+<div><label>Phone Number *</label><input name="phone" required value="${safe(m.phone||"")}"></div>
+<div><label>Alternative Phone</label><input name="alternatePhone" value="${safe(m.alternatePhone||"")}"></div>
+<div><label>Father / Guardian</label><input name="relatedPersonName" value="${safe(m.relatedPersonName||m.fatherName||"")}"></div>
+<div><label>Relation</label><select name="relationType">${["Father","Guardian","Husband","Brother","Other"].map(x=>`<option ${m.relationType===x?"selected":""}>${x}</option>`).join("")}</select></div>
+<div class="wide"><label>Complete Address</label><textarea name="address" rows="2">${safe(m.address||"")}</textarea></div>
+<div><label>Joining Date</label><input name="joiningDate" type="date" value="${safe(m.joiningDate||"")}"></div>
+<div><label>Monthly Contribution (Rs.)</label><input name="monthlyAmount" type="number" min="1" required value="${Number(m.monthlyAmount||1500)}"></div>
+<div><label>Emergency Contact Name</label><input name="emergencyName" value="${safe(m.emergencyName||"")}"></div>
+<div><label>Emergency Contact Phone</label><input name="emergencyPhone" value="${safe(m.emergencyPhone||"")}"></div>
+<div><label>Account Status</label><select name="active"><option value="true" ${m.active!==false?"selected":""}>Active</option><option value="false" ${m.active===false?"selected":""}>Inactive</option></select></div>
+<div><label>Profile Photo URL</label><input name="photoURL" value="${safe(m.photoURL||"")}"></div>
+<div class="wide"><label>Notes</label><textarea name="notes" rows="3">${safe(m.notes||"")}</textarea></div>
+<div class="wide form-actions"><button class="primary" type="submit">Save All Changes</button><button class="secondary" type="button" onclick="viewMember('${m.id}')">Cancel</button></div>
+</form></div></div>`;
+$("editMemberForm").addEventListener("submit",async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.currentTarget).entries()),memberId=v.memberId.trim().toUpperCase(),reg=v.registrationNumber.trim(),monthlyAmount=Number(v.monthlyAmount);
+if(members.some(x=>x.id!==id&&String(x.memberId||"").toUpperCase()===memberId))return alert("Member ID پہلے سے موجود ہے۔");
+if(members.some(x=>x.id!==id&&String(x.registrationNumber||"").toLowerCase()===reg.toLowerCase()))return alert("Registration Number پہلے سے موجود ہے۔");
+if(!Number.isFinite(monthlyAmount)||monthlyAmount<=0)return alert("درست ماہانہ رقم درج کریں۔");
+try{await updateDoc(doc(db,"members",id),{name:v.name.trim(),memberId,memberNumber:v.memberNumber.trim(),registrationNumber:reg,phone:v.phone.trim(),alternatePhone:v.alternatePhone.trim(),relationType:v.relationType,relatedPersonName:v.relatedPersonName.trim(),fatherName:v.relatedPersonName.trim(),address:v.address.trim(),joiningDate:v.joiningDate,monthlyAmount,emergencyName:v.emergencyName.trim(),emergencyPhone:v.emergencyPhone.trim(),active:v.active==="true",photoURL:v.photoURL.trim(),notes:v.notes.trim(),updatedAt:serverTimestamp()});
+await logActivity("Member Updated","members",id,"Updated full member profile "+v.name.trim());await refresh();viewMember(id);}catch(err){showErr(err)}});
+};
 
-
-window.editMember=async id=>{const m=members.find(x=>x.id===id);
-if(!m)return;
-const name=prompt("Member name:",m.name||"");
-if(name===null)return;
-const phone=prompt("Phone:",m.phone||"");
-if(phone===null)return;
-const reg=prompt("Registration Number:",m.registrationNumber||"");
-if(reg===null)return;
-if(members.some(x=>x.id!==id&&(x.registrationNumber||"").toLowerCase()===reg.trim().toLowerCase()))return alert("Registration number already used.");
-const relationType=prompt("Relation type:",m.relationType||"Father");
-if(relationType===null)return;
-const relatedPersonName=prompt("Related person's name:",m.relatedPersonName||m.fatherName||"");
-if(relatedPersonName===null)return;
-try{await updateDoc(doc(db,"members",id),{name:name.trim(),phone,registrationNumber:reg.trim(),relationType,relatedPersonName,updatedAt:serverTimestamp()});
-await logActivity("Member Updated","members",id,"Updated member "+name.trim());
-await refresh()}catch(e){showErr(e)}};
-
-
-window.removeMember=async id=>{const m=members.find(x=>x.id===id);
-if(!m||!confirm("Deactivate this member? Historical payment records will remain."))return;
-try{await updateDoc(doc(db,"members",id),{active:false,updatedAt:serverTimestamp()});
-await logActivity("Member Deactivated","members",id,"Deactivated "+(m.name||"member"));
-await refresh()}catch(e){showErr(e)}};
-
+window.removeMember=async id=>{const m=members.find(x=>x.id===id);if(!m)return;
+const linkedPayments=memberPayments(m).length,linkedWinners=memberPayouts(m).length,linkedGifts=memberGiftRecords(m).length,total=linkedPayments+linkedWinners+linkedGifts;
+if(total>0){if(!confirm(`اس ممبر کے ${linkedPayments} payment، ${linkedWinners} committee اور ${linkedGifts} gift records موجود ہیں۔ مالی ریکارڈ محفوظ رکھنے کے لیے ممبر کو صرف Inactive کیا جائے؟`))return;
+try{await updateDoc(doc(db,"members",id),{active:false,updatedAt:serverTimestamp()});await logActivity("Member Deactivated","members",id,"Deactivated "+(m.name||"member")+"; linked records preserved");await refresh();}catch(e){showErr(e)}return;}
+if(!confirm("اس ممبر کا کوئی مالی ریکارڈ موجود نہیں۔ کیا آپ واقعی ممبر کا پروفائل مستقل Delete کرنا چاہتے ہیں؟"))return;
+try{await deleteDoc(doc(db,"members",id));await logActivity("Member Deleted","members",id,"Deleted member "+(m.name||"member"));await refresh();}catch(e){showErr(e)}
+};
 
 function renderPayments(){const q=($("paymentSearch")?.value||"").toLowerCase(),month=($("paymentMonthFilter")?.value||"").toLowerCase(),status=$("paymentStatusFilter")?.value||"",list=payments.filter(p=>(!month||String(p.month||"").toLowerCase().includes(month))&&(!status||p.status===status)&&[p.memberName,p.month,p.date,p.receivedBy].some(v=>String(v||"").toLowerCase().includes(q)));
 $("paymentList").innerHTML=list.map(p=>`<div class="record"><h4>💳 ${safe(p.memberName||"Member")}</h4><p>Amount: <b>${money(p.amount)}</b> · Date: ${safe(p.date||"-")}</p><p>Month: ${safe(p.month||"-")} · Status: <span class="pill ${p.status==="Pending"?"pending":""}">${safe(p.status||"-")}</span></p><p>Received By: ${safe(p.receivedBy||"-")} · Given By: ${safe(p.givenBy||"-")}</p><p>Witness: ${safe(p.witness||"-")} · Method: ${safe(p.method||"-")}</p><div class="record-actions"><button class="view" onclick="viewPayment('${p.id}')">Full Details</button><button class="edit" onclick="editPayment('${p.id}')">Edit</button><button class="del" onclick="removePayment('${p.id}')">Delete</button></div></div>`).join("")||empty("No payment records found.")}
 
 window.viewPayment=id=>{const p=payments.find(x=>x.id===id);
 if(!p)return;
-recordModal("Payment Full Details",[["Member",p.memberName],["Amount",money(p.amount)],["Month",p.month],["Date",p.date],["Time",p.time],["Status",p.status],["Payment Method",p.method],["Given By",p.givenBy],["Received By",p.receivedBy],["Witness",p.witness],["Agreement",p.agreement],["Receipt",p.receiptURL],["Remarks",p.remarks],["Created",dateText(p.createdAt)],["Updated",dateText(p.updatedAt)]])};
+recordModal("Payment Full Details",[["Member",p.memberName],["Member ID",p.memberId],["Amount",money(p.amount)],["Month",p.month],["Date",p.date],["Time",p.time],["Status",p.status],["Payment Method",p.method],["Given By / کس نے دیے",p.givenBy],["Handed To / کس کے ہاتھ میں دیے",p.handedTo],["Received By / کس نے وصول کیے",p.receivedBy],["Witness / گواہ",p.witness],["Agreement",p.agreement],["Receipt",p.receiptURL],["Remarks",p.remarks],["Created",dateText(p.createdAt)],["Updated",dateText(p.updatedAt)]])};
 
 
 window.paymentForm=async()=>{if(!members.length)return alert("Add a member first.");
-const name=prompt("Member name (exact):");
-if(!name)return;
-const m=members.find(x=>(x.name||"").toLowerCase()===name.toLowerCase());
-if(!m)return alert("Member not found.");
-const amount=Number(prompt("Amount (Rs.):","1500"));
-if(!Number.isFinite(amount)||amount<=0)return alert("Enter a valid amount.");
-const month=prompt("Month (e.g. December 2026):",monthNow())||"",date=prompt("Date (YYYY-MM-DD):",todayISO())||"",time=prompt("Time (optional):")||"",status=prompt("Status (Paid / Pending):","Paid")||"Paid",method=prompt("Payment method:","Cash")||"",givenBy=prompt("Given by:")||"",receivedBy=prompt("Received by:")||"",witness=prompt("Witness:")||"",agreement=prompt("Agreement / confirmation:")||"",receiptURL=prompt("Receipt URL (optional):")||"",remarks=prompt("Remarks:")||"";
-try{const ref=await addDoc(collection(db,"payments"),{memberId:m.id,memberName:m.name,amount,date,time,month,status,method,givenBy,receivedBy,witness,agreement,receiptURL,remarks,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
-await logActivity("Payment Added","payments",ref.id,`${money(amount)} payment for ${m.name}`);
-await refresh()}catch(e){showErr(e)}};
-
+const options=members.filter(m=>m.active!==false).map(m=>`<option value="${m.id}">${safe(m.name)} — ${safe(m.memberId||m.memberNumber||"")}</option>`).join("");
+openPaymentEntry(options,"");
+};
+window.paymentFormForMember=async id=>{const options=members.map(m=>`<option value="${m.id}" ${m.id===id?"selected":""}>${safe(m.name)} — ${safe(m.memberId||m.memberNumber||"")}</option>`).join("");openPaymentEntry(options,id)};
+function openPaymentEntry(options,selectedId){
+$("modalRoot").innerHTML=`<div class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h3>💳 Payment Entry</h3><button class="close" onclick="closeModal()">بند کریں ✕</button></div>
+<form id="paymentEntryForm" class="enhanced-form">
+<div class="wide"><label>Member / کس نے رقم دی؟ *</label><select name="memberDocId" required>${options}</select></div>
+<div><label>Amount (Rs.) *</label><input name="amount" type="number" min="1" required value="1500"></div>
+<div><label>Month *</label><input name="month" required value="${safe(monthNow())}"></div>
+<div><label>Date *</label><input name="date" type="date" required value="${todayISO()}"></div>
+<div><label>Time</label><input name="time" type="time" value="${new Date().toTimeString().slice(0,5)}"></div>
+<div><label>Status *</label><select name="status"><option>Paid</option><option>Pending</option><option>Partial</option><option>Unpaid</option></select></div>
+<div><label>Payment Method</label><select name="method"><option>Cash</option><option>Bank Transfer</option><option>EasyPaisa</option><option>JazzCash</option><option>Other</option></select></div>
+<div><label>Given By / کس نے دیے؟</label><input name="givenBy" placeholder="Member name"></div>
+<div><label>Handed To / کس کے ہاتھ میں دیے؟</label><input name="handedTo" value="Hamza Khan"></div>
+<div><label>Received By / کس نے وصول کیے؟</label><input name="receivedBy" value="Hamza Khan"></div>
+<div><label>Witness / گواہ</label><input name="witness" placeholder="Witness name"></div>
+<div><label>Agreement / تصدیق</label><input name="agreement" placeholder="Optional"></div>
+<div><label>Receipt URL</label><input name="receiptURL" placeholder="Optional link"></div>
+<div class="wide"><label>Remarks / نوٹس</label><textarea name="remarks" rows="2"></textarea></div>
+<div class="wide form-actions"><button class="primary" type="submit">Save Payment</button><button class="secondary" type="button" onclick="closeModal()">Cancel</button></div>
+</form></div></div>`;
+$("paymentEntryForm").addEventListener("submit",async e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.currentTarget).entries()),m=members.find(x=>x.id===v.memberDocId),amount=Number(v.amount);if(!m)return alert("Member not found.");if(!Number.isFinite(amount)||amount<=0)return alert("Enter a valid amount.");
+try{const ref=await addDoc(collection(db,"payments"),{memberId:memberKey(m),memberDocId:m.id,memberNumber:m.memberNumber||"",registrationNumber:m.registrationNumber||"",memberName:m.name,amount,month:v.month.trim(),date:v.date,time:v.time,status:v.status,method:v.method,givenBy:v.givenBy.trim()||m.name,handedTo:v.handedTo.trim(),receivedBy:v.receivedBy.trim(),witness:v.witness.trim(),agreement:v.agreement.trim(),receiptURL:v.receiptURL.trim(),remarks:v.remarks.trim(),createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+await logActivity("Payment Added","payments",ref.id,`${money(amount)} payment for ${m.name} (${v.status})`);await refresh();viewMember(m.id);}catch(err){showErr(err)}
+});
+}
 
 window.editPayment=async id=>{const p=payments.find(x=>x.id===id);
 if(!p)return;
@@ -998,7 +1171,7 @@ window.editWinner=async id=>{const w=winners.find(x=>x.id===id);
 if(!w)return;
 const amount=Number(prompt("Payout amount:",w.amount));
 if(!Number.isFinite(amount)||amount<=0)return;
-const status=prompt("Status:",w.status||"Received");
+const status=prompt("Status (Planned / Received / Not Taken):",w.status||"Received");
 if(status===null)return;
 const receivedBy=prompt("Received by:",w.receivedBy||"");
 if(receivedBy===null)return;
@@ -1032,6 +1205,12 @@ try{const ref=await addDoc(collection(db,"gifts"),{committeeNumber,amount,donor,
 await logActivity("Gift Added","gifts",ref.id,`Gift recorded for committee ${committeeNumber}`);
 await refresh()}catch(e){showErr(e)}};
 
+
+window.giftFormForMember=async id=>{const m=members.find(x=>x.id===id);if(!m)return;
+const amount=Number(prompt("Gift amount / value (Rs.):","0"));if(!Number.isFinite(amount)||amount<0)return alert("Enter a valid amount.");
+const donor=prompt("Gift given by:",m.name)||m.name,recipient=prompt("Gift recipient:","Hamza Khan")||"Hamza Khan",date=prompt("Date:",todayISO())||"",time=prompt("Time:")||"",reason=prompt("Gift reason:")||"",notes=prompt("Notes:")||"";
+try{const ref=await addDoc(collection(db,"gifts"),{memberId:m.id,memberName:m.name,donor,recipient,amount,date,time,reason,notes,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});await logActivity("Member Gift Added","gifts",ref.id,`Gift recorded for ${m.name}`);await refresh();viewMember(m.id);}catch(e){showErr(e)}
+};
 
 window.removeGift=async id=>{if(!confirm("Delete this gift record?"))return;
 try{await deleteDoc(doc(db,"gifts",id));
