@@ -3,152 +3,159 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HK Committee | Hamza Khan</title>
+<title>HK Committee | Administration</title>
 <style>
 :root{
- --navy:#101b35;--blue:#20365e;--gold:#d6ad55;
- --bg:#f3f5f9;--white:#fff;--text:#1c2940;
- --muted:#778197;--border:#e5e9f0;
- --green:#16865d;--red:#d64c55;
+ --navy:#101d32;
+ --navy2:#192b46;
+ --gold:#c6a15b;
+ --gold-light:#f7f0e2;
+ --bg:#f4f6f9;
+ --white:#fff;
+ --text:#243247;
+ --muted:#7b8798;
+ --line:#e7ebf0;
+ --green:#18845d;
+ --red:#c84c55;
+ --shadow:0 8px 28px rgba(20,35,55,.06);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
+
+/* Login */
 #loginScreen{
  min-height:100vh;display:flex;align-items:center;
  justify-content:center;padding:20px;
- background:linear-gradient(135deg,#0c1730,#263e69)
+ background:linear-gradient(135deg,#101d32,#263d5b);
 }
 .login-card{
- background:white;width:100%;max-width:410px;padding:30px;
- border-radius:18px;box-shadow:0 20px 60px #0004
+ width:100%;max-width:420px;background:#fff;padding:38px;
+ border-radius:17px;box-shadow:0 25px 80px #0005;
 }
 .logo{
- width:65px;height:65px;display:grid;place-items:center;
- background:var(--navy);color:var(--gold);font-size:25px;
- font-weight:bold;border:2px solid var(--gold);
- border-radius:16px;margin:0 auto 15px
+ width:68px;height:68px;border:2px solid var(--gold);
+ border-radius:15px;display:grid;place-items:center;
+ margin:0 auto 20px;background:var(--navy);
+ color:var(--gold);font-size:25px;font-weight:800;
 }
-.login-card h2{text-align:center;color:var(--navy)}
-.login-card>p{text-align:center;color:var(--muted);margin:8px 0 24px}
-.field{margin-bottom:14px}
-.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
+.login-card h2{text-align:center;color:var(--navy);letter-spacing:1px}
+.login-card>p{text-align:center;color:var(--muted);font-size:13px;margin:9px 0 27px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:#445168}
 .field input,.field select,.field textarea{
- width:100%;padding:12px;border:1px solid var(--border);
- border-radius:9px;background:white;outline:none
+ width:100%;padding:12px 13px;border:1px solid var(--line);
+ border-radius:8px;background:#fff;outline:none;color:var(--text);
 }
-.field input:focus,.field select:focus,.field textarea:focus{
- border-color:var(--gold)
-}
-.password-wrap{display:flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
-.password-wrap input{border:0!important;flex:1;min-width:0}
-.password-wrap button{border:0;background:#f1f3f7;padding:0 13px;color:var(--navy);font-size:12px;font-weight:bold}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.password-wrap{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.password-wrap input{border:0;flex:1;min-width:0}
+.password-wrap button{border:0;background:#f0f2f5;padding:0 13px;font-size:11px}
 .primary,.gold-btn,.action-btn{
- border:0;padding:11px 16px;border-radius:9px;font-weight:bold
+ border:0;padding:11px 16px;border-radius:8px;font-weight:700;
 }
 .primary{background:var(--navy);color:white}
-.primary:hover{background:#263e69}
-.gold-btn{background:var(--gold);color:#17233b}
-.action-btn{background:#edf1f7;color:var(--navy);font-size:12px}
+.primary:hover{background:#263e5b}
+.gold-btn{background:var(--gold);color:#18253a}
+.action-btn{background:#edf1f5;color:#34445b;font-size:12px}
 .danger{background:#fdebed;color:var(--red)}
 .full{width:100%}
-.error{color:var(--red);font-size:13px;margin-top:12px;line-height:1.5;overflow-wrap:anywhere}
-.info{color:#52627a;font-size:12px;margin-top:12px;line-height:1.5}
+.error{color:var(--red);font-size:12px;margin-top:12px;line-height:1.5}
+.info{color:var(--muted);font-size:12px;margin-top:10px}
+
+/* Main layout */
 #app{display:none;min-height:100vh}
 .sidebar{
- width:245px;position:fixed;left:0;top:0;bottom:0;
- background:var(--navy);color:white;padding:22px 15px;
- z-index:10;overflow-y:auto
+ position:fixed;left:0;top:0;bottom:0;width:250px;
+ background:var(--navy);color:#fff;padding:22px 16px;
+ z-index:20;overflow-y:auto;
 }
-.brand{display:flex;align-items:center;gap:12px;padding:0 8px 24px;border-bottom:1px solid #ffffff20}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 24px;border-bottom:1px solid #ffffff20}
 .brand-logo{
- width:43px;height:43px;display:grid;place-items:center;
- border:1px solid var(--gold);color:var(--gold);
- border-radius:11px;font-weight:bold
+ width:44px;height:44px;display:grid;place-items:center;
+ border:1px solid var(--gold);border-radius:10px;
+ color:var(--gold);font-weight:800;font-size:17px;
 }
-.brand h3{font-size:16px;letter-spacing:1px}
-.brand small{color:#f0d58f;font-size:11px}
-.nav-title{color:#8290aa;font-size:10px;letter-spacing:1.5px;margin:25px 10px 10px}
+.brand h3{font-size:15px;letter-spacing:.7px}
+.brand small{font-size:10px;color:#d8bd82;letter-spacing:1px}
+.nav-title{font-size:10px;color:#8291a7;letter-spacing:1.6px;margin:26px 10px 10px}
 .nav-btn{
- width:100%;border:0;background:transparent;color:#c5cddd;
- text-align:left;padding:13px 12px;border-radius:9px;
- margin:3px 0;font-size:14px
+ width:100%;display:flex;align-items:center;gap:12px;
+ padding:13px 12px;margin:3px 0;border:0;border-radius:8px;
+ background:transparent;color:#cbd4e0;text-align:left;font-size:13px;
 }
-.nav-btn:hover,.nav-btn.active{background:#ffffff14;color:#f0d58f}
-.nav-btn span{display:inline-block;width:27px}
-.sidebar-footer{border-top:1px solid #ffffff20;margin-top:25px;padding:18px 8px;color:#aab5c8;font-size:11px;line-height:1.8}
-.main{margin-left:245px;min-height:100vh}
+.nav-btn span{width:20px;text-align:center;font-size:17px}
+.nav-btn:hover,.nav-btn.active{background:#ffffff13;color:#e6c780}
+.sidebar-footer{margin-top:30px;padding:17px 8px;border-top:1px solid #ffffff20;color:#9eacc0;font-size:11px;line-height:1.9}
+.main{margin-left:250px;min-height:100vh}
 .topbar{
- background:white;padding:17px 28px;display:flex;
- justify-content:space-between;align-items:center;
- border-bottom:1px solid var(--border)
+ height:76px;background:#fff;border-bottom:1px solid var(--line);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 30px;position:sticky;top:0;z-index:10;
 }
-.topbar h2{font-size:20px;color:var(--navy)}
-.topbar small{color:var(--muted)}
-.owner-chip{
- background:#fff8e8;color:#8c6722;border:1px solid #f0dfb9;
- padding:9px 13px;border-radius:30px;font-size:12px;font-weight:bold
-}
-.content{padding:26px;max-width:1450px;margin:auto}
+.topbar h2{font-size:19px;color:var(--navy)}
+.topbar small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.owner-chip{border:1px solid #ead9b5;background:#fffaf0;color:#85652b;padding:9px 14px;border-radius:30px;font-size:11px;font-weight:bold}
+.mobile-menu{display:none;border:0;background:var(--navy);color:#fff;padding:9px 12px;border-radius:7px}
+.content{max-width:1500px;margin:auto;padding:28px}
 .page{display:none}
 .page.active{display:block}
-.page-heading{
- display:flex;justify-content:space-between;align-items:center;
- gap:12px;flex-wrap:wrap;margin-bottom:20px
-}
-.page-heading h2{font-size:22px;color:var(--navy)}
-.page-heading p{font-size:13px;color:var(--muted);margin-top:5px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}
+.page-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.page-heading h2{font-size:23px;color:var(--navy)}
+.page-heading p{font-size:12px;color:var(--muted);margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
 .stat{
- background:white;border:1px solid var(--border);padding:20px;
- border-radius:13px;box-shadow:0 4px 15px #17274708
+ background:#fff;padding:21px;border:1px solid var(--line);
+ border-radius:12px;box-shadow:var(--shadow);min-width:0;
 }
-.stat small{color:var(--muted);font-size:12px}
-.stat h2{font-size:23px;color:var(--navy);margin-top:10px;overflow-wrap:anywhere}
-.gold-text{color:#b4872e!important}
-.panel{background:white;border:1px solid var(--border);border-radius:13px;padding:20px;margin-bottom:20px}
-.panel h3{font-size:16px;margin-bottom:16px;color:var(--navy)}
+.stat small{font-size:11px;color:var(--muted)}
+.stat h2{font-size:23px;color:var(--navy);margin-top:12px;overflow-wrap:anywhere}
+.stat .sub{font-size:10px;color:var(--muted);margin-top:7px}
+.gold-text{color:#ad843b!important}
+.panel{
+ background:#fff;border:1px solid var(--line);border-radius:12px;
+ padding:22px;margin-bottom:20px;box-shadow:var(--shadow);
+}
+.panel h3{font-size:15px;color:var(--navy);margin-bottom:17px}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:12px;text-align:left;border-bottom:1px solid var(--border);font-size:13px}
-th{color:#78849a;background:#f8f9fc;font-size:11px}
-td{color:#344158}
-.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold}
-.ok{background:#e5f6ee;color:var(--green)}
-.pending{background:#fff3dc;color:#a87619}
+th,td{padding:13px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:12px}
+th{background:#f8f9fb;color:#7a8798;font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+td{color:#35445a}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;font-weight:bold}
+.ok{background:#e7f6ef;color:var(--green)}
+.pending{background:#fff4df;color:#a77722}
 .no{background:#fdebed;color:var(--red)}
-.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
 .form-grid .field{margin:0}
-.form-actions{display:flex;gap:10px;margin-top:17px;flex-wrap:wrap}
-.notice{padding:13px;border-radius:9px;background:#fff8e8;color:#795d25;font-size:13px;margin-bottom:16px;line-height:1.5}
-.empty{text-align:center;padding:22px;color:var(--muted)}
-.search{max-width:350px;margin-bottom:14px}
-.photo{
- width:42px;height:42px;border-radius:50%;object-fit:cover;
- border:1px solid var(--border);background:#eee
-}
-.progress{height:10px;background:#e9edf4;border-radius:20px;overflow:hidden;margin-top:10px}
+.form-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.notice{padding:13px 15px;background:#fff8e9;border:1px solid #f0e2c3;border-radius:8px;color:#85652b;font-size:12px;line-height:1.6;margin-bottom:16px}
+.empty{text-align:center;padding:24px;color:var(--muted)}
+.search{max-width:350px;margin-bottom:15px}
+.photo{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:#eee}
+.progress{height:9px;background:#edf0f4;border-radius:20px;overflow:hidden;margin-top:12px}
 .progress>div{height:100%;background:var(--gold);width:0}
-.mobile-menu{display:none;border:0;background:var(--navy);color:white;padding:8px 11px;border-radius:7px}
-footer{text-align:center;padding:22px;color:#8791a3;font-size:11px;border-top:1px solid var(--border)}
-@media(max-width:900px){
+footer{text-align:center;padding:22px;color:#8993a1;font-size:10px;border-top:1px solid var(--line)}
+@media(max-width:950px){
  .sidebar{transform:translateX(-100%);transition:.25s}
  .sidebar.open{transform:translateX(0)}
  .main{margin-left:0}.mobile-menu{display:block}
  .stats{grid-template-columns:repeat(2,1fr)}
 }
-@media(max-width:520px){
- .content{padding:15px}.topbar{padding:14px}
- .topbar h2{font-size:16px}.owner-chip{font-size:10px;padding:7px}
+@media(max-width:550px){
+ .content{padding:14px}.topbar{padding:0 14px;height:65px}
+ .topbar h2{font-size:15px}.owner-chip{font-size:9px;padding:7px}
  .stats{gap:9px}.stat{padding:14px}.stat h2{font-size:18px}
- .form-grid{grid-template-columns:1fr}.panel{padding:14px}
+ .panel{padding:14px}.form-grid{grid-template-columns:1fr}
+ .page-heading h2{font-size:19px}
 }
 @media print{
- .sidebar,.topbar button,.gold-btn,.form-actions,.search{display:none!important}
- .main{margin:0}.content{padding:0}.page{display:none!important}
- .page.active{display:block!important}body{background:white}
+ .sidebar,.topbar,.gold-btn,.form-actions,.search{display:none!important}
+ .main{margin:0}.content{padding:0}
+ .page{display:none!important}.page.active{display:block!important}
+ body{background:#fff}
 }
 </style>
 </head>
@@ -161,21 +168,21 @@ footer{text-align:center;padding:22px;color:#8791a3;font-size:11px;border-top:1p
   <p>Secure Administration Portal</p>
   <form id="loginForm">
    <div class="field">
-    <label>Admin Email</label>
+    <label>ADMIN EMAIL</label>
     <input id="email" type="email" autocomplete="username" required placeholder="Enter admin email">
    </div>
    <div class="field">
-    <label>Password</label>
+    <label>PASSWORD</label>
     <div class="password-wrap">
      <input id="password" type="password" autocomplete="current-password" required placeholder="Enter password">
      <button type="button" id="togglePassword">SHOW</button>
     </div>
    </div>
-   <button class="primary full" id="loginButton" type="submit">LOGIN TO PORTAL</button>
-   <div id="loginError" class="error" role="alert"></div>
+   <button class="primary full" id="loginButton" type="submit">SIGN IN TO PORTAL</button>
+   <div id="loginError" class="error"></div>
    <div id="loginInfo" class="info"></div>
   </form>
-  <p style="margin-top:22px;font-size:11px">Owner: Hamza Khan</p>
+  <p style="margin-top:25px;font-size:11px">OWNER: HAMZA KHAN</p>
  </div>
 </section>
 
@@ -185,25 +192,22 @@ footer{text-align:center;padding:22px;color:#8791a3;font-size:11px;border-top:1p
    <div class="brand-logo">HK</div>
    <div><h3>HK COMMITTEE</h3><small>MANAGEMENT SYSTEM</small></div>
   </div>
-  <div class="nav-title">MAIN MENU</div>
+  <div class="nav-title">WORKSPACE</div>
   <button class="nav-btn active" data-page="dashboard"><span>▦</span>Dashboard</button>
   <button class="nav-btn" data-page="members"><span>♙</span>Members</button>
-  <button class="nav-btn" data-page="payments"><span>৳</span>Payments</button>
+  <button class="nav-btn" data-page="payments"><span>↗</span>Payments</button>
   <button class="nav-btn" data-page="winners"><span>★</span>Committee Winners</button>
   <button class="nav-btn" data-page="reports"><span>▤</span>Reports</button>
   <div class="nav-title">ACCOUNT</div>
   <button class="nav-btn" id="logoutBtn"><span>↪</span>Logout</button>
-  <div class="sidebar-footer">
-   <b style="color:#f0d58f">OWNER: HAMZA KHAN</b><br>
-   HK Committee Administration<br>© 2026 All Rights Reserved
-  </div>
+  <div class="sidebar-footer"><b style="color:#e6c780">OWNER: HAMZA KHAN</b><br>HK Committee Administration<br>© 2026 All Rights Reserved</div>
  </aside>
 
  <main class="main">
   <header class="topbar">
    <div style="display:flex;align-items:center;gap:12px">
     <button class="mobile-menu" id="menuBtn">☰</button>
-    <div><h2 id="topTitle">Dashboard</h2><small>Committee Management Portal</small></div>
+    <div><h2 id="topTitle">Dashboard</h2><small>HK Committee Management Portal</small></div>
    </div>
    <div class="owner-chip">OWNER · HAMZA KHAN</div>
   </header>
@@ -211,28 +215,28 @@ footer{text-align:center;padding:22px;color:#8791a3;font-size:11px;border-top:1p
   <div class="content">
    <section class="page active" id="dashboard">
     <div class="page-heading">
-     <div><h2>Dashboard Overview</h2><p>Welcome to HK Committee Admin Portal.</p></div>
-     <span class="status ok">● System Online</span>
+     <div><h2>Dashboard Overview</h2><p>Committee financial and member overview.</p></div>
+     <span class="status ok">● SYSTEM ONLINE</span>
     </div>
     <div class="stats">
-     <div class="stat"><small>Total Members</small><h2 id="totalMembers">0</h2></div>
-     <div class="stat"><small>Expected Monthly Collection</small><h2 class="gold-text" id="monthlyCollection">Rs. 0</h2></div>
-     <div class="stat"><small>Payments Recorded</small><h2 id="totalPayments">0</h2></div>
-     <div class="stat"><small>Winners Recorded</small><h2 id="totalWinners">0</h2></div>
+     <div class="stat"><small>TOTAL MEMBERS</small><h2 id="totalMembers">0</h2><div class="sub">Registered committee members</div></div>
+     <div class="stat"><small>EXPECTED MONTHLY COLLECTION</small><h2 class="gold-text" id="monthlyCollection">Rs. 0</h2><div class="sub">Based on current member count</div></div>
+     <div class="stat"><small>PAYMENTS RECORDED</small><h2 id="totalPayments">0</h2><div class="sub">Contribution records</div></div>
+     <div class="stat"><small>WINNERS RECORDED</small><h2 id="totalWinners">0</h2><div class="sub">Payout records</div></div>
     </div>
     <div class="panel">
      <h3>Committee Progress</h3>
-     <p id="progressText">0 of 19 months completed</p>
+     <p id="progressText" style="font-size:13px;color:var(--muted)">0 of 19 months completed</p>
      <div class="progress"><div id="progressBar"></div></div>
-     <p style="margin-top:12px;color:#778197;font-size:12px">Committee duration: 19 months · Monthly pool: Rs. 28,500</p>
+     <p style="margin-top:13px;color:var(--muted);font-size:11px">Duration: 19 months · Monthly pool: Rs. 28,500</p>
     </div>
     <div class="panel">
-     <h3>Committee Overview</h3>
+     <h3>Committee Financial Structure</h3>
      <div class="stats" style="margin:0">
-      <div class="stat"><small>Contribution / Member / Month</small><h2>Rs. 1,500</h2></div>
-      <div class="stat"><small>Monthly Committee Pool</small><h2>Rs. 28,500</h2></div>
-      <div class="stat"><small>Committee Duration</small><h2>19 Months</h2></div>
-      <div class="stat"><small>Daily Contribution</small><h2>Rs. 50</h2></div>
+      <div class="stat"><small>DAILY CONTRIBUTION</small><h2>Rs. 50</h2></div>
+      <div class="stat"><small>MONTHLY PER MEMBER</small><h2>Rs. 1,500</h2></div>
+      <div class="stat"><small>MONTHLY POOL</small><h2>Rs. 28,500</h2></div>
+      <div class="stat"><small>TOTAL DURATION</small><h2>19 Months</h2></div>
      </div>
     </div>
     <div class="panel">
@@ -245,10 +249,7 @@ footer{text-align:center;padding:22px;color:#8791a3;font-size:11px;border-top:1p
    </section>
 
    <section class="page" id="members">
-    <div class="page-heading">
-     <div><h2>Members Management</h2><p>Add and manage committee members.</p></div>
-     <button class="gold-btn" id="showMemberForm">+ Add Member</button>
-    </div>
+    <div class="page-heading"><div><h2>Members Management</h2><p>Member profiles and registration details.</p></div><button class="gold-btn" id="showMemberForm">+ Add Member</button></div>
     <div class="panel hidden" id="memberPanel">
      <h3 id="memberFormTitle">Add New Member</h3>
      <form id="memberForm">
@@ -260,19 +261,14 @@ footer{text-align:center;padding:22px;color:#8791a3;font-size:11px;border-top:1p
        <div class="field"><label>Member Number</label><input id="mNumber" placeholder="e.g. 01"></div>
        <div class="field"><label>Photo URL</label><input id="mPhoto" type="url" placeholder="https://..."></div>
        <div class="field"><label>Address</label><input id="mAddress"></div>
-       <div class="field"><label>Account Status</label>
-        <select id="mActive"><option value="true">Active</option><option value="false">Inactive</option></select>
-       </div>
+       <div class="field"><label>Account Status</label><select id="mActive"><option value="true">Active</option><option value="false">Inactive</option></select></div>
       </div>
-      <div class="form-actions">
-       <button class="primary" type="submit">Save Member</button>
-       <button class="action-btn" type="button" id="cancelMember">Cancel</button>
-      </div>
+      <div class="form-actions"><button class="primary" type="submit">Save Member</button><button class="action-btn" type="button" id="cancelMember">Cancel</button></div>
      </form>
     </div>
     <div class="panel">
      <h3>All Committee Members</h3>
-     <input class="search field search" id="memberSearch" placeholder="Search member name or number">
+     <input class="field search" id="memberSearch" placeholder="Search member name, number or phone">
      <div class="table-wrap"><table>
       <thead><tr><th>Photo</th><th>Member No.</th><th>Name</th><th>Father</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead>
       <tbody id="membersTable"><tr><td colspan="7" class="empty">Loading...</td></tr></tbody>
@@ -281,10 +277,7 @@ footer{text-align:center;padding:22px;color:#8791a3;font-size:11px;border-top:1p
    </section>
 
    <section class="page" id="payments">
-    <div class="page-heading">
-     <div><h2>Payment Management</h2><p>Record monthly member contributions.</p></div>
-     <button class="gold-btn" id="showPaymentForm">+ Record Payment</button>
-    </div>
+    <div class="page-heading"><div><h2>Payment Management</h2><p>Monthly contributions and payment history.</p></div><button class="gold-btn" id="showPaymentForm">+ Record Payment</button></div>
     <div class="panel hidden" id="paymentPanel">
      <h3 id="paymentFormTitle">New Contribution Record</h3>
      <form id="paymentForm">
@@ -302,15 +295,12 @@ footer{text-align:center;padding:22px;color:#8791a3;font-size:11px;border-top:1p
        <div class="field"><label>Month / Cycle</label><input id="pMonth" placeholder="e.g. Month 12"></div>
       </div>
       <div class="field" style="margin-top:13px"><label>Comments / Remarks</label><textarea id="pRemarks" rows="3"></textarea></div>
-      <div class="form-actions">
-       <button class="primary" type="submit">Save Payment</button>
-       <button class="action-btn" type="button" id="cancelPayment">Cancel</button>
-      </div>
+      <div class="form-actions"><button class="primary" type="submit">Save Payment</button><button class="action-btn" type="button" id="cancelPayment">Cancel</button></div>
      </form>
     </div>
     <div class="panel">
      <h3>Payment History</h3>
-     <input class="search field search" id="paymentSearch" placeholder="Search by member or month">
+     <input class="field search" id="paymentSearch" placeholder="Search by member or month">
      <div class="table-wrap"><table>
       <thead><tr><th>Member</th><th>Amount</th><th>Date & Time</th><th>Given By</th><th>Received By</th><th>Status</th><th>Agreement</th><th>Remarks</th><th>Action</th></tr></thead>
       <tbody id="paymentsTable"><tr><td colspan="9" class="empty">Loading...</td></tr></tbody>
@@ -319,10 +309,7 @@ footer{text-align:center;padding:22px;color:#8791a3;font-size:11px;border-top:1p
    </section>
 
    <section class="page" id="winners">
-    <div class="page-heading">
-     <div><h2>Committee Winners</h2><p>Record and view committee payouts.</p></div>
-     <button class="gold-btn" id="showWinnerForm">+ Add Winner</button>
-    </div>
+    <div class="page-heading"><div><h2>Committee Winners</h2><p>Committee payout records and history.</p></div><button class="gold-btn" id="showWinnerForm">+ Add Winner</button></div>
     <div class="panel hidden" id="winnerPanel">
      <h3 id="winnerFormTitle">Record Committee Payout</h3>
      <form id="winnerForm">
@@ -340,15 +327,12 @@ footer{text-align:center;padding:22px;color:#8791a3;font-size:11px;border-top:1p
        <div class="field"><label>Status</label><select id="wStatus"><option>Received</option><option>Pending</option></select></div>
       </div>
       <div class="field" style="margin-top:13px"><label>Comments / Remarks</label><textarea id="wRemarks" rows="3"></textarea></div>
-      <div class="form-actions">
-       <button class="primary" type="submit">Save Winner</button>
-       <button class="action-btn" type="button" id="cancelWinner">Cancel</button>
-      </div>
+      <div class="form-actions"><button class="primary" type="submit">Save Winner</button><button class="action-btn" type="button" id="cancelWinner">Cancel</button></div>
      </form>
     </div>
     <div class="panel">
      <h3>Winner History</h3>
-     <input class="search field search" id="winnerSearch" placeholder="Search winner or month">
+     <input class="field search" id="winnerSearch" placeholder="Search winner or month">
      <div class="table-wrap"><table>
       <thead><tr><th>Winner</th><th>Amount</th><th>Month</th><th>Date</th><th>Given By</th><th>Received By</th><th>Status</th><th>Remarks</th><th>Action</th></tr></thead>
       <tbody id="winnersTable"><tr><td colspan="9" class="empty">Loading...</td></tr></tbody>
@@ -357,20 +341,17 @@ footer{text-align:center;padding:22px;color:#8791a3;font-size:11px;border-top:1p
    </section>
 
    <section class="page" id="reports">
-    <div class="page-heading">
-     <div><h2>Reports & Records</h2><p>Print the currently displayed report.</p></div>
-     <button class="gold-btn" id="printBtn">Print Report</button>
-    </div>
-    <div class="notice">Reports are based on saved records. Please verify entries before printing.</div>
+    <div class="page-heading"><div><h2>Reports & Records</h2><p>Financial summary based on saved records.</p></div><button class="gold-btn" id="printBtn">Print Report</button></div>
+    <div class="notice">Reports use the saved records currently available in Firebase. Verify entries before printing.</div>
     <div class="stats">
-     <div class="stat"><small>Total Members</small><h2 id="reportMembers">0</h2></div>
-     <div class="stat"><small>Paid Contributions</small><h2 id="reportPaid">Rs. 0</h2></div>
-     <div class="stat"><small>Pending Contributions</small><h2 id="reportPending">Rs. 0</h2></div>
-     <div class="stat"><small>Received Payouts</small><h2 id="reportPayouts">Rs. 0</h2></div>
+     <div class="stat"><small>TOTAL MEMBERS</small><h2 id="reportMembers">0</h2></div>
+     <div class="stat"><small>PAID CONTRIBUTIONS</small><h2 id="reportPaid">Rs. 0</h2></div>
+     <div class="stat"><small>PENDING CONTRIBUTIONS</small><h2 id="reportPending">Rs. 0</h2></div>
+     <div class="stat"><small>RECEIVED PAYOUTS</small><h2 id="reportPayouts">Rs. 0</h2></div>
     </div>
     <div class="panel">
      <h3>Committee Calculation</h3>
-     <p style="line-height:2;color:#52627a;font-size:14px">
+     <p style="line-height:2.1;color:var(--muted);font-size:13px">
       Members: 19<br>Daily contribution per member: Rs. 50<br>
       Monthly contribution per member: Rs. 1,500<br>
       Monthly committee pool: Rs. 28,500<br>
@@ -385,15 +366,9 @@ footer{text-align:center;padding:22px;color:#8791a3;font-size:11px;border-top:1p
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {
- getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {
- getFirestore,collection,doc,getDoc,getDocs,addDoc,updateDoc,
- deleteDoc,serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,getDocs,addDoc,updateDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-/* Firebase project configuration */
 const firebaseConfig={
  apiKey:"AIzaSyARQTqaZFgFeBYWk1FrlCY2GU6MGoSh37A",
  authDomain:"hk--online-committee-67ba9.firebaseapp.com",
@@ -403,119 +378,62 @@ const firebaseConfig={
  appId:"1:988779090688:web:282bc7fdf30da31358d9e5",
  measurementId:"G-BY5VCNEMB6"
 };
-
 const firebaseApp=initializeApp(firebaseConfig);
 const auth=getAuth(firebaseApp);
 const db=getFirestore(firebaseApp);
 const $=id=>document.getElementById(id);
 
-let members=[],payments=[],winners=[],currentUser=null;
-let authProcessing=false;
-
-function safe(v){
- return String(v??"").replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
+let members=[],payments=[],winners=[],currentUser=null,authProcessing=false;
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function money(v){return "Rs. "+Number(v||0).toLocaleString("en-PK");}
-function localDate(){
- const d=new Date();
- return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),
- String(d.getDate()).padStart(2,"0")].join("-");
-}
+function localDate(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
 function showLoginError(m){$("loginError").textContent=m||"";}
-function setLoginBusy(b){
- $("loginButton").disabled=b;
- $("loginButton").textContent=b?"PLEASE WAIT...":"LOGIN TO PORTAL";
-}
-function showApp(){
- $("loginScreen").style.display="none";
- $("app").style.display="block";
-}
-function showLogin(){
- $("app").style.display="none";
- $("loginScreen").style.display="flex";
-}
-function statusBadge(status){
- const s=String(status||"").toLowerCase();
- if(["paid","received","ok","active"].includes(s))
-  return '<span class="status ok">'+safe(status)+'</span>';
- if(s==="pending")
-  return '<span class="status pending">'+safe(status)+'</span>';
- return '<span class="status no">'+safe(status||"Not OK")+'</span>';
+function setLoginBusy(b){$("loginButton").disabled=b;$("loginButton").textContent=b?"PLEASE WAIT...":"SIGN IN TO PORTAL";}
+function showApp(){$("loginScreen").style.display="none";$("app").style.display="block";}
+function showLogin(){$("app").style.display="none";$("loginScreen").style.display="flex";}
+function statusBadge(s){
+ const v=String(s||"").toLowerCase();
+ const cls=["paid","received","ok","active"].includes(v)?"ok":v==="pending"?"pending":"no";
+ return '<span class="status '+cls+'">'+safe(s||"Not OK")+'</span>';
 }
 async function checkAdmin(user){
- const ref=doc(db,"members",user.uid);
- const snap=await getDoc(ref);
- if(!snap.exists())throw new Error("Admin profile not found. Check the members document ID against the Authentication UID.");
+ const snap=await getDoc(doc(db,"members",user.uid));
+ if(!snap.exists())throw new Error("Admin profile not found. Check that the members document ID matches the Authentication UID.");
  const data=snap.data();
  if(data.role!=="admin")throw new Error("This account does not have the Admin role.");
  if(data.active!==true)throw new Error("Admin account is inactive. The active field must be boolean true.");
 }
-
-/* Password visibility */
 $("togglePassword").addEventListener("click",()=>{
  const p=$("password"),hidden=p.type==="password";
- p.type=hidden?"text":"password";
- $("togglePassword").textContent=hidden?"HIDE":"SHOW";
+ p.type=hidden?"text":"password";$("togglePassword").textContent=hidden?"HIDE":"SHOW";
 });
-
-/* Login: sign in only. Admin verification is handled once by auth observer. */
 $("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
- showLoginError("");
- $("loginInfo").textContent="";
- setLoginBusy(true);
+ e.preventDefault();showLoginError("");$("loginInfo").textContent="";setLoginBusy(true);
  try{
-  await signInWithEmailAndPassword(
-   auth,$("email").value.trim(),$("password").value
-  );
+  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
   $("password").value="";
   $("loginInfo").textContent="Login received. Verifying administrator access...";
  }catch(err){
   let msg=err.message||"Login failed.";
-  if(["auth/invalid-credential","auth/wrong-password","auth/user-not-found"].includes(err.code))
-   msg="Email or password is incorrect.";
-  else if(err.code==="auth/too-many-requests")
-   msg="Too many attempts. Please wait and try again.";
-  else if(err.code==="auth/network-request-failed")
-   msg="Network error. Check your internet connection.";
+  if(["auth/invalid-credential","auth/wrong-password","auth/user-not-found"].includes(err.code))msg="Email or password is incorrect.";
+  else if(err.code==="auth/too-many-requests")msg="Too many attempts. Please wait and try again.";
+  else if(err.code==="auth/network-request-failed")msg="Network error. Check your internet connection.";
   showLoginError(msg);
- }finally{
-  setLoginBusy(false);
- }
+ }finally{setLoginBusy(false);}
 });
-
-/* One authentication observer: validates and loads the portal once. */
 onAuthStateChanged(auth,async user=>{
- if(!user){
-  currentUser=null;
-  showLogin();
-  return;
- }
+ if(!user){currentUser=null;showLogin();return;}
  if(authProcessing)return;
  if(currentUser&&currentUser.uid===user.uid)return;
- authProcessing=true;
- setLoginBusy(true);
+ authProcessing=true;setLoginBusy(true);
  try{
-  await checkAdmin(user);
-  currentUser=user;
-  showApp();
-  await loadAll();
+  await checkAdmin(user);currentUser=user;showApp();await loadAll();
  }catch(err){
-  currentUser=null;
-  showLogin();
-  showLoginError(err.message||"Administrator verification failed.");
+  currentUser=null;showLogin();showLoginError(err.message||"Administrator verification failed.");
   try{await signOut(auth);}catch(_){}
- }finally{
-  authProcessing=false;
-  setLoginBusy(false);
- }
+ }finally{authProcessing=false;setLoginBusy(false);}
 });
-
-$("logoutBtn").addEventListener("click",async()=>{
- try{await signOut(auth);}catch(err){alert(err.message);}
-});
+$("logoutBtn").addEventListener("click",async()=>{try{await signOut(auth);}catch(err){alert(err.message);}});
 $("menuBtn").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
 
 document.querySelectorAll(".nav-btn[data-page]").forEach(btn=>{
@@ -524,41 +442,22 @@ document.querySelectorAll(".nav-btn[data-page]").forEach(btn=>{
   document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.classList.remove("active"));
   btn.classList.add("active");
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  $(page).classList.add("active");
-  $("topTitle").textContent=btn.textContent.trim();
-  $("sidebar").classList.remove("open");
-  if(page==="reports")updateReports();
+  $(page).classList.add("active");$("topTitle").textContent=btn.textContent.trim();
+  $("sidebar").classList.remove("open");if(page==="reports")updateReports();
  });
 });
-
 function openPanel(id){$(id).classList.remove("hidden");}
 function closePanel(id){$(id).classList.add("hidden");}
 function setToday(id){$(id).value=localDate();}
 
 /* Member form */
-$("showMemberForm").addEventListener("click",()=>{
- $("memberForm").reset();$("memberId").value="";
- $("memberFormTitle").textContent="Add New Member";
- openPanel("memberPanel");
-});
+$("showMemberForm").addEventListener("click",()=>{$("memberForm").reset();$("memberId").value="";$("memberFormTitle").textContent="Add New Member";openPanel("memberPanel");});
 $("cancelMember").addEventListener("click",()=>closePanel("memberPanel"));
-
 /* Payment form */
-$("showPaymentForm").addEventListener("click",()=>{
- $("paymentForm").reset();$("paymentId").value="";
- $("paymentFormTitle").textContent="New Contribution Record";
- $("pAmount").value=1500;setToday("pDate");
- openPanel("paymentPanel");
-});
+$("showPaymentForm").addEventListener("click",()=>{$("paymentForm").reset();$("paymentId").value="";$("paymentFormTitle").textContent="New Contribution Record";$("pAmount").value=1500;setToday("pDate");openPanel("paymentPanel");});
 $("cancelPayment").addEventListener("click",()=>closePanel("paymentPanel"));
-
 /* Winner form */
-$("showWinnerForm").addEventListener("click",()=>{
- $("winnerForm").reset();$("winnerId").value="";
- $("winnerFormTitle").textContent="Record Committee Payout";
- $("wAmount").value=28500;setToday("wDate");
- openPanel("winnerPanel");
-});
+$("showWinnerForm").addEventListener("click",()=>{$("winnerForm").reset();$("winnerId").value="";$("winnerFormTitle").textContent="Record Committee Payout";$("wAmount").value=28500;setToday("wDate");openPanel("winnerPanel");});
 $("cancelWinner").addEventListener("click",()=>closePanel("winnerPanel"));
 
 async function loadCollection(name){
@@ -567,19 +466,11 @@ async function loadCollection(name){
 }
 async function loadAll(){
  try{
-  const [m,p,w]=await Promise.all([
-   loadCollection("members"),
-   loadCollection("payments"),
-   loadCollection("winners")
-  ]);
-  members=m.filter(x=>x.role!=="admin");
-  payments=p;
-  winners=w;
-  renderAll();
+  const [m,p,w]=await Promise.all([loadCollection("members"),loadCollection("payments"),loadCollection("winners")]);
+  members=m.filter(x=>x.role!=="admin");payments=p;winners=w;renderAll();
  }catch(err){
   console.error(err);
-  alert("Could not load records: "+err.message+
-   "\nCheck Firestore Rules and collection permissions.");
+  alert("Could not load records: "+err.message+"\nCheck Firestore Rules and collection permissions.");
  }
 }
 function renderAll(){
@@ -590,257 +481,141 @@ function renderAll(){
  const completed=winners.filter(w=>w.status==="Received").length;
  $("progressText").textContent=completed+" of 19 months completed";
  $("progressBar").style.width=Math.min(100,completed/19*100)+"%";
- renderMembers();renderPayments();renderWinners();
- updateReports();fillMemberSelects();
+ renderMembers();renderPayments();renderWinners();updateReports();fillMemberSelects();
 }
 
 /* Members */
 function renderMembers(){
  const q=$("memberSearch").value.toLowerCase();
- const list=members.filter(m=>
-  String(m.name||"").toLowerCase().includes(q)||
-  String(m.memberNumber||"").toLowerCase().includes(q)||
-  String(m.phone||"").toLowerCase().includes(q)
- );
+ const list=members.filter(m=>String(m.name||"").toLowerCase().includes(q)||String(m.memberNumber||"").toLowerCase().includes(q)||String(m.phone||"").toLowerCase().includes(q));
  const body=$("membersTable");
- if(!list.length){
-  body.innerHTML='<tr><td colspan="7" class="empty">No matching members found.</td></tr>';
-  return;
- }
- body.innerHTML=list.map(m=>`
- <tr>
-  <td>${m.photoURL?`<img class="photo" src="${safe(m.photoURL)}" alt="Member photo" loading="lazy" onerror="this.style.display='none'">`:"-"}</td>
-  <td>${safe(m.memberNumber||"-")}</td>
-  <td>${safe(m.name||"-")}</td>
-  <td>${safe(m.fatherName||"-")}</td>
-  <td>${safe(m.phone||"-")}</td>
-  <td>${statusBadge(m.active===false?"Inactive":"Active")}</td>
-  <td>
-   <button class="action-btn" data-edit-member="${safe(m.id)}">Edit</button>
-   <button class="action-btn danger" data-delete-member="${safe(m.id)}">Delete</button>
-  </td>
+ if(!list.length){body.innerHTML='<tr><td colspan="7" class="empty">No matching members found.</td></tr>';return;}
+ body.innerHTML=list.map(m=>`<tr>
+ <td>${m.photoURL?`<img class="photo" src="${safe(m.photoURL)}" alt="Member photo" loading="lazy" onerror="this.style.display='none'">`:"-"}</td>
+ <td>${safe(m.memberNumber||"-")}</td><td>${safe(m.name||"-")}</td>
+ <td>${safe(m.fatherName||"-")}</td><td>${safe(m.phone||"-")}</td>
+ <td>${statusBadge(m.active===false?"Inactive":"Active")}</td>
+ <td><button class="action-btn" data-edit-member="${safe(m.id)}">Edit</button> <button class="action-btn danger" data-delete-member="${safe(m.id)}">Delete</button></td>
  </tr>`).join("");
- body.querySelectorAll("[data-edit-member]").forEach(b=>
-  b.addEventListener("click",()=>editMember(b.dataset.editMember)));
- body.querySelectorAll("[data-delete-member]").forEach(b=>
-  b.addEventListener("click",()=>removeMember(b.dataset.deleteMember)));
+ body.querySelectorAll("[data-edit-member]").forEach(b=>b.addEventListener("click",()=>editMember(b.dataset.editMember)));
+ body.querySelectorAll("[data-delete-member]").forEach(b=>b.addEventListener("click",()=>removeMember(b.dataset.deleteMember)));
 }
 $("memberSearch").addEventListener("input",renderMembers);
-
 function editMember(id){
  const m=members.find(x=>x.id===id);if(!m)return;
- $("memberId").value=m.id;
- $("mName").value=m.name||"";
- $("mFather").value=m.fatherName||"";
- $("mPhone").value=m.phone||"";
- $("mNumber").value=m.memberNumber||"";
- $("mPhoto").value=m.photoURL||"";
- $("mAddress").value=m.address||"";
- $("mActive").value=String(m.active!==false);
- $("memberFormTitle").textContent="Edit Member";
- openPanel("memberPanel");
- window.scrollTo({top:0,behavior:"smooth"});
+ $("memberId").value=m.id;$("mName").value=m.name||"";$("mFather").value=m.fatherName||"";
+ $("mPhone").value=m.phone||"";$("mNumber").value=m.memberNumber||"";
+ $("mPhoto").value=m.photoURL||"";$("mAddress").value=m.address||"";
+ $("mActive").value=String(m.active!==false);$("memberFormTitle").textContent="Edit Member";
+ openPanel("memberPanel");window.scrollTo({top:0,behavior:"smooth"});
 }
 async function removeMember(id){
  if(!confirm("Delete this member? Existing payment and winner history will remain."))return;
- try{
-  await deleteDoc(doc(db,"members",id));
-  await loadAll();
- }catch(err){alert("Delete failed: "+err.message);}
+ try{await deleteDoc(doc(db,"members",id));await loadAll();}catch(err){alert("Delete failed: "+err.message);}
 }
 $("memberForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const id=$("memberId").value;
- const data={
-  name:$("mName").value.trim(),
-  fatherName:$("mFather").value.trim(),
-  phone:$("mPhone").value.trim(),
-  memberNumber:$("mNumber").value.trim(),
-  photoURL:$("mPhoto").value.trim(),
-  address:$("mAddress").value.trim(),
-  active:$("mActive").value==="true",
-  updatedAt:serverTimestamp()
- };
+ e.preventDefault();const id=$("memberId").value;
+ const data={name:$("mName").value.trim(),fatherName:$("mFather").value.trim(),phone:$("mPhone").value.trim(),memberNumber:$("mNumber").value.trim(),photoURL:$("mPhoto").value.trim(),address:$("mAddress").value.trim(),active:$("mActive").value==="true",updatedAt:serverTimestamp()};
  try{
   if(id)await updateDoc(doc(db,"members",id),data);
-  else{
-   data.createdAt=serverTimestamp();
-   await addDoc(collection(db,"members"),data);
-  }
-  $("memberForm").reset();$("memberId").value="";
-  closePanel("memberPanel");await loadAll();
-  alert("Member saved successfully.");
+  else{data.createdAt=serverTimestamp();await addDoc(collection(db,"members"),data);}
+  $("memberForm").reset();$("memberId").value="";closePanel("memberPanel");await loadAll();alert("Member saved successfully.");
  }catch(err){alert("Could not save member: "+err.message);}
 });
-
-/* Member dropdowns */
 function fillMemberSelects(){
- const options='<option value="">Select Member</option>'+
- members.map(m=>`<option value="${safe(m.id)}">${safe(m.name)}${m.memberNumber?" - "+safe(m.memberNumber):""}</option>`).join("");
- $("pMember").innerHTML=options;
- $("wMember").innerHTML=options;
+ const options='<option value="">Select Member</option>'+members.map(m=>`<option value="${safe(m.id)}">${safe(m.name)}${m.memberNumber?" - "+safe(m.memberNumber):""}</option>`).join("");
+ $("pMember").innerHTML=options;$("wMember").innerHTML=options;
 }
 
 /* Payments */
 $("paymentForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const member=members.find(m=>m.id===$("pMember").value);
+ e.preventDefault();const member=members.find(m=>m.id===$("pMember").value);
  if(!member){alert("Please select a member.");return;}
- const data={
-  memberId:member.id,memberName:member.name||"",
-  amount:Number($("pAmount").value),date:$("pDate").value,
-  time:$("pTime").value,givenBy:$("pGivenBy").value.trim(),
-  receivedBy:$("pReceivedBy").value.trim(),
-  witness:$("pWitness").value.trim(),
-  agreement:$("pAgreement").value,status:$("pStatus").value,
-  month:$("pMonth").value.trim(),remarks:$("pRemarks").value.trim(),
-  updatedAt:serverTimestamp()
- };
+ const data={memberId:member.id,memberName:member.name||"",amount:Number($("pAmount").value),date:$("pDate").value,time:$("pTime").value,givenBy:$("pGivenBy").value.trim(),receivedBy:$("pReceivedBy").value.trim(),witness:$("pWitness").value.trim(),agreement:$("pAgreement").value,status:$("pStatus").value,month:$("pMonth").value.trim(),remarks:$("pRemarks").value.trim(),updatedAt:serverTimestamp()};
  if(!Number.isFinite(data.amount)||data.amount<=0){alert("Enter a valid amount.");return;}
  try{
   const id=$("paymentId").value;
   if(id)await updateDoc(doc(db,"payments",id),data);
   else{data.createdAt=serverTimestamp();await addDoc(collection(db,"payments"),data);}
-  $("paymentForm").reset();$("paymentId").value="";
-  closePanel("paymentPanel");await loadAll();
-  alert("Payment record saved.");
+  $("paymentForm").reset();$("paymentId").value="";closePanel("paymentPanel");await loadAll();alert("Payment record saved.");
  }catch(err){alert("Could not save payment: "+err.message);}
 });
 function editPayment(id){
  const p=payments.find(x=>x.id===id);if(!p)return;
- $("paymentId").value=p.id;
- $("pMember").value=p.memberId||"";
- $("pAmount").value=p.amount||1500;
- $("pDate").value=p.date||localDate();
- $("pTime").value=p.time||"";
- $("pGivenBy").value=p.givenBy||"";
- $("pReceivedBy").value=p.receivedBy||"";
- $("pWitness").value=p.witness||"";
- $("pAgreement").value=p.agreement||"OK";
- $("pStatus").value=p.status||"Paid";
- $("pMonth").value=p.month||"";
- $("pRemarks").value=p.remarks||"";
- $("paymentFormTitle").textContent="Edit Payment Record";
+ $("paymentId").value=p.id;$("pMember").value=p.memberId||"";$("pAmount").value=p.amount||1500;
+ $("pDate").value=p.date||localDate();$("pTime").value=p.time||"";
+ $("pGivenBy").value=p.givenBy||"";$("pReceivedBy").value=p.receivedBy||"";
+ $("pWitness").value=p.witness||"";$("pAgreement").value=p.agreement||"OK";
+ $("pStatus").value=p.status||"Paid";$("pMonth").value=p.month||"";
+ $("pRemarks").value=p.remarks||"";$("paymentFormTitle").textContent="Edit Payment Record";
  openPanel("paymentPanel");window.scrollTo({top:0,behavior:"smooth"});
 }
 async function removePayment(id){
  if(!confirm("Delete this payment record?"))return;
- try{await deleteDoc(doc(db,"payments",id));await loadAll();}
- catch(err){alert("Delete failed: "+err.message);}
+ try{await deleteDoc(doc(db,"payments",id));await loadAll();}catch(err){alert("Delete failed: "+err.message);}
 }
 function renderPayments(){
  const q=$("paymentSearch").value.toLowerCase();
  const sorted=[...payments].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
- const list=sorted.filter(p=>
-  String(p.memberName||"").toLowerCase().includes(q)||
-  String(p.month||"").toLowerCase().includes(q)
- );
+ const list=sorted.filter(p=>String(p.memberName||"").toLowerCase().includes(q)||String(p.month||"").toLowerCase().includes(q));
  const body=$("paymentsTable");
- if(!list.length){
-  body.innerHTML='<tr><td colspan="9" class="empty">No matching payment records.</td></tr>';
- }else{
-  body.innerHTML=list.map(p=>`
-  <tr>
-   <td>${safe(p.memberName||"-")}</td><td>${money(p.amount)}</td>
-   <td>${safe(p.date||"-")} ${safe(p.time||"")}</td>
-   <td>${safe(p.givenBy||"-")}</td><td>${safe(p.receivedBy||"-")}</td>
-   <td>${statusBadge(p.status)}</td><td>${statusBadge(p.agreement)}</td>
-   <td>${safe(p.remarks||"-")}</td>
-   <td><button class="action-btn" data-edit-payment="${safe(p.id)}">Edit</button>
-   <button class="action-btn danger" data-delete-payment="${safe(p.id)}">Delete</button></td>
-  </tr>`).join("");
-  body.querySelectorAll("[data-edit-payment]").forEach(b=>
-   b.addEventListener("click",()=>editPayment(b.dataset.editPayment)));
-  body.querySelectorAll("[data-delete-payment]").forEach(b=>
-   b.addEventListener("click",()=>removePayment(b.dataset.deletePayment)));
+ if(!list.length)body.innerHTML='<tr><td colspan="9" class="empty">No matching payment records.</td></tr>';
+ else{
+  body.innerHTML=list.map(p=>`<tr><td>${safe(p.memberName||"-")}</td><td>${money(p.amount)}</td><td>${safe(p.date||"-")} ${safe(p.time||"")}</td><td>${safe(p.givenBy||"-")}</td><td>${safe(p.receivedBy||"-")}</td><td>${statusBadge(p.status)}</td><td>${statusBadge(p.agreement)}</td><td>${safe(p.remarks||"-")}</td><td><button class="action-btn" data-edit-payment="${safe(p.id)}">Edit</button> <button class="action-btn danger" data-delete-payment="${safe(p.id)}">Delete</button></td></tr>`).join("");
+  body.querySelectorAll("[data-edit-payment]").forEach(b=>b.addEventListener("click",()=>editPayment(b.dataset.editPayment)));
+  body.querySelectorAll("[data-delete-payment]").forEach(b=>b.addEventListener("click",()=>removePayment(b.dataset.deletePayment)));
  }
- $("recentPayments").innerHTML=sorted.slice(0,5).map(p=>`
- <tr><td>${safe(p.memberName||"-")}</td><td>${money(p.amount)}</td>
- <td>${safe(p.date||"-")}</td><td>${statusBadge(p.status)}</td></tr>`).join("")||
- '<tr><td colspan="4" class="empty">No payments yet.</td></tr>';
+ $("recentPayments").innerHTML=sorted.slice(0,5).map(p=>`<tr><td>${safe(p.memberName||"-")}</td><td>${money(p.amount)}</td><td>${safe(p.date||"-")}</td><td>${statusBadge(p.status)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">No payments yet.</td></tr>';
 }
 $("paymentSearch").addEventListener("input",renderPayments);
 
 /* Winners */
 $("winnerForm").addEventListener("submit",async e=>{
- e.preventDefault();
- const member=members.find(m=>m.id===$("wMember").value);
+ e.preventDefault();const member=members.find(m=>m.id===$("wMember").value);
  if(!member){alert("Please select a winner.");return;}
- const data={
-  memberId:member.id,memberName:member.name||"",
-  amount:Number($("wAmount").value),month:$("wMonth").value.trim(),
-  date:$("wDate").value,time:$("wTime").value,
-  givenBy:$("wGivenBy").value.trim(),
-  receivedBy:$("wReceivedBy").value.trim(),
-  witness:$("wWitness").value.trim(),
-  agreement:$("wAgreement").value,status:$("wStatus").value,
-  remarks:$("wRemarks").value.trim(),updatedAt:serverTimestamp()
- };
+ const data={memberId:member.id,memberName:member.name||"",amount:Number($("wAmount").value),month:$("wMonth").value.trim(),date:$("wDate").value,time:$("wTime").value,givenBy:$("wGivenBy").value.trim(),receivedBy:$("wReceivedBy").value.trim(),witness:$("wWitness").value.trim(),agreement:$("wAgreement").value,status:$("wStatus").value,remarks:$("wRemarks").value.trim(),updatedAt:serverTimestamp()};
  if(!Number.isFinite(data.amount)||data.amount<=0){alert("Enter a valid payout amount.");return;}
  try{
   const id=$("winnerId").value;
   if(id)await updateDoc(doc(db,"winners",id),data);
   else{data.createdAt=serverTimestamp();await addDoc(collection(db,"winners"),data);}
-  $("winnerForm").reset();$("winnerId").value="";
-  closePanel("winnerPanel");await loadAll();
-  alert("Winner record saved.");
+  $("winnerForm").reset();$("winnerId").value="";closePanel("winnerPanel");await loadAll();alert("Winner record saved.");
  }catch(err){alert("Could not save winner: "+err.message);}
 });
 function editWinner(id){
  const w=winners.find(x=>x.id===id);if(!w)return;
- $("winnerId").value=w.id;$("wMember").value=w.memberId||"";
- $("wAmount").value=w.amount||28500;$("wMonth").value=w.month||"";
- $("wDate").value=w.date||localDate();$("wTime").value=w.time||"";
+ $("winnerId").value=w.id;$("wMember").value=w.memberId||"";$("wAmount").value=w.amount||28500;
+ $("wMonth").value=w.month||"";$("wDate").value=w.date||localDate();$("wTime").value=w.time||"";
  $("wGivenBy").value=w.givenBy||"";$("wReceivedBy").value=w.receivedBy||"";
  $("wWitness").value=w.witness||"";$("wAgreement").value=w.agreement||"OK";
  $("wStatus").value=w.status||"Received";$("wRemarks").value=w.remarks||"";
- $("winnerFormTitle").textContent="Edit Winner Record";
- openPanel("winnerPanel");window.scrollTo({top:0,behavior:"smooth"});
+ $("winnerFormTitle").textContent="Edit Winner Record";openPanel("winnerPanel");
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 async function removeWinner(id){
  if(!confirm("Delete this winner record?"))return;
- try{await deleteDoc(doc(db,"winners",id));await loadAll();}
- catch(err){alert("Delete failed: "+err.message);}
+ try{await deleteDoc(doc(db,"winners",id));await loadAll();}catch(err){alert("Delete failed: "+err.message);}
 }
 function renderWinners(){
  const q=$("winnerSearch").value.toLowerCase();
- const list=[...winners].sort((a,b)=>(b.date||"").localeCompare(a.date||""))
- .filter(w=>String(w.memberName||"").toLowerCase().includes(q)||
- String(w.month||"").toLowerCase().includes(q));
+ const list=[...winners].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).filter(w=>String(w.memberName||"").toLowerCase().includes(q)||String(w.month||"").toLowerCase().includes(q));
  const body=$("winnersTable");
- if(!list.length){
-  body.innerHTML='<tr><td colspan="9" class="empty">No matching winner records.</td></tr>';
-  return;
- }
- body.innerHTML=list.map(w=>`
- <tr><td>${safe(w.memberName||"-")}</td><td>${money(w.amount)}</td>
- <td>${safe(w.month||"-")}</td><td>${safe(w.date||"-")} ${safe(w.time||"")}</td>
- <td>${safe(w.givenBy||"-")}</td><td>${safe(w.receivedBy||"-")}</td>
- <td>${statusBadge(w.status)}</td><td>${safe(w.remarks||"-")}</td>
- <td><button class="action-btn" data-edit-winner="${safe(w.id)}">Edit</button>
- <button class="action-btn danger" data-delete-winner="${safe(w.id)}">Delete</button></td></tr>`).join("");
- body.querySelectorAll("[data-edit-winner]").forEach(b=>
-  b.addEventListener("click",()=>editWinner(b.dataset.editWinner)));
- body.querySelectorAll("[data-delete-winner]").forEach(b=>
-  b.addEventListener("click",()=>removeWinner(b.dataset.deleteWinner)));
+ if(!list.length){body.innerHTML='<tr><td colspan="9" class="empty">No matching winner records.</td></tr>';return;}
+ body.innerHTML=list.map(w=>`<tr><td>${safe(w.memberName||"-")}</td><td>${money(w.amount)}</td><td>${safe(w.month||"-")}</td><td>${safe(w.date||"-")} ${safe(w.time||"")}</td><td>${safe(w.givenBy||"-")}</td><td>${safe(w.receivedBy||"-")}</td><td>${statusBadge(w.status)}</td><td>${safe(w.remarks||"-")}</td><td><button class="action-btn" data-edit-winner="${safe(w.id)}">Edit</button> <button class="action-btn danger" data-delete-winner="${safe(w.id)}">Delete</button></td></tr>`).join("");
+ body.querySelectorAll("[data-edit-winner]").forEach(b=>b.addEventListener("click",()=>editWinner(b.dataset.editWinner)));
+ body.querySelectorAll("[data-delete-winner]").forEach(b=>b.addEventListener("click",()=>removeWinner(b.dataset.deleteWinner)));
 }
 $("winnerSearch").addEventListener("input",renderWinners);
 
 /* Reports */
 function updateReports(){
- const paid=payments.filter(p=>p.status==="Paid")
- .reduce((s,p)=>s+Number(p.amount||0),0);
- const pending=payments.filter(p=>p.status==="Pending")
- .reduce((s,p)=>s+Number(p.amount||0),0);
- const payouts=winners.filter(w=>w.status==="Received")
- .reduce((s,w)=>s+Number(w.amount||0),0);
- $("reportMembers").textContent=members.length;
- $("reportPaid").textContent=money(paid);
- $("reportPending").textContent=money(pending);
- $("reportPayouts").textContent=money(payouts);
+ const paid=payments.filter(p=>p.status==="Paid").reduce((s,p)=>s+Number(p.amount||0),0);
+ const pending=payments.filter(p=>p.status==="Pending").reduce((s,p)=>s+Number(p.amount||0),0);
+ const payouts=winners.filter(w=>w.status==="Received").reduce((s,w)=>s+Number(w.amount||0),0);
+ $("reportMembers").textContent=members.length;$("reportPaid").textContent=money(paid);
+ $("reportPending").textContent=money(pending);$("reportPayouts").textContent=money(payouts);
 }
 $("printBtn").addEventListener("click",()=>window.print());
-
 </script>
 </body>
 </html>
