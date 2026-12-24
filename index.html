@@ -294,7 +294,6 @@ body.dark .menu-btn,body.dark .icon-btn{background:#243650;color:white}
 
 <body>
 
-<!-- INTRO SCREEN -->
 <section id="introScreen" class="screen intro">
   <div class="logo">
     <i class="fa-solid fa-crown"></i>
@@ -304,7 +303,6 @@ body.dark .menu-btn,body.dark .icon-btn{background:#243650;color:white}
   <h1>HK ONLINE COMMITTEE</h1>
 </section>
 
-<!-- WELCOME SCREEN -->
 <section id="welcomeScreen" class="screen welcome hidden">
   <div class="welcome-card">
     <div class="logo">
@@ -319,7 +317,6 @@ body.dark .menu-btn,body.dark .icon-btn{background:#243650;color:white}
   </div>
 </section>
 
-<!-- LOGIN SCREEN -->
 <section id="loginScreen" class="screen login-wrap hidden">
   <div class="login-card">
     <div class="login-brand">
@@ -362,7 +359,6 @@ body.dark .menu-btn,body.dark .icon-btn{background:#243650;color:white}
   </div>
 </section>
 
-<!-- MAIN APPLICATION -->
 <section id="appScreen" class="screen hidden">
   <div class="mobile-overlay" id="mobileOverlay"></div>
 
@@ -514,23 +510,18 @@ import {
   limit
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-/*
-  IMPORTANT:
-  Replace the values below with your own Firebase Web App configuration.
-  Do not put private service-account keys in this file.
-*/
+/* FIREBASE CONFIGURATION */
 const firebaseConfig = {
-  apiKey: "YOUR_FIREBASE_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_FIREBASE_APP_ID"
+  apiKey: "AIzaSyARQTqaZFgFeBYWk1FrlCY2GU6MGoSh37A",
+  authDomain: "hk--online-committee-67ba9.firebaseapp.com",
+  projectId: "hk--online-committee-67ba9",
+  storageBucket: "hk--online-committee-67ba9.firebasestorage.app",
+  messagingSenderId: "988779090688",
+  appId: "1:988779090688:web:282bc7fdf30da31358d9e5",
+  measurementId: "G-BY5VCNEMB6"
 };
 
-const firebaseConfigured =
-  firebaseConfig.apiKey !== "YOUR_FIREBASE_API_KEY" &&
-  firebaseConfig.projectId !== "YOUR_PROJECT_ID";
+const firebaseConfigured = true;
 
 let auth = null;
 let db = null;
@@ -593,7 +584,7 @@ $("loginForm").addEventListener("submit", async event => {
   const button = $("loginButton");
 
   if (!firebaseConfigured) {
-    showLoginMessage("Firebase is not configured yet. Add your Firebase project settings first.");
+    showLoginMessage("Firebase is not configured yet.");
     return;
   }
 
@@ -706,7 +697,6 @@ async function loadDashboardData() {
       const winnersSnap = await getDocs(collection(db, "winners"));
       $("totalWinners").textContent = winnersSnap.size;
     } else {
-      // Members only see their own records.
       const paymentsQuery = query(
         collection(db, "payments"),
         where("memberUid", "==", currentUser.uid)
