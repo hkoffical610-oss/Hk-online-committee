@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101f3c">
+<meta name="description" content="HK Online Committee management system">
 <title>HK Online Committee</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,465 +13,216 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
-:root {
-  --navy:#102344;
-  --navy2:#183762;
-  --gold:#c9a45c;
-  --white:#ffffff;
-  --bg:#f3f6fb;
-  --text:#17243b;
-  --muted:#78869b;
-  --border:#e5eaf2;
-  --green:#15966a;
-  --red:#d94c58;
-  --shadow:0 12px 35px rgba(20,40,75,.08);
+:root{
+  --navy:#102344;--navy2:#183762;--gold:#c9a45c;--white:#fff;
+  --bg:#f3f6fb;--text:#17243b;--muted:#78869b;--border:#e5eaf2;
+  --green:#15966a;--red:#d94c58;--shadow:0 12px 35px rgba(20,40,75,.08);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Inter,Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-  min-height:100vh;
-}
-button,input{font:inherit}
-button{cursor:pointer}
+html{min-height:100%;background:var(--bg);overscroll-behavior-y:none}
+body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;min-height:100svh;overflow-x:hidden;overscroll-behavior-y:none}
+button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.65;cursor:wait}
 .hidden{display:none!important}
-.screen{min-height:100vh}
+.screen{min-height:100vh;min-height:100svh;width:100%;animation:screenIn .28s ease both}
+@keyframes screenIn{from{opacity:0}to{opacity:1}}
 
-/* INTRO */
-.intro{
-  min-height:100vh;
-  background:#05080e;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  color:white;
-  overflow:hidden;
-}
-.logo{
-  width:125px;height:125px;
-  border:3px solid var(--gold);
-  border-radius:50%;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  color:var(--gold);
-  box-shadow:0 0 35px rgba(201,164,92,.22);
-  animation:logoIntro 2.4s ease-in-out;
-}
-.logo i{font-size:27px;margin-bottom:3px}
-.logo strong{font-size:35px;letter-spacing:3px}
-.logo small{font-size:10px;letter-spacing:2px}
-.intro h1{margin-top:25px;font-size:19px;letter-spacing:2px}
-@keyframes logoIntro{
-  0%{transform:scale(.25) rotate(-180deg);opacity:0}
-  65%{transform:scale(1.12) rotate(12deg);opacity:1}
-  100%{transform:scale(1) rotate(0)}
-}
+/* Brand mark */
+.logo{width:126px;height:126px;border:3px solid var(--gold);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gold);background:var(--navy);box-shadow:0 0 0 7px rgba(201,164,92,.08),0 15px 38px rgba(0,0,0,.2);flex-shrink:0}
+.logo i{font-size:25px;margin-bottom:3px}.logo strong{font-size:35px;letter-spacing:3px}.logo small{font-size:9px;letter-spacing:2px}
+.intro{min-height:100vh;min-height:100svh;background:radial-gradient(circle at 50% 42%,#172d4c 0,#080f1c 48%,#05080e 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;color:white;overflow:hidden}
+.intro .logo{animation:logoIntro 2.35s cubic-bezier(.2,.75,.25,1) both}
+.intro h1{margin-top:25px;font-size:clamp(15px,3vw,19px);letter-spacing:2px;text-align:center}
+@keyframes logoIntro{0%{transform:scale(.35) rotate(-180deg);opacity:0}65%{transform:scale(1.08) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
 
-/* WELCOME */
-.welcome{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:25px;
-  background:linear-gradient(145deg,#0d1e39,#1a3c68);
-}
-.welcome-card{
-  width:100%;max-width:440px;
-  padding:45px 28px;
-  border-radius:25px;
-  text-align:center;
-  background:white;
-  box-shadow:0 25px 70px rgba(0,0,0,.2);
-}
-.welcome-card .logo{
-  margin:0 auto 25px;
-  background:var(--navy);
-}
-.welcome-card h1{font-size:25px;line-height:1.4;color:var(--navy)}
-.welcome-card p{margin-top:13px;color:var(--muted);font-size:13px}
-.owners{margin:23px 0;color:#6b7890;font-size:13px}
-.primary-btn{
-  width:100%;border:0;border-radius:12px;
-  background:var(--navy);color:white;
-  padding:15px;font-weight:700;
-  transition:.2s;
-}
-.primary-btn:hover{background:var(--navy2);transform:translateY(-1px)}
-
-/* LOGIN */
-.login-wrap{
-  min-height:100vh;display:flex;
-  align-items:center;justify-content:center;
-  padding:20px;
-  background:linear-gradient(135deg,#eaf0f8,#f8fafc);
-}
-.login-card{
-  background:white;width:100%;max-width:430px;
-  border-radius:22px;padding:34px 27px;
-  box-shadow:var(--shadow);
-  border:1px solid var(--border);
-}
-.login-brand{text-align:center;margin-bottom:27px}
-.login-brand .logo{
-  width:76px;height:76px;margin:auto;
-  background:var(--navy);border-width:2px;
-}
-.login-brand .logo i{font-size:17px}
-.login-brand .logo strong{font-size:23px}
-.login-brand .logo small{font-size:7px}
-.login-brand h2{font-size:21px;margin-top:17px;color:var(--navy)}
-.login-brand p{font-size:12px;color:var(--muted);margin-top:7px}
-.field{margin-bottom:17px}
-.field label{display:block;font-size:12px;font-weight:700;margin-bottom:8px}
-.input-box{position:relative}
-.input-box input{
-  width:100%;height:49px;border:1px solid var(--border);
-  border-radius:10px;padding:0 43px 0 14px;
-  outline:none;background:#fbfcfe;color:var(--text);
-}
-.input-box input:focus{border-color:#6688b9;box-shadow:0 0 0 3px #e8eff9}
-.input-box i{
-  position:absolute;right:15px;top:17px;color:#8794a8;
-}
-.password-toggle{cursor:pointer}
-.login-message{
-  font-size:12px;margin:12px 0;line-height:1.5;
-  color:var(--red);min-height:18px;
-}
+/* Welcome and login */
+.welcome{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(145deg,#0d1e39,#1a3c68)}
+.welcome-card{width:100%;max-width:440px;padding:42px 28px;border-radius:25px;text-align:center;background:white;box-shadow:0 25px 70px rgba(0,0,0,.2)}
+.welcome-card .logo{margin:0 auto 25px}.welcome-card h1{font-size:25px;line-height:1.4;color:var(--navy)}
+.welcome-card p{margin-top:13px;color:var(--muted);font-size:13px}.owners{margin:23px 0;color:#6b7890;font-size:13px}
+.primary-btn{width:100%;border:0;border-radius:12px;background:var(--navy);color:white;padding:15px;font-weight:700;transition:background .2s,transform .2s}
+.primary-btn:hover{background:var(--navy2)}.primary-btn:active{transform:scale(.99)}
+.login-wrap{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#eaf0f8,#f8fafc)}
+.login-card{background:white;width:100%;max-width:430px;border-radius:22px;padding:34px 27px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.login-brand{text-align:center;margin-bottom:27px}.login-brand .logo{width:78px;height:78px;margin:auto;border-width:2px}
+.login-brand .logo i{font-size:15px}.login-brand .logo strong{font-size:22px}.login-brand .logo small{font-size:6px}
+.login-brand h2{font-size:21px;margin-top:17px;color:var(--navy)}.login-brand p{font-size:12px;color:var(--muted);margin-top:7px}
+.field{margin-bottom:17px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:8px}
+.input-box{position:relative}.input-box input{width:100%;height:49px;border:1px solid var(--border);border-radius:10px;padding:0 43px 0 14px;outline:none;background:#fbfcfe;color:var(--text)}
+.input-box input:focus{border-color:#6688b9;box-shadow:0 0 0 3px #e8eff9}.input-box>i{position:absolute;right:15px;top:17px;color:#8794a8}
+.password-toggle{cursor:pointer}.login-message{font-size:12px;margin:12px 0;line-height:1.5;color:var(--red);min-height:18px}
 .login-footer{text-align:center;font-size:11px;color:var(--muted);margin-top:22px}
 
-/* APP */
-.app{min-height:100vh;display:flex}
-.sidebar{
-  width:250px;background:var(--navy);color:white;
-  min-height:100vh;padding:23px 15px;
-  position:fixed;left:0;top:0;bottom:0;
-  z-index:20;overflow-y:auto;
-  transition:.25s;
-}
-.side-brand{display:flex;align-items:center;gap:12px;padding:5px 7px 25px}
-.side-logo{
-  width:45px;height:45px;border:1px solid var(--gold);
-  border-radius:50%;display:grid;place-items:center;
-  color:var(--gold);font-size:19px;font-weight:800;
-}
-.side-brand h3{font-size:13px;line-height:1.5}
-.side-brand small{font-size:10px;color:#b7c4d6}
-.nav-label{
-  font-size:9px;letter-spacing:1.5px;
-  color:#879bb8;padding:15px 12px 8px;
-}
-.nav-item{
-  width:100%;border:0;background:transparent;color:#c6d1e1;
-  text-align:left;padding:12px;border-radius:9px;
-  display:flex;align-items:center;gap:12px;
-  font-size:12px;margin:3px 0;
-}
-.nav-item i{width:18px;text-align:center}
-.nav-item:hover,.nav-item.active{background:#25436b;color:white}
-.nav-item.active{border-left:3px solid var(--gold)}
-.main{margin-left:250px;width:calc(100% - 250px);min-height:100vh}
-.topbar{
-  height:75px;background:white;border-bottom:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 28px;position:sticky;top:0;z-index:10;
-}
-.top-left{display:flex;align-items:center;gap:15px}
-.menu-btn{border:0;background:#f1f4f9;width:38px;height:38px;border-radius:9px;color:var(--navy)}
-.top-title{font-weight:700;font-size:16px}
-.top-right{display:flex;align-items:center;gap:17px}
-.icon-btn{border:0;background:#f2f5fa;width:38px;height:38px;border-radius:50%;color:var(--navy);position:relative}
-.dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#e34d5b;right:5px;top:5px}
-.user-chip{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700}
-.avatar{width:36px;height:36px;border-radius:50%;background:#e9eef7;color:var(--navy);display:grid;place-items:center}
-.content{padding:27px;max-width:1500px;margin:auto}
-.welcome-line{margin-bottom:25px}
-.welcome-line h1{font-size:23px;color:var(--navy)}
-.welcome-line p{font-size:12px;color:var(--muted);margin-top:7px}
+/* App layout */
+.app{min-height:100vh;min-height:100svh;display:flex}.sidebar{width:250px;background:var(--navy);color:white;min-height:100vh;min-height:100svh;padding:23px 15px;position:fixed;left:0;top:0;bottom:0;z-index:20;overflow-y:auto;transition:transform .25s ease}
+.side-brand{display:flex;align-items:center;gap:12px;padding:5px 7px 25px}.side-logo{width:45px;height:45px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:18px;flex-shrink:0}
+.side-brand h3{font-size:13px;line-height:1.5}.side-brand small{font-size:10px;color:#b7c4d6}
+.nav-label{font-size:9px;letter-spacing:1.5px;color:#879bb8;padding:15px 12px 8px}
+.nav-item{width:100%;border:0;background:transparent;color:#c6d1e1;text-align:left;padding:12px;border-radius:9px;display:flex;align-items:center;gap:12px;font-size:12px;margin:3px 0}
+.nav-item i{width:18px;text-align:center}.nav-item:hover,.nav-item.active{background:#25436b;color:white}.nav-item.active{border-left:3px solid var(--gold)}
+.main{margin-left:250px;width:calc(100% - 250px);min-height:100vh;min-width:0}
+.topbar{height:75px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:10}
+.top-left{display:flex;align-items:center;gap:15px}.menu-btn{border:0;background:#f1f4f9;width:38px;height:38px;border-radius:9px;color:var(--navy)}
+.top-title{font-weight:700;font-size:16px}.top-right{display:flex;align-items:center;gap:17px}
+.icon-btn{border:0;background:#f2f5fa;width:38px;height:38px;border-radius:50%;color:var(--navy);position:relative}.dot{position:absolute;width:8px;height:8px;border-radius:50%;background:#e34d5b;right:5px;top:5px}
+.user-chip{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700}.avatar{width:36px;height:36px;border-radius:50%;background:#e9eef7;color:var(--navy);display:grid;place-items:center}
+.content{padding:27px;max-width:1500px;margin:auto}.welcome-line{margin-bottom:25px}.welcome-line h1{font-size:23px;color:var(--navy)}.welcome-line p{font-size:12px;color:var(--muted);margin-top:7px}
 .section-heading{font-size:14px;font-weight:700;margin:25px 0 14px}
-.stats-grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:15px;
-}
-.stat-card{
-  background:white;border:1px solid var(--border);
-  border-radius:15px;padding:19px;
-  box-shadow:0 5px 18px rgba(30,50,80,.035);
-  min-height:130px;
-}
-.stat-top{display:flex;justify-content:space-between;align-items:center}
-.stat-icon{
-  width:39px;height:39px;border-radius:11px;
-  display:grid;place-items:center;background:#edf2fa;color:var(--navy);
-}
-.stat-card h3{font-size:11px;color:var(--muted);font-weight:600;margin-top:14px}
-.stat-card strong{display:block;font-size:23px;color:var(--navy);margin-top:5px}
-.stat-card small{font-size:10px;color:var(--muted)}
-.dashboard-grid{
-  display:grid;grid-template-columns:1.4fr 1fr;gap:17px;margin-top:18px;
-}
-.panel{
-  background:white;border:1px solid var(--border);
-  border-radius:15px;padding:20px;min-width:0;
-}
-.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-.panel-head h3{font-size:13px}
-.panel-head span{font-size:10px;color:var(--muted)}
-.collection-amount{font-size:28px;font-weight:800;color:var(--navy)}
-.progress-track{height:9px;border-radius:20px;background:#edf0f5;margin:15px 0 9px;overflow:hidden}
-.progress-fill{height:100%;width:0;background:var(--gold);border-radius:20px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.stat-card{background:white;border:1px solid var(--border);border-radius:15px;padding:19px;box-shadow:0 5px 18px rgba(30,50,80,.035);min-height:130px}
+.stat-top{display:flex;justify-content:space-between;align-items:center}.stat-icon{width:39px;height:39px;border-radius:11px;display:grid;place-items:center;background:#edf2fa;color:var(--navy)}
+.stat-card h3{font-size:11px;color:var(--muted);font-weight:600;margin-top:14px}.stat-card strong{display:block;font-size:23px;color:var(--navy);margin-top:5px}.stat-card small{font-size:10px;color:var(--muted)}
+.dashboard-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:17px;margin-top:18px}
+.panel{background:white;border:1px solid var(--border);border-radius:15px;padding:20px;min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.panel-head h3{font-size:13px}.panel-head span{font-size:10px;color:var(--muted)}
+.collection-amount{font-size:28px;font-weight:800;color:var(--navy)}.progress-track{height:9px;border-radius:20px;background:#edf0f5;margin:15px 0 9px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--gold);border-radius:20px;transition:width .3s}
 .progress-caption{display:flex;justify-content:space-between;font-size:10px;color:var(--muted)}
-.quick-search{display:flex;gap:8px}
-.quick-search input{
-  flex:1;min-width:0;border:1px solid var(--border);
-  border-radius:9px;padding:12px;font-size:11px;outline:none;
-}
+.quick-search{display:flex;gap:8px}.quick-search input{flex:1;min-width:0;border:1px solid var(--border);border-radius:9px;padding:12px;font-size:11px;outline:none}
 .quick-search button{border:0;background:var(--navy);color:white;border-radius:9px;padding:0 14px}
-.activity{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0f2f6}
-.activity:last-child{border:0}
+.activity{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f0f2f6}.activity:last-child{border:0}
 .activity-icon{width:32px;height:32px;flex-shrink:0;border-radius:50%;background:#edf2fa;color:var(--navy);display:grid;place-items:center}
-.activity strong{font-size:11px;display:block}
-.activity small{font-size:10px;color:var(--muted)}
-.action-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-.action-card{
-  background:white;border:1px solid var(--border);
-  border-radius:14px;padding:20px 12px;text-align:center;
-  color:var(--navy);cursor:pointer;transition:.2s;
-}
-.action-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.action-card i{font-size:21px;color:var(--gold);margin-bottom:12px}
-.action-card strong{font-size:11px;display:block}
-.page-panel{background:white;border:1px solid var(--border);border-radius:15px;padding:22px}
-.page-panel h2{font-size:17px;color:var(--navy);margin-bottom:10px}
-.page-panel p{font-size:12px;color:var(--muted);line-height:1.8}
-.empty-state{text-align:center;padding:40px 10px;color:var(--muted)}
-.empty-state i{font-size:30px;margin-bottom:12px;color:#b5c2d5}
-.empty-state h3{font-size:14px;color:var(--navy);margin-bottom:7px}
-.logout-btn{margin-top:20px;color:#ffbfc4}
-.footer{text-align:center;padding:25px;font-size:10px;color:var(--muted)}
-.mobile-overlay{display:none}
+.activity strong{font-size:11px;display:block}.activity small{font-size:10px;color:var(--muted)}
+.action-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.action-card{background:white;border:1px solid var(--border);border-radius:14px;padding:20px 12px;text-align:center;color:var(--navy);cursor:pointer;transition:.2s}
+.action-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.action-card i{font-size:21px;color:var(--gold);margin-bottom:12px}.action-card strong{font-size:11px;display:block}
+.page-panel{background:white;border:1px solid var(--border);border-radius:15px;padding:22px}.page-panel h2{font-size:17px;color:var(--navy);margin-bottom:10px}.page-panel p{font-size:12px;color:var(--muted);line-height:1.8}
+.empty-state{text-align:center;padding:40px 10px;color:var(--muted)}.empty-state i{font-size:30px;margin-bottom:12px;color:#b5c2d5}
+.empty-state h3{font-size:14px;color:var(--navy);margin:7px 0}.logout-btn{margin-top:20px;color:#ffbfc4}
+.footer{text-align:center;padding:25px;font-size:10px;color:var(--muted)}.mobile-overlay{display:none}
 
-/* DARK MODE */
+/* Dark theme */
 body.dark{--bg:#0c1525;--text:#e5eaf2;--border:#26364d;--muted:#9aa9be}
-body.dark .main,body.dark{background:var(--bg)}
-body.dark .topbar,body.dark .panel,body.dark .stat-card,
-body.dark .action-card,body.dark .page-panel{background:#14233a;color:#e5eaf2}
-body.dark .top-title,body.dark .welcome-line h1,
-body.dark .stat-card strong,body.dark .panel-head h3,
-body.dark .action-card strong{color:#e5eaf2}
+body.dark .main,body.dark{background:var(--bg)}body.dark .topbar,body.dark .panel,body.dark .stat-card,body.dark .action-card,body.dark .page-panel{background:#14233a;color:#e5eaf2}
+body.dark .top-title,body.dark .welcome-line h1,body.dark .stat-card strong,body.dark .panel-head h3,body.dark .action-card strong,body.dark .page-panel h2{color:#e5eaf2}
 body.dark .menu-btn,body.dark .icon-btn{background:#243650;color:white}
 
-/* RESPONSIVE */
 @media(max-width:1050px){
-  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .action-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:760px){
-  .sidebar{transform:translateX(-100%)}
-  .sidebar.open{transform:translateX(0)}
-  .main{margin-left:0;width:100%}
-  .mobile-overlay.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15}
-  .topbar{height:65px;padding:0 15px}
-  .content{padding:19px 14px}
-  .dashboard-grid{grid-template-columns:1fr}
-  .top-title{font-size:14px}
-  .user-chip span{display:none}
-  .stats-grid{gap:10px}
-  .stat-card{padding:14px;min-height:118px}
-  .stat-card strong{font-size:20px}
-  .welcome-line h1{font-size:20px}
+  .sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}
+  .main{margin-left:0;width:100%}.mobile-overlay.show{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:15}
+  .topbar{height:65px;padding:0 15px}.content{padding:19px 14px}.dashboard-grid{grid-template-columns:1fr}
+  .top-title{font-size:14px}.user-chip span{display:none}.stats-grid{gap:10px}
+  .stat-card{padding:14px;min-height:118px}.stat-card strong{font-size:20px}.welcome-line h1{font-size:20px}
 }
 @media(max-width:380px){
-  .stats-grid{grid-template-columns:1fr 1fr}
-  .stat-card h3{font-size:10px}
+  .stats-grid{grid-template-columns:1fr 1fr}.stat-card h3{font-size:10px}.top-right{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
-
 <body>
 
 <section id="introScreen" class="screen intro">
-  <div class="logo">
-    <i class="fa-solid fa-crown"></i>
-    <strong>HK</strong>
-    <small>COMMITTEE</small>
-  </div>
+  <div class="logo"><i class="fa-solid fa-crown"></i><strong>HK</strong><small>COMMITTEE</small></div>
   <h1>HK ONLINE COMMITTEE</h1>
 </section>
 
 <section id="welcomeScreen" class="screen welcome hidden">
   <div class="welcome-card">
-    <div class="logo">
-      <i class="fa-solid fa-crown"></i>
-      <strong>HK</strong>
-      <small>COMMITTEE</small>
-    </div>
+    <div class="logo"><i class="fa-solid fa-crown"></i><strong>HK</strong><small>COMMITTEE</small></div>
     <h1>WELCOME TO<br>HK ONLINE COMMITTEE</h1>
     <p>A smarter way to manage your committee.</p>
     <div class="owners">Hamza Khan &amp; Siraj Khan</div>
-    <button class="primary-btn" id="getStartedBtn">GET STARTED <i class="fa-solid fa-arrow-right"></i></button>
+    <button class="primary-btn" id="getStartedBtn" type="button">GET STARTED <i class="fa-solid fa-arrow-right"></i></button>
   </div>
 </section>
 
 <section id="loginScreen" class="screen login-wrap hidden">
   <div class="login-card">
     <div class="login-brand">
-      <div class="logo">
-        <i class="fa-solid fa-crown"></i>
-        <strong>HK</strong>
-        <small>COMMITTEE</small>
-      </div>
-      <h2>Welcome Back</h2>
-      <p>Sign in to your account</p>
+      <div class="logo"><i class="fa-solid fa-crown"></i><strong>HK</strong><small>COMMITTEE</small></div>
+      <h2>Welcome Back</h2><p>Sign in to your account</p>
     </div>
-
     <form id="loginForm">
-      <div class="field">
-        <label for="loginEmail">Email Address</label>
-        <div class="input-box">
-          <input id="loginEmail" type="email" placeholder="Enter your email" autocomplete="username" required>
-          <i class="fa-regular fa-envelope"></i>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="loginPassword">Password</label>
-        <div class="input-box">
-          <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
-          <i class="fa-solid fa-eye password-toggle" id="togglePassword"></i>
-        </div>
-      </div>
-
-      <div id="loginMessage" class="login-message" role="alert"></div>
-      <button class="primary-btn" id="loginButton" type="submit">
-        <i class="fa-solid fa-lock"></i> SIGN IN
-      </button>
+      <div class="field"><label for="loginEmail">Email Address</label><div class="input-box">
+        <input id="loginEmail" type="email" placeholder="Enter your email" autocomplete="username" required>
+        <i class="fa-regular fa-envelope"></i>
+      </div></div>
+      <div class="field"><label for="loginPassword">Password</label><div class="input-box">
+        <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+        <i class="fa-solid fa-eye password-toggle" id="togglePassword" aria-label="Show password" role="button" tabindex="0"></i>
+      </div></div>
+      <div id="loginMessage" class="login-message" role="alert" aria-live="polite"></div>
+      <button class="primary-btn" id="loginButton" type="submit"><i class="fa-solid fa-lock"></i> SIGN IN</button>
     </form>
-
-    <div class="login-footer">
-      Authorized Admin and Members Only<br><br>
-      HK Online Committee © 2027
-    </div>
+    <div class="login-footer">Authorized Admin and Members Only<br><br>HK Online Committee © 2026</div>
   </div>
 </section>
 
 <section id="appScreen" class="screen hidden">
   <div class="mobile-overlay" id="mobileOverlay"></div>
-
   <aside class="sidebar" id="sidebar">
-    <div class="side-brand">
-      <div class="side-logo"><i class="fa-solid fa-crown"></i></div>
-      <div>
-        <h3>HK ONLINE COMMITTEE</h3>
-        <small>Management System</small>
-      </div>
-    </div>
-
+    <div class="side-brand"><div class="side-logo"><i class="fa-solid fa-crown"></i></div><div><h3>HK ONLINE COMMITTEE</h3><small>Management System</small></div></div>
     <div class="nav-label">MAIN MENU</div>
     <button class="nav-item active" data-page="dashboard"><i class="fa-solid fa-house"></i> Dashboard</button>
     <button class="nav-item" data-page="members"><i class="fa-solid fa-users"></i> Total Members</button>
     <button class="nav-item" data-page="winners"><i class="fa-solid fa-trophy"></i> Committee Winner</button>
     <button class="nav-item" data-page="payments"><i class="fa-solid fa-money-bill-wave"></i> Payment History</button>
     <button class="nav-item" data-page="calendar"><i class="fa-regular fa-calendar-days"></i> Calendar</button>
-
     <div class="nav-label">MANAGEMENT</div>
     <button class="nav-item" data-page="reports"><i class="fa-solid fa-chart-pie"></i> Reports</button>
     <button class="nav-item" data-page="notifications"><i class="fa-regular fa-bell"></i> Notifications</button>
     <button class="nav-item" data-page="messages"><i class="fa-regular fa-comments"></i> Messages</button>
     <button class="nav-item" data-page="files"><i class="fa-regular fa-folder-open"></i> File Manager</button>
-    <button class="nav-item" data-page="about"><i class="fa-regular fa-circle-question"></i> About & Support</button>
-
+    <button class="nav-item" data-page="about"><i class="fa-regular fa-circle-question"></i> About &amp; Support</button>
     <button class="nav-item logout-btn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
   </aside>
 
   <main class="main">
     <header class="topbar">
       <div class="top-left">
-        <button class="menu-btn" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
         <div class="top-title" id="topTitle">Dashboard</div>
       </div>
       <div class="top-right">
-        <button class="icon-btn" id="themeBtn" title="Change Theme"><i class="fa-regular fa-moon"></i></button>
-        <button class="icon-btn" id="notificationBtn" title="Notifications">
-          <i class="fa-regular fa-bell"></i><span class="dot"></span>
-        </button>
-        <div class="user-chip">
-          <div class="avatar"><i class="fa-solid fa-user"></i></div>
-          <span id="headerUserName">Account</span>
-        </div>
+        <button class="icon-btn" id="themeBtn" title="Change Theme" type="button"><i class="fa-regular fa-moon"></i></button>
+        <button class="icon-btn" id="notificationBtn" title="Notifications" type="button"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+        <div class="user-chip"><div class="avatar"><i class="fa-solid fa-user"></i></div><span id="headerUserName">Account</span></div>
       </div>
     </header>
 
     <div class="content">
       <div id="dashboardPage">
-        <div class="welcome-line">
-          <h1 id="welcomeHeading">Welcome Back!</h1>
-          <p>Here is your committee overview.</p>
-        </div>
-
+        <div class="welcome-line"><h1 id="welcomeHeading">Welcome Back!</h1><p>Here is your committee overview.</p></div>
         <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-users"></i></span></div>
-            <h3>Total Members</h3><strong id="totalMembers">0</strong><small>Registered members</small>
-          </div>
-          <div class="stat-card">
-            <div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-trophy"></i></span></div>
-            <h3>Committee Winner</h3><strong id="totalWinners">0</strong><small>Winner records</small>
-          </div>
-          <div class="stat-card">
-            <div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-circle-check"></i></span></div>
-            <h3>Paid Members</h3><strong id="paidMembers">0</strong><small>Payment records</small>
-          </div>
-          <div class="stat-card">
-            <div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-clock"></i></span></div>
-            <h3>Unpaid Members</h3><strong id="unpaidMembers">0</strong><small>Pending payments</small>
-          </div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-users"></i></span></div><h3>Total Members</h3><strong id="totalMembers">0</strong><small>Registered members</small></div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-trophy"></i></span></div><h3>Committee Winner</h3><strong id="totalWinners">0</strong><small>Winner records</small></div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-circle-check"></i></span></div><h3>Paid Members</h3><strong id="paidMembers">0</strong><small>Payment records</small></div>
+          <div class="stat-card"><div class="stat-top"><span class="stat-icon"><i class="fa-solid fa-clock"></i></span></div><h3>Unpaid Members</h3><strong id="unpaidMembers">0</strong><small>Pending payments</small></div>
         </div>
 
         <div class="dashboard-grid">
           <div class="panel">
-            <div class="panel-head">
-              <h3>Current Month Collection</h3>
-              <span>PKR</span>
-            </div>
+            <div class="panel-head"><h3>Current Month Collection</h3><span>PKR</span></div>
             <div class="collection-amount" id="currentCollection">PKR 0</div>
             <div class="progress-track"><div class="progress-fill" id="paymentProgress"></div></div>
-            <div class="progress-caption">
-              <span id="progressPaid">0 Paid</span>
-              <span id="progressUnpaid">0 Unpaid</span>
-            </div>
+            <div class="progress-caption"><span id="progressPaid">0 Paid</span><span id="progressUnpaid">0 Unpaid</span></div>
           </div>
-
           <div class="panel">
             <div class="panel-head"><h3>Quick Member Search</h3></div>
             <div class="quick-search">
-              <input id="memberSearch" placeholder="Name or Registration No.">
-              <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+              <input id="memberSearch" placeholder="Name or Registration No." aria-label="Member name or registration number">
+              <button id="searchBtn" type="button" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
             </div>
-            <p id="searchMessage" style="font-size:11px;color:var(--muted);margin-top:12px"></p>
+            <p id="searchMessage" style="font-size:11px;color:var(--muted);margin-top:12px" aria-live="polite"></p>
           </div>
         </div>
 
         <h3 class="section-heading">Quick Access</h3>
         <div class="action-grid">
-          <div class="action-card" data-open="members"><i class="fa-solid fa-users"></i><strong>Total Members</strong></div>
-          <div class="action-card" data-open="winners"><i class="fa-solid fa-trophy"></i><strong>Committee Winner</strong></div>
-          <div class="action-card" data-open="payments"><i class="fa-solid fa-money-bill-wave"></i><strong>Payment History</strong></div>
-          <div class="action-card" data-open="calendar"><i class="fa-regular fa-calendar-days"></i><strong>Calendar</strong></div>
+          <div class="action-card" data-open="members" role="button" tabindex="0"><i class="fa-solid fa-users"></i><strong>Total Members</strong></div>
+          <div class="action-card" data-open="winners" role="button" tabindex="0"><i class="fa-solid fa-trophy"></i><strong>Committee Winner</strong></div>
+          <div class="action-card" data-open="payments" role="button" tabindex="0"><i class="fa-solid fa-money-bill-wave"></i><strong>Payment History</strong></div>
+          <div class="action-card" data-open="calendar" role="button" tabindex="0"><i class="fa-regular fa-calendar-days"></i><strong>Calendar</strong></div>
         </div>
 
         <h3 class="section-heading">Recent Activities</h3>
         <div class="panel" id="recentActivities">
-          <div class="empty-state">
-            <i class="fa-regular fa-clock"></i>
-            <h3>No Activities Yet</h3>
-            <p>Activity records will appear here when available.</p>
-          </div>
+          <div class="empty-state"><i class="fa-regular fa-clock"></i><h3>No Activities Yet</h3><p>Activity records will appear here when available.</p></div>
         </div>
       </div>
 
@@ -487,30 +239,16 @@ body.dark .menu-btn,body.dark .icon-btn{background:#243650;color:white}
       </div>
     </div>
 
-    <footer class="footer">HK Online Committee © 2027</footer>
+    <footer class="footer">HK Online Committee © 2026</footer>
   </main>
 </section>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {
-  getAuth,
-  signInWithEmailAndPassword,
-  onAuthStateChanged,
-  signOut
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {
-  getFirestore,
-  doc,
-  getDoc,
-  collection,
-  getDocs,
-  query,
-  where,
-  limit
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, collection, getDocs, query, where, limit } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-/* FIREBASE CONFIGURATION */
+/* Keep this Firebase project configuration connected to your existing project. */
 const firebaseConfig = {
   apiKey: "AIzaSyARQTqaZFgFeBYWk1FrlCY2GU6MGoSh37A",
   authDomain: "hk--online-committee-67ba9.firebaseapp.com",
@@ -521,354 +259,436 @@ const firebaseConfig = {
   measurementId: "G-BY5VCNEMB6"
 };
 
-const firebaseConfigured = true;
-
-let auth = null;
-let db = null;
-let currentUser = null;
-let currentProfile = null;
-
-if (firebaseConfigured) {
-  const firebaseApp = initializeApp(firebaseConfig);
-  auth = getAuth(firebaseApp);
-  db = getFirestore(firebaseApp);
-}
-
-/* ELEMENTS */
 const $ = id => document.getElementById(id);
-
 const screens = {
-  intro: $("introScreen"),
-  welcome: $("welcomeScreen"),
-  login: $("loginScreen"),
-  app: $("appScreen")
+  intro:$("introScreen"),
+  welcome:$("welcomeScreen"),
+  login:$("loginScreen"),
+  app:$("appScreen")
 };
 
-function showScreen(name) {
-  Object.values(screens).forEach(s => s.classList.add("hidden"));
-  screens[name].classList.remove("hidden");
+let auth, db, currentUser = null, currentProfile = null;
+let authReady = false, forceLoginScreen = false, profileLoadInProgress = false;
+let introTimer = null;
+
+function showScreen(name){
+  Object.values(screens).forEach(screen => screen.classList.add("hidden"));
+  screens[name]?.classList.remove("hidden");
 }
 
-function showLoginMessage(message, success=false) {
-  const el = $("loginMessage");
-  el.textContent = message;
-  el.style.color = success ? "#15966a" : "#d94c58";
+function showLoginMessage(message, success=false){
+  const el=$("loginMessage");
+  el.textContent=message;
+  el.style.color=success?"#15966a":"#d94c58";
 }
 
-/* INTRO SEQUENCE */
-setTimeout(() => {
-  if (!currentUser) showScreen("welcome");
-}, 2800);
+function setLoginBusy(busy){
+  const button=$("loginButton");
+  button.disabled=busy;
+  button.innerHTML=busy
+    ?'<i class="fa-solid fa-spinner fa-spin"></i> SIGNING IN'
+    :'<i class="fa-solid fa-lock"></i> SIGN IN';
+}
 
-$("getStartedBtn").addEventListener("click", () => {
+function cleanSession(){
+  currentUser=null;
+  currentProfile=null;
+}
+
+async function rejectProfile(message){
+  forceLoginScreen=true;
+  cleanSession();
+  try{await signOut(auth)}catch(error){console.error("Sign-out error:",error)}
   showScreen("login");
+  showLoginMessage(message);
+}
+
+function startWelcomeTimer(){
+  clearTimeout(introTimer);
+  introTimer=setTimeout(()=>{
+    if(!currentUser && !profileLoadInProgress && !forceLoginScreen){
+      showScreen("welcome");
+    }
+  },2350);
+}
+
+/* Intro sequence: only the opening logo rotates. All later logos stay still. */
+startWelcomeTimer();
+
+$("getStartedBtn").addEventListener("click",()=>{
+  forceLoginScreen=true;
+  showScreen("login");
+  showLoginMessage("");
 });
 
-/* PASSWORD VISIBILITY */
-$("togglePassword").addEventListener("click", () => {
-  const field = $("loginPassword");
-  const isPassword = field.type === "password";
-  field.type = isPassword ? "text" : "password";
-  $("togglePassword").className =
-    isPassword
-      ? "fa-solid fa-eye-slash password-toggle"
-      : "fa-solid fa-eye password-toggle";
+const togglePassword=()=>{
+  const field=$("loginPassword");
+  const isPassword=field.type==="password";
+  field.type=isPassword?"text":"password";
+  $("togglePassword").className=isPassword
+    ?"fa-solid fa-eye-slash password-toggle"
+    :"fa-solid fa-eye password-toggle";
+  $("togglePassword").setAttribute("aria-label",isPassword?"Hide password":"Show password");
+};
+
+$("togglePassword").addEventListener("click",togglePassword);
+$("togglePassword").addEventListener("keydown",event=>{
+  if(event.key==="Enter"||event.key===" "){
+    event.preventDefault();
+    togglePassword();
+  }
 });
 
-/* AUTHENTICATION */
-$("loginForm").addEventListener("submit", async event => {
+/* Firebase initialization */
+try{
+  const app=initializeApp(firebaseConfig);
+  auth=getAuth(app);
+  db=getFirestore(app);
+}catch(error){
+  console.error("Firebase initialization error:",error);
+  forceLoginScreen=true;
+  showScreen("login");
+  showLoginMessage("Firebase could not start. Please check the project configuration.");
+}
+
+/* Authentication: onAuthStateChanged is the single place that loads the profile. */
+$("loginForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
-  const email = $("loginEmail").value.trim();
-  const password = $("loginPassword").value;
-  const button = $("loginButton");
-
-  if (!firebaseConfigured) {
-    showLoginMessage("Firebase is not configured yet.");
+  if(!auth||!db){
+    showLoginMessage("Firebase is not connected. Please check configuration.");
     return;
   }
 
-  button.disabled = true;
-  button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> SIGNING IN';
+  const email=$("loginEmail").value.trim();
+  const password=$("loginPassword").value;
+
+  if(!email||!password){
+    showLoginMessage("Enter your email and password.");
+    return;
+  }
+
+  forceLoginScreen=false;
+  setLoginBusy(true);
   showLoginMessage("");
 
-  try {
-    const credential = await signInWithEmailAndPassword(auth, email, password);
-    await loadUserProfile(credential.user);
-  } catch (error) {
-    console.error(error);
-    showLoginMessage("Login failed. Please check your email and password.");
-  } finally {
-    button.disabled = false;
-    button.innerHTML = '<i class="fa-solid fa-lock"></i> SIGN IN';
+  try{
+    await signInWithEmailAndPassword(auth,email,password);
+  }catch(error){
+    console.error("Login error:",error);
+    forceLoginScreen=true;
+
+    const messages={
+      "auth/invalid-credential":"Email or password is incorrect.",
+      "auth/user-not-found":"No account was found for this email.",
+      "auth/wrong-password":"Email or password is incorrect.",
+      "auth/invalid-email":"Please enter a valid email address.",
+      "auth/too-many-requests":"Too many attempts. Please try again later.",
+      "auth/network-request-failed":"Network error. Check your internet connection."
+    };
+
+    showScreen("login");
+    showLoginMessage(messages[error.code]||"Login failed. Please check your details and try again.");
+  }finally{
+    setLoginBusy(false);
   }
 });
 
-async function loadUserProfile(user) {
-  const profileRef = doc(db, "users", user.uid);
-  const profileSnap = await getDoc(profileRef);
+async function loadUserProfile(user){
+  if(profileLoadInProgress)return;
+  profileLoadInProgress=true;
 
-  if (!profileSnap.exists()) {
-    await signOut(auth);
-    showScreen("login");
-    showLoginMessage("Your account is not approved by the Admin.");
-    return;
+  try{
+    const profileRef=doc(db,"members",user.uid);
+    const profileSnap=await getDoc(profileRef);
+
+    if(!profileSnap.exists()){
+      await rejectProfile("Your account is not approved by the Admin.");
+      return;
+    }
+
+    const profile=profileSnap.data();
+
+    if(profile.active!==true){
+      await rejectProfile("Your account is inactive. Please contact the Admin.");
+      return;
+    }
+
+    if(!["admin","member"].includes(profile.role)){
+      await rejectProfile("Account role is not authorized.");
+      return;
+    }
+
+    forceLoginScreen=false;
+    currentUser=user;
+    currentProfile=profile;
+    openApplication(profile);
+
+  }catch(error){
+    console.error("Profile loading error:",error);
+    await rejectProfile("Unable to load your account profile. Check Firestore rules and the members document.");
+  }finally{
+    profileLoadInProgress=false;
   }
-
-  const profile = profileSnap.data();
-
-  if (profile.status !== "active") {
-    await signOut(auth);
-    showScreen("login");
-    showLoginMessage("Your account is inactive. Please contact the Admin.");
-    return;
-  }
-
-  if (!["admin", "member"].includes(profile.role)) {
-    await signOut(auth);
-    showScreen("login");
-    showLoginMessage("Account role is not authorized.");
-    return;
-  }
-
-  currentUser = user;
-  currentProfile = profile;
-  openApplication(profile);
 }
 
-/* OPEN DASHBOARD */
-function openApplication(profile) {
+function openApplication(profile){
   showScreen("app");
 
-  const name = profile.fullName || (profile.role === "admin" ? "Admin" : "Member");
-  $("headerUserName").textContent = name;
-  $("welcomeHeading").textContent =
-    profile.role === "admin" ? "Welcome Back, Admin!" : `Welcome Back, ${name}!`;
+  const name=profile.fullName||profile.Fullname||profile.fullname||
+    (profile.role==="admin"?"Admin":"Member");
 
-  document.querySelectorAll(".nav-item[data-page]").forEach(button => {
-    const page = button.dataset.page;
-    if (profile.role === "member" &&
-      ["members", "files", "reports"].includes(page)) {
-      button.classList.add("hidden");
-    } else {
-      button.classList.remove("hidden");
-    }
+  $("headerUserName").textContent=name;
+  $("welcomeHeading").textContent=profile.role==="admin"
+    ?"Welcome Back, Admin!"
+    :`Welcome Back, ${name}!`;
+
+  document.querySelectorAll(".nav-item[data-page]").forEach(button=>{
+    const page=button.dataset.page;
+    const memberRestricted=["members","files","reports"].includes(page);
+    button.classList.toggle("hidden",profile.role==="member"&&memberRestricted);
   });
 
+  openPage("dashboard");
   loadDashboardData();
 }
 
-/* DASHBOARD DATA */
-async function loadDashboardData() {
-  if (!db || !currentProfile) return;
+async function loadDashboardData(){
+  if(!db||!currentProfile||!currentUser)return;
 
-  try {
-    if (currentProfile.role === "admin") {
-      const membersSnap = await getDocs(collection(db, "users"));
-      const members = membersSnap.docs
-        .map(d => d.data())
-        .filter(u => u.role === "member");
+  try{
+    if(currentProfile.role==="admin"){
+      const membersSnap=await getDocs(collection(db,"members"));
+      const members=membersSnap.docs
+        .map(d=>d.data())
+        .filter(member=>member.role==="member");
 
-      $("totalMembers").textContent = members.length;
+      $("totalMembers").textContent=members.length;
 
-      const paymentsSnap = await getDocs(collection(db, "payments"));
-      const payments = paymentsSnap.docs.map(d => d.data());
+      const paymentsSnap=await getDocs(collection(db,"payments"));
+      const payments=paymentsSnap.docs.map(d=>d.data());
+      const currentMonth=new Date().toISOString().slice(0,7);
+      const thisMonth=payments.filter(payment=>payment.month===currentMonth);
+      const paid=thisMonth.filter(payment=>payment.status==="paid");
+      const unpaid=thisMonth.filter(payment=>payment.status==="unpaid");
+      const amount=paid.reduce((sum,payment)=>sum+Number(payment.amount||0),0);
 
-      const currentMonth = new Date().toISOString().slice(0, 7);
-      const thisMonth = payments.filter(p => p.month === currentMonth);
+      $("paidMembers").textContent=paid.length;
+      $("unpaidMembers").textContent=unpaid.length;
+      $("currentCollection").textContent="PKR "+amount.toLocaleString("en-PK");
+      $("progressPaid").textContent=`${paid.length} Paid`;
+      $("progressUnpaid").textContent=`${unpaid.length} Unpaid`;
 
-      const paid = thisMonth.filter(p => p.status === "paid");
-      const unpaid = thisMonth.filter(p => p.status === "unpaid");
+      const total=paid.length+unpaid.length;
+      $("paymentProgress").style.width=(total?paid.length/total*100:0)+"%";
 
-      const amount = paid.reduce((sum, p) => sum + Number(p.amount || 0), 0);
+      const winnersSnap=await getDocs(collection(db,"winners"));
+      $("totalWinners").textContent=winnersSnap.size;
 
-      $("paidMembers").textContent = paid.length;
-      $("unpaidMembers").textContent = unpaid.length;
-      $("currentCollection").textContent =
-        "PKR " + amount.toLocaleString("en-PK");
-
-      $("progressPaid").textContent = `${paid.length} Paid`;
-      $("progressUnpaid").textContent = `${unpaid.length} Unpaid`;
-
-      const total = paid.length + unpaid.length;
-      const percentage = total ? (paid.length / total) * 100 : 0;
-      $("paymentProgress").style.width = percentage + "%";
-
-      const winnersSnap = await getDocs(collection(db, "winners"));
-      $("totalWinners").textContent = winnersSnap.size;
-    } else {
-      const paymentsQuery = query(
-        collection(db, "payments"),
-        where("memberUid", "==", currentUser.uid)
+    }else{
+      const paymentsQuery=query(
+        collection(db,"payments"),
+        where("memberUid","==",currentUser.uid)
       );
-      const paymentsSnap = await getDocs(paymentsQuery);
-      const records = paymentsSnap.docs.map(d => d.data());
 
-      const paid = records.filter(p => p.status === "paid");
-      const unpaid = records.filter(p => p.status === "unpaid");
+      const paymentsSnap=await getDocs(paymentsQuery);
+      const records=paymentsSnap.docs.map(d=>d.data());
+      const paid=records.filter(p=>p.status==="paid");
+      const unpaid=records.filter(p=>p.status==="unpaid");
 
-      $("totalMembers").textContent = "—";
-      $("totalWinners").textContent = "—";
-      $("paidMembers").textContent = paid.length;
-      $("unpaidMembers").textContent = unpaid.length;
+      $("totalMembers").textContent="—";
+      $("totalWinners").textContent="—";
+      $("paidMembers").textContent=paid.length;
+      $("unpaidMembers").textContent=unpaid.length;
 
-      const currentMonth = new Date().toISOString().slice(0, 7);
-      const amount = paid
-        .filter(p => p.month === currentMonth)
-        .reduce((sum, p) => sum + Number(p.amount || 0), 0);
+      const month=new Date().toISOString().slice(0,7);
+      const amount=paid
+        .filter(p=>p.month===month)
+        .reduce((sum,p)=>sum+Number(p.amount||0),0);
 
-      $("currentCollection").textContent =
-        "PKR " + amount.toLocaleString("en-PK");
+      $("currentCollection").textContent="PKR "+amount.toLocaleString("en-PK");
+      $("progressPaid").textContent=`${paid.length} Paid`;
+      $("progressUnpaid").textContent=`${unpaid.length} Unpaid`;
 
-      $("progressPaid").textContent = `${paid.length} Paid`;
-      $("progressUnpaid").textContent = `${unpaid.length} Unpaid`;
-      const total = paid.length + unpaid.length;
-      $("paymentProgress").style.width =
-        (total ? paid.length / total * 100 : 0) + "%";
+      const total=paid.length+unpaid.length;
+      $("paymentProgress").style.width=(total?paid.length/total*100:0)+"%";
     }
-  } catch (error) {
-    console.error("Dashboard data error:", error);
+
+  }catch(error){
+    console.error("Dashboard data error:",error);
+    $("searchMessage").textContent="Some dashboard information could not be loaded. Check your Firestore permissions.";
   }
 }
 
-/* PAGE NAVIGATION */
-const pageDetails = {
-  dashboard: ["Dashboard", "Your committee overview."],
-  members: ["Total Members", "View and manage member records. Admin permissions are required for changes."],
-  winners: ["Committee Winner", "View committee winner records and receipt confirmations."],
-  payments: ["Payment History", "View paid and unpaid monthly payment records."],
-  calendar: ["Calendar", "View committee months from February 2026 to August 2027."],
-  reports: ["Reports", "View committee financial summaries and monthly reports."],
-  notifications: ["Notifications", "View committee announcements and payment reminders."],
-  messages: ["Messages", "Communicate with the Admin and members."],
-  files: ["File Manager", "Manage folders, documents, receipts, and uploaded files."],
-  about: ["About & Support", "HK Online Committee information and support."]
+const pageDetails={
+  dashboard:["Dashboard","Your committee overview."],
+  members:["Total Members","View and manage member records. Admin permissions are required for changes."],
+  winners:["Committee Winner","View committee winner records and receipt confirmations."],
+  payments:["Payment History","View paid and unpaid monthly payment records."],
+  calendar:["Calendar","View committee months from February 2026 to August 2027."],
+  reports:["Reports","View committee financial summaries and monthly reports."],
+  notifications:["Notifications","View committee announcements and payment reminders."],
+  messages:["Messages","Communicate with the Admin and members."],
+  files:["File Manager","Manage folders, documents, receipts, and uploaded files."],
+  about:["About & Support","HK Online Committee information and support."]
 };
 
-function openPage(page) {
-  if (!pageDetails[page]) return;
+function openPage(page){
+  if(!pageDetails[page])return;
 
-  if (currentProfile?.role === "member" &&
-      ["members", "files", "reports"].includes(page)) {
+  if(currentProfile?.role==="member"&&["members","files","reports"].includes(page)){
     return;
   }
 
-  document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
-  document.querySelectorAll(`.nav-item[data-page="${page}"]`)
-    .forEach(b => b.classList.add("active"));
+  document.querySelectorAll(".nav-item").forEach(button=>{
+    button.classList.remove("active");
+  });
 
-  $("topTitle").textContent = pageDetails[page][0];
+  document.querySelectorAll(`.nav-item[data-page="${page}"]`).forEach(button=>{
+    button.classList.add("active");
+  });
 
-  const dashboard = page === "dashboard";
-  $("dashboardPage").classList.toggle("hidden", !dashboard);
-  $("otherPage").classList.toggle("hidden", dashboard);
+  $("topTitle").textContent=pageDetails[page][0];
 
-  if (!dashboard) {
-    $("pageHeading").textContent = pageDetails[page][0];
-    $("pageDescription").textContent = pageDetails[page][1];
-    $("emptyHeading").textContent = "No Records Available";
+  const isDashboard=page==="dashboard";
+  $("dashboardPage").classList.toggle("hidden",!isDashboard);
+  $("otherPage").classList.toggle("hidden",isDashboard);
+
+  if(!isDashboard){
+    $("pageHeading").textContent=pageDetails[page][0];
+    $("pageDescription").textContent=pageDetails[page][1];
+    $("emptyHeading").textContent="No Records Available";
   }
 
+  closeMobileMenu();
+}
+
+document.querySelectorAll(".nav-item[data-page]").forEach(button=>{
+  button.addEventListener("click",()=>openPage(button.dataset.page));
+});
+
+document.querySelectorAll(".action-card").forEach(card=>{
+  const activate=()=>openPage(card.dataset.open);
+
+  card.addEventListener("click",activate);
+
+  card.addEventListener("keydown",event=>{
+    if(event.key==="Enter"||event.key===" "){
+      event.preventDefault();
+      activate();
+    }
+  });
+});
+
+/* Member lookup uses the members collection, matching the profile collection. */
+async function searchMember(){
+  const value=$("memberSearch").value.trim();
+  const output=$("searchMessage");
+
+  if(!value){
+    output.textContent="Enter a registration number.";
+    return;
+  }
+
+  if(currentProfile?.role!=="admin"){
+    output.textContent="Member search is available to Admin only.";
+    return;
+  }
+
+  try{
+    const memberQuery=query(
+      collection(db,"members"),
+      where("registrationNumber","==",value),
+      limit(1)
+    );
+
+    const result=await getDocs(memberQuery);
+
+    if(result.empty){
+      output.textContent="No member found with this Registration Number.";
+    }else{
+      const member=result.docs[0].data();
+
+      output.textContent=
+        `${member.fullName||member.Fullname||member.fullname||"Member"} — ${member.registrationNumber||""}`;
+    }
+
+  }catch(error){
+    console.error("Member search error:",error);
+    output.textContent="Search could not be completed. Check Firestore permissions.";
+  }
+}
+
+$("searchBtn").addEventListener("click",searchMember);
+
+$("memberSearch").addEventListener("keydown",event=>{
+  if(event.key==="Enter")searchMember();
+});
+
+function closeMobileMenu(){
   $("sidebar").classList.remove("open");
   $("mobileOverlay").classList.remove("show");
 }
 
-document.querySelectorAll(".nav-item[data-page]").forEach(button => {
-  button.addEventListener("click", () => openPage(button.dataset.page));
-});
-
-document.querySelectorAll(".action-card").forEach(card => {
-  card.addEventListener("click", () => openPage(card.dataset.open));
-});
-
-/* SEARCH */
-$("searchBtn").addEventListener("click", async () => {
-  const value = $("memberSearch").value.trim();
-  const output = $("searchMessage");
-
-  if (!value) {
-    output.textContent = "Enter a member name or registration number.";
-    return;
-  }
-
-  if (currentProfile?.role !== "admin") {
-    output.textContent = "Member search is available to Admin only.";
-    return;
-  }
-
-  try {
-    const memberQuery = query(
-      collection(db, "users"),
-      where("registrationNumber", "==", value),
-      limit(1)
-    );
-
-    const result = await getDocs(memberQuery);
-
-    if (result.empty) {
-      output.textContent = "No member found with this Registration Number.";
-    } else {
-      const member = result.docs[0].data();
-      output.textContent =
-        `${member.fullName || "Member"} — ${member.registrationNumber || ""}`;
-    }
-  } catch (error) {
-    console.error(error);
-    output.textContent = "Search could not be completed.";
-  }
-});
-
-/* MOBILE MENU */
-$("menuBtn").addEventListener("click", () => {
+$("menuBtn").addEventListener("click",()=>{
   $("sidebar").classList.toggle("open");
   $("mobileOverlay").classList.toggle("show");
 });
 
-$("mobileOverlay").addEventListener("click", () => {
-  $("sidebar").classList.remove("open");
-  $("mobileOverlay").classList.remove("show");
-});
+$("mobileOverlay").addEventListener("click",closeMobileMenu);
 
-/* DARK MODE */
-$("themeBtn").addEventListener("click", () => {
+$("themeBtn").addEventListener("click",()=>{
   document.body.classList.toggle("dark");
-  const dark = document.body.classList.contains("dark");
-  $("themeBtn").innerHTML = dark
-    ? '<i class="fa-solid fa-sun"></i>'
-    : '<i class="fa-regular fa-moon"></i>';
+
+  const dark=document.body.classList.contains("dark");
+
+  $("themeBtn").innerHTML=dark
+    ?'<i class="fa-solid fa-sun"></i>'
+    :'<i class="fa-regular fa-moon"></i>';
 });
 
-/* LOGOUT */
-async function logout() {
-  if (auth) {
-    try {
-      await signOut(auth);
-    } catch (error) {
-      console.error(error);
-    }
+$("notificationBtn").addEventListener("click",()=>{
+  openPage("notifications");
+});
+
+async function logout(){
+  if(!auth)return;
+
+  forceLoginScreen=true;
+
+  try{
+    await signOut(auth);
+  }catch(error){
+    console.error("Logout error:",error);
   }
 
-  currentUser = null;
-  currentProfile = null;
-  $("loginPassword").value = "";
-  $("loginEmail").value = "";
-  showScreen("login");
+  cleanSession();
+  $("loginPassword").value="";
+  $("loginEmail").value="";
+  showLoginMessage("");
+  showScreen("welcome");
 }
 
-$("logoutBtn").addEventListener("click", logout);
-$("notificationBtn").addEventListener("click", () => openPage("notifications"));
+$("logoutBtn").addEventListener("click",logout);
 
-/* RESTORE AUTHENTICATED SESSION */
-if (firebaseConfigured) {
-  onAuthStateChanged(auth, async user => {
-    if (user) {
-      try {
-        await loadUserProfile(user);
-      } catch (error) {
-        console.error(error);
-        await signOut(auth);
+/* Restore an existing Firebase session. */
+if(auth){
+  onAuthStateChanged(auth,async user=>{
+    authReady=true;
+
+    if(user){
+      forceLoginScreen=false;
+      await loadUserProfile(user);
+
+    }else if(!profileLoadInProgress){
+      cleanSession();
+
+      if(forceLoginScreen){
         showScreen("login");
-        showLoginMessage("Unable to load your account profile.");
+      }else if($("introScreen").classList.contains("hidden")===false){
+        startWelcomeTimer();
+      }else{
+        showScreen("welcome");
       }
     }
   });
