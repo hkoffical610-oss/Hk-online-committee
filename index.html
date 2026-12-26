@@ -2,387 +2,999 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102344">
-<title>HK Online Committee</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#101F3C">
+<title>HK Committee</title>
+
 <style>
-:root{--navy:#102344;--blue:#1764c0;--gold:#e5bd65;--bg:#f3f6fb;--white:#fff;--muted:#78869b;--green:#16865b;--red:#d74747}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#17243b}
-button,input,select,textarea{font:inherit}
-button{border:0;border-radius:10px;padding:11px 15px;background:var(--navy);color:white;cursor:pointer}
-button:disabled{opacity:.5}
-input,select,textarea{width:100%;padding:12px;border:1px solid #dce3ed;border-radius:10px;margin:5px 0 13px;background:#fff;outline:none}
-input:focus,select:focus,textarea:focus{border-color:#2878d1}
-label{font-size:12px;font-weight:bold;color:#526078}
-.hidden{display:none!important}
-#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(145deg,#071329,#102d55,#1764a1)}
-.authbox{width:100%;max-width:390px;background:white;border-radius:22px;padding:26px;box-shadow:0 20px 60px #0004}
-.brand{text-align:center;color:var(--navy)}
-.crown{font-size:42px;color:#c99d3e}
-.authbox h2{text-align:center;margin:5px 0 22px}
-.authbox button{width:100%;margin:5px 0}
-.goldbtn{background:var(--gold);color:#17243b}
-#app{min-height:100vh}
-.topbar{background:var(--navy);color:white;padding:15px 18px;display:flex;align-items:center;justify-content:space-between}
-.topbar h2{font-size:17px;margin:0}
-.topbar small{color:#c5d1e2}
-.layout{display:flex;max-width:1400px;margin:auto}
-.sidebar{width:225px;min-height:calc(100vh - 60px);background:#fff;padding:17px 12px;border-right:1px solid #e7ebf2}
-.sidebar button{display:block;width:100%;text-align:left;background:white;color:#42516a;margin:3px 0;padding:13px}
-.sidebar button.active,.sidebar button:hover{background:#eaf1fb;color:#124c91}
-.main{flex:1;min-width:0;padding:22px}
-.pagehead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
-.pagehead h2{margin:0;color:var(--navy);font-size:22px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}
-.card,.panel{background:white;border-radius:15px;padding:17px;box-shadow:0 3px 15px #1023440b;margin-bottom:14px}
-.card small{color:var(--muted)}
-.card strong{display:block;color:var(--navy);font-size:23px;margin-top:10px;overflow-wrap:anywhere}
-.card .symbol{float:right;font-size:22px;color:#bd984e}
-.panel h3{margin:0 0 15px;color:var(--navy);font-size:16px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.btnrow{display:flex;gap:7px;flex-wrap:wrap}
-.btnblue{background:#e6effc;color:#164d8e}
-.btnred{background:#ffe8e8;color:#a52c36}
-.btngreen{background:#e1f6eb;color:#087347}
-.tablewrap{overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:550px;font-size:13px}
-th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf0f5}
-th{background:#f4f7fb;color:#63718a}
-td{color:#33425a}
-.badge{display:inline-block;border-radius:20px;padding:5px 9px;background:#e4f6eb;color:#087347;font-size:11px}
-.pending{background:#fff2d9;color:#936000}
-.empty{text-align:center;color:#8490a2;padding:20px}
-.search{max-width:300px}
-.mobilemenu{display:none}
-.notice{padding:11px;border-radius:9px;background:#eaf1fb;color:#174b85;margin-bottom:12px;font-size:13px}
-@media(max-width:850px){
- .cards{grid-template-columns:repeat(2,1fr)}
- .layout{display:block}
- .sidebar{width:100%;min-height:auto;display:flex;overflow:auto;padding:7px;border-right:0;border-bottom:1px solid #e7ebf2}
- .sidebar button{min-width:max-content;width:auto;margin:2px;padding:10px}
- .main{padding:13px}
- .topbar{padding:13px}
+:root{
+ --navy:#101F3C;
+ --blue:#173E68;
+ --gold:#DDBB70;
+ --white:#FFFFFF;
+ --bg:#F4F7FC;
+ --muted:#8B98AA;
+ --green:#15966B;
+ --red:#D94B55;
 }
-@media(max-width:450px){
- .cards{grid-template-columns:1fr 1fr;gap:8px}
- .card{padding:12px}
- .card strong{font-size:18px}
- .grid2{grid-template-columns:1fr}
- .pagehead h2{font-size:19px}
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent;
 }
-@media print{
- .topbar,.sidebar,button,.no-print{display:none!important}
- .main{padding:0}
- body{background:white}
- .card,.panel{box-shadow:none;border:1px solid #ddd}
+
+body{
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--bg);
+ color:var(--navy);
+ min-height:100vh;
+}
+
+button,input{
+ font-family:inherit;
+}
+
+button{
+ cursor:pointer;
+}
+
+.screen{
+ display:none;
+ min-height:100vh;
+ width:100%;
+}
+
+.screen.active{
+ display:flex;
+}
+
+/* SPLASH SCREEN */
+
+#splash{
+ background:linear-gradient(145deg,#0C1931,#173F6D);
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ color:white;
+}
+
+.splash-logo{
+ width:105px;
+ height:105px;
+ border:2px solid var(--gold);
+ border-radius:30px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-size:48px;
+ font-weight:bold;
+ color:var(--gold);
+ box-shadow:0 0 35px #DDBB7030;
+ animation:logoPop 1.2s ease;
+}
+
+.splash-title{
+ margin-top:23px;
+ font-size:27px;
+ letter-spacing:3px;
+ font-weight:800;
+}
+
+.splash-sub{
+ margin-top:9px;
+ font-size:10px;
+ letter-spacing:3px;
+ color:#B9C9DF;
+}
+
+.loader{
+ width:125px;
+ height:3px;
+ background:#FFFFFF25;
+ margin-top:48px;
+ border-radius:10px;
+ overflow:hidden;
+}
+
+.loader span{
+ display:block;
+ height:100%;
+ width:0;
+ background:var(--gold);
+ animation:loading 2s ease forwards;
+}
+
+@keyframes loading{
+ to{width:100%}
+}
+
+@keyframes logoPop{
+ from{opacity:0;transform:scale(.7)}
+ to{opacity:1;transform:scale(1)}
+}
+
+/* WELCOME SCREEN */
+
+#welcome{
+ background:linear-gradient(150deg,#101F3C,#194A79);
+ color:white;
+ flex-direction:column;
+ justify-content:space-between;
+ padding:55px 25px 30px;
+}
+
+.welcome-top{
+ text-align:center;
+ margin-top:35px;
+}
+
+.welcome-icon{
+ width:145px;
+ height:145px;
+ border:1px solid #DDBB7060;
+ border-radius:42px;
+ margin:auto;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:67px;
+ color:var(--gold);
+ background:#FFFFFF0A;
+ box-shadow:0 15px 50px #0003;
+}
+
+.welcome-top h1{
+ font-size:30px;
+ margin-top:30px;
+ letter-spacing:1px;
+}
+
+.welcome-top p{
+ margin:14px auto;
+ max-width:280px;
+ color:#C1D0E3;
+ font-size:14px;
+ line-height:1.8;
+}
+
+.welcome-bottom{
+ width:100%;
+}
+
+.dots{
+ display:flex;
+ justify-content:center;
+ gap:7px;
+ margin-bottom:25px;
+}
+
+.dots span{
+ width:7px;
+ height:7px;
+ border-radius:10px;
+ background:#FFFFFF45;
+}
+
+.dots span:first-child{
+ width:23px;
+ background:var(--gold);
+}
+
+.primary-btn{
+ width:100%;
+ border:0;
+ border-radius:15px;
+ padding:17px;
+ background:var(--gold);
+ color:#14233C;
+ font-size:15px;
+ font-weight:800;
+ box-shadow:0 9px 22px #0002;
+}
+
+.welcome-bottom .small-text{
+ text-align:center;
+ font-size:11px;
+ color:#AABBD1;
+ margin-top:18px;
+}
+
+/* LOGIN CHOICE */
+
+#choice{
+ background:var(--bg);
+ flex-direction:column;
+ padding:30px 22px;
+}
+
+.top-brand{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ margin:10px 0 40px;
+}
+
+.mini-logo{
+ width:43px;
+ height:43px;
+ border-radius:13px;
+ background:var(--navy);
+ color:var(--gold);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ font-weight:bold;
+ font-size:20px;
+}
+
+.top-brand strong{
+ font-size:17px;
+ letter-spacing:1px;
+}
+
+.heading{
+ margin-bottom:27px;
+}
+
+.heading h2{
+ font-size:26px;
+ margin-bottom:9px;
+}
+
+.heading p{
+ font-size:13px;
+ color:var(--muted);
+ line-height:1.6;
+}
+
+.role-card{
+ background:white;
+ border:1px solid #E8EDF4;
+ border-radius:19px;
+ padding:21px;
+ display:flex;
+ align-items:center;
+ gap:16px;
+ margin-bottom:15px;
+ box-shadow:0 7px 22px #13284A08;
+}
+
+.role-icon{
+ width:54px;
+ height:54px;
+ border-radius:16px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#EEF3FA;
+ font-size:25px;
+}
+
+.role-info{
+ flex:1;
+}
+
+.role-info h3{
+ font-size:16px;
+ margin-bottom:6px;
+}
+
+.role-info p{
+ color:var(--muted);
+ font-size:11px;
+}
+
+.arrow{
+ font-size:23px;
+ color:var(--gold);
+}
+
+.role-card:active{
+ transform:scale(.98);
+}
+
+.footer-note{
+ margin-top:auto;
+ text-align:center;
+ color:#9AA5B5;
+ font-size:11px;
+ padding:25px 0 5px;
+}
+
+/* LOGIN SCREEN */
+
+#login{
+ background:var(--bg);
+ flex-direction:column;
+ padding:25px 22px;
+}
+
+.back-btn{
+ border:0;
+ background:white;
+ width:43px;
+ height:43px;
+ border-radius:13px;
+ font-size:23px;
+ color:var(--navy);
+ box-shadow:0 3px 12px #00000008;
+}
+
+.login-heading{
+ margin:34px 0 27px;
+}
+
+.login-heading h2{
+ font-size:27px;
+ margin-bottom:9px;
+}
+
+.login-heading p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.6;
+}
+
+.login-card{
+ background:white;
+ border:1px solid #E9EDF4;
+ border-radius:22px;
+ padding:22px;
+ box-shadow:0 10px 35px #14294A08;
+}
+
+.login-symbol{
+ width:58px;
+ height:58px;
+ background:#EEF3FA;
+ color:var(--navy);
+ border-radius:17px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:27px;
+ margin-bottom:19px;
+}
+
+.field{
+ margin-bottom:18px;
+}
+
+.field label{
+ display:block;
+ font-size:12px;
+ font-weight:700;
+ margin-bottom:9px;
+ color:#34435A;
+}
+
+.field input{
+ width:100%;
+ border:1px solid #E1E7F0;
+ background:#FAFBFD;
+ border-radius:12px;
+ padding:15px;
+ outline:none;
+ font-size:14px;
+ color:var(--navy);
+}
+
+.field input:focus{
+ border-color:#5179A8;
+ background:white;
+ box-shadow:0 0 0 3px #5179A818;
+}
+
+.password-wrap{
+ position:relative;
+}
+
+.password-wrap input{
+ padding-right:65px;
+}
+
+.show-pass{
+ position:absolute;
+ right:12px;
+ top:50%;
+ transform:translateY(-50%);
+ border:0;
+ background:transparent;
+ color:#61748D;
+ font-size:11px;
+ font-weight:bold;
+}
+
+.login-submit{
+ width:100%;
+ border:0;
+ padding:16px;
+ border-radius:12px;
+ background:var(--navy);
+ color:white;
+ font-weight:bold;
+ font-size:14px;
+ margin-top:5px;
+}
+
+.login-submit:active{
+ transform:scale(.98);
+}
+
+.message{
+ margin-top:14px;
+ font-size:12px;
+ text-align:center;
+ color:var(--red);
+ min-height:15px;
+}
+
+.security{
+ text-align:center;
+ margin-top:22px;
+ color:#98A3B2;
+ font-size:11px;
+}
+
+/* DASHBOARD */
+
+#dashboard{
+ background:var(--bg);
+ flex-direction:column;
+ padding-bottom:85px;
+}
+
+.dash-header{
+ background:linear-gradient(120deg,#101F3C,#1B4775);
+ color:white;
+ padding:27px 21px 32px;
+ border-radius:0 0 27px 27px;
+}
+
+.dash-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+
+.dash-brand{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.dash-brand .mini-logo{
+ background:#FFFFFF15;
+ border:1px solid #DDBB7070;
+}
+
+.dash-brand strong{
+ font-size:15px;
+ letter-spacing:1px;
+}
+
+.profile{
+ width:39px;
+ height:39px;
+ border-radius:50%;
+ background:#FFFFFF18;
+ border:1px solid #FFFFFF40;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:18px;
+}
+
+.greeting{
+ margin-top:30px;
+}
+
+.greeting p{
+ font-size:12px;
+ color:#C3D1E3;
+}
+
+.greeting h2{
+ margin-top:7px;
+ font-size:24px;
+}
+
+.summary-card{
+ margin:-15px 17px 0;
+ position:relative;
+ background:white;
+ padding:20px;
+ border-radius:19px;
+ box-shadow:0 9px 30px #152B4A12;
+}
+
+.summary-label{
+ font-size:12px;
+ color:var(--muted);
+}
+
+.summary-value{
+ font-size:28px;
+ font-weight:800;
+ margin-top:9px;
+}
+
+.summary-bottom{
+ display:flex;
+ justify-content:space-between;
+ margin-top:17px;
+ padding-top:14px;
+ border-top:1px solid #EDF0F5;
+ font-size:11px;
+ color:#68778C;
+}
+
+.section-title{
+ margin:25px 19px 14px;
+ font-size:16px;
+ font-weight:800;
+}
+
+.stats-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ padding:0 17px;
+}
+
+.stat-card{
+ background:white;
+ border:1px solid #EDF0F5;
+ border-radius:17px;
+ padding:17px;
+}
+
+.stat-icon{
+ width:37px;
+ height:37px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:12px;
+ background:#EFF3F9;
+ font-size:18px;
+ margin-bottom:14px;
+}
+
+.stat-number{
+ font-size:23px;
+ font-weight:800;
+}
+
+.stat-name{
+ margin-top:6px;
+ font-size:11px;
+ color:#8793A4;
+}
+
+.menu-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:11px;
+ padding:0 17px;
+}
+
+.menu-item{
+ background:white;
+ border:1px solid #EDF0F5;
+ border-radius:16px;
+ text-align:center;
+ padding:17px 5px;
+}
+
+.menu-item span{
+ display:block;
+ font-size:24px;
+ margin-bottom:9px;
+}
+
+.menu-item strong{
+ font-size:11px;
+}
+
+.recent-card{
+ margin:0 17px;
+ background:white;
+ border-radius:17px;
+ padding:17px;
+ border:1px solid #EDF0F5;
+}
+
+.recent-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:12px 0;
+ border-bottom:1px solid #F0F2F6;
+ font-size:12px;
+}
+
+.recent-row:last-child{
+ border-bottom:0;
+}
+
+.status{
+ color:var(--green);
+ font-weight:bold;
+ font-size:10px;
+}
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ height:70px;
+ background:white;
+ border-top:1px solid #EDF0F5;
+ display:flex;
+ align-items:center;
+ justify-content:space-around;
+ padding-bottom:env(safe-area-inset-bottom);
+}
+
+.nav-item{
+ border:0;
+ background:transparent;
+ color:#8D98A8;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:5px;
+ font-size:10px;
+}
+
+.nav-item span{
+ font-size:20px;
+}
+
+.nav-item.active{
+ color:var(--navy);
+ font-weight:bold;
+}
+
+.logout{
+ border:0;
+ background:#FCEEEF;
+ color:#CB424A;
+ border-radius:11px;
+ padding:10px 14px;
+ font-size:11px;
+ font-weight:bold;
+}
+
+@media(min-width:600px){
+ .screen:not(#dashboard){
+  max-width:430px;
+  margin:auto;
+ }
+ body{
+  background:#E9EEF5;
+ }
+ #dashboard{
+  max-width:430px;
+  margin:auto;
+  box-shadow:0 0 35px #15294A12;
+ }
+ .bottom-nav{
+  max-width:430px;
+  left:50%;
+  transform:translateX(-50%);
+ }
 }
 </style>
 </head>
+
 <body>
 
-<section id="auth">
- <div class="authbox">
-  <div class="brand">
-   <div class="crown">♛</div>
-   <h2>HK ONLINE COMMITTEE</h2>
-   <p>ADMIN MANAGEMENT PORTAL</p>
+<!-- 1. SPLASH SCREEN -->
+<section id="splash" class="screen active">
+ <div class="splash-logo">HK</div>
+ <div class="splash-title">HK COMMITTEE</div>
+ <div class="splash-sub">YOUR TRUST • YOUR COMMITTEE</div>
+ <div class="loader"><span></span></div>
+</section>
+
+<!-- 2. GET STARTED -->
+<section id="welcome" class="screen">
+ <div class="welcome-top">
+  <div class="welcome-icon">HK</div>
+  <h1>Welcome to HK</h1>
+  <p>
+   Manage your committee with confidence.
+   View members, monthly payments and
+   committee records in one place.
+  </p>
+ </div>
+
+ <div class="welcome-bottom">
+  <div class="dots">
+   <span></span><span></span><span></span>
   </div>
-  <div id="loginForm">
+  <button class="primary-btn" onclick="showScreen('choice')">
+   GET STARTED →
+  </button>
+  <div class="small-text">Simple • Secure • Organized</div>
+ </div>
+</section>
+
+<!-- 3. CHOOSE ACCOUNT -->
+<section id="choice" class="screen">
+ <div class="top-brand">
+  <div class="mini-logo">HK</div>
+  <strong>HK COMMITTEE</strong>
+ </div>
+
+ <div class="heading">
+  <h2>Welcome Back</h2>
+  <p>Select your account type to continue securely.</p>
+ </div>
+
+ <div class="role-card" onclick="openLogin('admin')">
+  <div class="role-icon">♙</div>
+  <div class="role-info">
    <h3>Admin Login</h3>
-   <label>Email Address</label>
-   <input id="email" type="email" placeholder="Enter admin email">
+   <p>Manage members and committee records</p>
+  </div>
+  <div class="arrow">›</div>
+ </div>
+
+ <div class="role-card" onclick="openLogin('member')">
+  <div class="role-icon">♧</div>
+  <div class="role-info">
+   <h3>Member Login</h3>
+   <p>View your payments and committee details</p>
+  </div>
+  <div class="arrow">›</div>
+ </div>
+
+ <div class="footer-note">
+  HK Committee • Secure Account Access
+ </div>
+</section>
+
+<!-- 4. LOGIN -->
+<section id="login" class="screen">
+ <button class="back-btn" onclick="showScreen('choice')">‹</button>
+
+ <div class="login-heading">
+  <h2 id="loginTitle">Admin Login</h2>
+  <p id="loginDescription">
+   Enter your Gmail address and password.
+  </p>
+ </div>
+
+ <div class="login-card">
+  <div class="login-symbol">♙</div>
+
+  <div class="field">
+   <label id="identityLabel">Gmail Address</label>
+   <input id="identity" type="email"
+    placeholder="example@gmail.com"
+    autocomplete="username">
+  </div>
+
+  <div class="field">
    <label>Password</label>
-   <input id="password" type="password" placeholder="Enter password">
-   <button onclick="login()">LOGIN TO DASHBOARD</button>
-   <p id="authMsg" class="empty"></p>
+   <div class="password-wrap">
+    <input id="password" type="password"
+     placeholder="Enter your password"
+     autocomplete="current-password">
+    <button class="show-pass" onclick="togglePassword()">
+     SHOW
+    </button>
+   </div>
   </div>
-  <div id="setupForm" class="hidden">
-   <h3>Create First Account</h3>
-   <p class="empty">Create your Firebase account first. An administrator must approve access before the dashboard opens.</p>
-   <label>Email Address</label><input id="newEmail" type="email">
-   <label>Password</label><input id="newPassword" type="password">
-   <button onclick="register()">CREATE ACCOUNT</button>
-   <p id="setupMsg" class="empty"></p>
+
+  <button class="login-submit" onclick="login()">
+   LOGIN SECURELY →
+  </button>
+
+  <div class="message" id="loginMessage"></div>
+ </div>
+
+ <div class="security">🔒 Your account access is protected</div>
+</section>
+
+<!-- 5. MAIN DASHBOARD -->
+<section id="dashboard" class="screen">
+ <div class="dash-header">
+  <div class="dash-top">
+   <div class="dash-brand">
+    <div class="mini-logo">HK</div>
+    <strong>HK COMMITTEE</strong>
+   </div>
+   <button class="logout" onclick="logout()">LOG OUT</button>
   </div>
-  <button class="goldbtn" onclick="toggleSetup()">CREATE FIRST ACCOUNT</button>
+
+  <div class="greeting">
+   <p>WELCOME TO YOUR ACCOUNT</p>
+   <h2>Hello, <span id="welcomeName">Admin</span> 👋</h2>
+  </div>
+ </div>
+
+ <div class="summary-card">
+  <div class="summary-label">Total Committee Amount</div>
+  <div class="summary-value">Rs. 28,500</div>
+  <div class="summary-bottom">
+   <span>19 Members</span>
+   <span>Monthly Committee</span>
+  </div>
+ </div>
+
+ <div class="section-title">Overview</div>
+
+ <div class="stats-grid">
+  <div class="stat-card">
+   <div class="stat-icon">👥</div>
+   <div class="stat-number">19</div>
+   <div class="stat-name">Total Members</div>
+  </div>
+
+  <div class="stat-card">
+   <div class="stat-icon">💰</div>
+   <div class="stat-number">1,500</div>
+   <div class="stat-name">Monthly Amount</div>
+  </div>
+
+  <div class="stat-card">
+   <div class="stat-icon">✓</div>
+   <div class="stat-number">0</div>
+   <div class="stat-name">Paid Members</div>
+  </div>
+
+  <div class="stat-card">
+   <div class="stat-icon">◷</div>
+   <div class="stat-number">19</div>
+   <div class="stat-name">Unpaid Members</div>
+  </div>
+ </div>
+
+ <div class="section-title">Quick Access</div>
+
+ <div class="menu-grid">
+  <div class="menu-item">
+   <span>👥</span>
+   <strong>Members</strong>
+  </div>
+  <div class="menu-item">
+   <span>📅</span>
+   <strong>Calendar</strong>
+  </div>
+  <div class="menu-item">
+   <span>💳</span>
+   <strong>Payments</strong>
+  </div>
+  <div class="menu-item">
+   <span>🏆</span>
+   <strong>Winners</strong>
+  </div>
+  <div class="menu-item">
+   <span>📊</span>
+   <strong>Reports</strong>
+  </div>
+  <div class="menu-item">
+   <span>⚙️</span>
+   <strong>Settings</strong>
+  </div>
+ </div>
+
+ <div class="section-title">Recent Activity</div>
+
+ <div class="recent-card">
+  <div class="recent-row">
+   <strong>February 2026</strong>
+   <span class="status">SUCCESSFUL</span>
+  </div>
+  <div class="recent-row">
+   <span>Committee Winner</span>
+   <strong>Hamza</strong>
+  </div>
+  <div class="recent-row">
+   <span>Monthly Contribution</span>
+   <strong>Rs. 1,500</strong>
+  </div>
+ </div>
+
+ <div class="bottom-nav">
+  <button class="nav-item active">
+   <span>⌂</span>Home
+  </button>
+  <button class="nav-item">
+   <span>👥</span>Members
+  </button>
+  <button class="nav-item">
+   <span>📅</span>Calendar
+  </button>
+  <button class="nav-item">
+   <span>⚙</span>Settings
+  </button>
  </div>
 </section>
 
-<section id="app" class="hidden">
- <header class="topbar">
-  <div><h2>♛ HK <span style="color:#e5bd65">ONLINE COMMITTEE</span></h2><small>Administrator Control Center</small></div>
-  <button class="goldbtn" onclick="logout()">LOG OUT</button>
- </header>
- <div class="layout">
-  <nav class="sidebar" id="nav">
-   <button class="active" onclick="go('dashboard',this)">▦ Dashboard</button>
-   <button onclick="go('members',this)">♙ Members</button>
-   <button onclick="go('months',this)">▣ Committee Calendar</button>
-   <button onclick="go('payments',this)">⇄ Payments</button>
-   <button onclick="go('winners',this)">★ Winners</button>
-   <button onclick="go('transactions',this)">▤ Transactions</button>
-   <button onclick="go('reports',this)">▥ Reports</button>
-   <button onclick="go('files',this)">▧ File Manager</button>
-   <button onclick="go('settings',this)">⚙ Settings</button>
-  </nav>
-  <main class="main">
-   <div id="message" class="notice hidden"></div>
-   <div id="content"></div>
-  </main>
- </div>
-</section>
+<script>
+let selectedRole="admin";
 
-<script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import{getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,onAuthStateChanged,signOut,updatePassword}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import{getFirestore,collection,doc,addDoc,updateDoc,deleteDoc,onSnapshot,serverTimestamp,getDoc}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import{getStorage,ref,uploadBytes,getDownloadURL,deleteObject}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
-
-const firebaseConfig={
- apiKey:"AIzaSyARQTqaZFgFeBYWk1FrlCY2GU6MGoSh37A",
- authDomain:"hk--online-committee-67ba9.firebaseapp.com",
- projectId:"hk--online-committee-67ba9",
- storageBucket:"hk--online-committee-67ba9.firebasestorage.app",
- messagingSenderId:"988779090688",
- appId:"1:988779090688:web:282bc7fdf30da31358d9e5",
- measurementId:"G-BY5VCNEMB6"
-};
-const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb),storage=getStorage(fb);
-const $=id=>document.getElementById(id);
-const money=n=>"Rs. "+Number(n||0).toLocaleString("en-PK");
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let rows={members:[],months:[],payments:[],winners:[],files:[]};
-let stops=[],current="dashboard",editId="";
-const names={members:"Members",months:"Committee Calendar",payments:"Payments",winners:"Winners",files:"Files"};
-
-window.toggleSetup=()=>{$("setupForm").classList.toggle("hidden");$("loginForm").classList.toggle("hidden")};
-window.register=async()=>{
- try{
-  await createUserWithEmailAndPassword(auth,$("newEmail").value.trim(),$("newPassword").value);
-  $("setupMsg").textContent="Account created. Ask the project owner to approve your Admin access.";
- }catch(e){$("setupMsg").textContent=e.message}
-};
-window.login=async()=>{
- try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}
- catch(e){$("authMsg").textContent=e.message}
-};
-window.logout=()=>signOut(auth);
-
-onAuthStateChanged(auth,async user=>{
- stops.forEach(f=>f());stops=[];
- if(!user){$("app").classList.add("hidden");$("auth").classList.remove("hidden");return}
- try{
-  const a=await getDoc(doc(db,"admins",user.uid));
-  if(!a.exists()||a.data().active!==true){
-   await signOut(auth);
-   $("authMsg").textContent="Admin access has not been approved for this account.";
-   return;
-  }
-  $("auth").classList.add("hidden");$("app").classList.remove("hidden");
-  Object.keys(rows).forEach(k=>{
-   stops.push(onSnapshot(collection(db,k),s=>{
-    rows[k]=s.docs.map(d=>({id:d.id,...d.data()}));
-    if(!$("app").classList.contains("hidden"))render();
-   },e=>notify("Database error: "+e.message)));
-  });
-  go("dashboard");
- }catch(e){notify("Access error: "+e.message)}
-});
-
-function notify(s){$("message").textContent=s;$("message").classList.remove("hidden")}
-function clearNotify(){$("message").classList.add("hidden")}
-window.go=(p,b)=>{
- current=p;editId="";
- document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("active"));
- if(b)b.classList.add("active");
- else [...$("nav").children].find(x=>x.getAttribute("onclick")?.includes("'"+p+"'"))?.classList.add("active");
- render();
-};
-function render(){
- clearNotify();
- const f={dashboard:dashboard,members:members,months:months,payments:payments,winners:winners,transactions:transactions,reports:reports,files:files,settings:settings};
- $("content").innerHTML=(f[current]||dashboard)();
-}
-function head(title,sub="Manage your committee records"){
- return `<div class="pagehead"><div><h2>${title}</h2><small style="color:#78869b">${sub}</small></div></div>`;
-}
-function dashboard(){
- let paid=rows.payments.filter(x=>x.status==="Paid").reduce((s,x)=>s+Number(x.amount||0),0);
- let pending=rows.payments.filter(x=>x.status!=="Paid").reduce((s,x)=>s+Number(x.amount||0),0);
- return `${head("Dashboard","Welcome to your administration center")}
- <div class="cards">
- <div class="card"><span class="symbol">♙</span><small>Total Members</small><strong>${rows.members.length}</strong></div>
- <div class="card"><span class="symbol">▣</span><small>Committee Months</small><strong>${rows.months.length}</strong></div>
- <div class="card"><span class="symbol">↗</span><small>Total Received</small><strong>${money(paid)}</strong></div>
- <div class="card"><span class="symbol">◷</span><small>Pending Payments</small><strong>${money(pending)}</strong></div>
- </div>
- <div class="panel"><h3>Quick Actions</h3>
- <div class="btnrow">
- <button onclick="go('members')">+ Add Member</button>
- <button onclick="go('months')">+ Add Month</button>
- <button onclick="go('payments')">+ Add Payment</button>
- <button onclick="go('winners')">+ Add Winner</button>
- </div></div>
- <div class="panel"><h3>Recent Payments</h3>${paymentTable(rows.payments.slice(-5).reverse())}</div>`;
-}
-function memberOptions(){return `<option value="">Select Member</option>`+rows.members.map(x=>`<option value="${x.id}">${esc(x.name)} (${esc(x.number)})</option>`).join("")}
-function monthOptions(){return `<option value="">Select Month</option>`+rows.months.map(x=>`<option value="${x.id}">${esc(x.name)} ${esc(x.year)}</option>`).join("")}
-function members(){
- return `${head("Member Management","Create and manage committee members")}
- <div class="panel"><h3 id="formTitle">Add New Member</h3>
- <input type="hidden" id="mid">
- <div class="grid2">
- <div><label>Full Name</label><input id="mname"></div>
- <div><label>Father Name</label><input id="mfather"></div>
- <div><label>Registration Number</label><input id="mnumber"></div>
- <div><label>CNIC</label><input id="mcnic"></div>
- <div><label>Mobile Number</label><input id="mphone"></div>
- <div><label>Joining Date</label><input id="mjoin" type="date"></div>
- <div><label>Committee Amount</label><input id="mamount" type="number"></div>
- <div><label>Address</label><input id="maddress"></div>
- </div><div class="btnrow"><button onclick="saveMember()">SAVE MEMBER</button><button class="btnblue" onclick="resetMember()">CLEAR</button></div>
- </div>
- <div class="panel"><h3>All Members (${rows.members.length})</h3>
- <input class="search" placeholder="Search members..." oninput="filterMembers(this.value)">
- <div id="memberList">${memberRows(rows.members)}</div></div>`;
-}
-function memberRows(list){
- return list.map(m=>`<div class="item"><b>${esc(m.name)}</b>
- <small>Member No: ${esc(m.number)} | Phone: ${esc(m.phone)}</small>
- <small>Father: ${esc(m.father)} | Amount: ${money(m.amount)}</small>
- <small>CNIC: ${esc(m.cnic)} | ${esc(m.address)}</small>
- <div class="btnrow"><button class="btnblue" onclick="editMember('${m.id}')">EDIT</button><button class="btnred" onclick="remove('members','${m.id}')">DELETE</button></div></div>`).join("")||`<div class="empty">No members added yet.</div>`;
-}
-window.filterMembers=q=>{$("memberList").innerHTML=memberRows(rows.members.filter(m=>(m.name+" "+m.number+" "+m.phone).toLowerCase().includes(q.toLowerCase())))};
-window.resetMember=()=>{["mid","mname","mfather","mnumber","mcnic","mphone","mjoin","mamount","maddress"].forEach(x=>$(x).value="");$("formTitle").textContent="Add New Member"};
-window.saveMember=async()=>{
- const name=$("mname").value.trim();if(!name)return alert("Enter member name");
- const o={name,father:$("mfather").value,number:$("mnumber").value,cnic:$("mcnic").value,phone:$("mphone").value,join:$("mjoin").value,amount:Number($("mamount").value||0),address:$("maddress").value};
- await save("members",o,$("mid").value);resetMember();
-};
-window.editMember=id=>{
- const m=rows.members.find(x=>x.id===id);if(!m)return;
- $("mid").value=id;$("formTitle").textContent="Edit Member";
- ["name","father","number","cnic","phone","join","amount","address"].forEach((k,i)=>{["mname","mfather","mnumber","mcnic","mphone","mjoin","mamount","maddress"].forEach((x,j)=>{if(i===j)$(x).value=m[k]??""})});
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(screen=>{
+  screen.classList.remove("active");
+ });
+ document.getElementById(id).classList.add("active");
  window.scrollTo(0,0);
-};
-function months(){
- return `${head("Committee Calendar","Create and manage monthly committee schedules")}
- <div class="panel"><h3>Add Committee Month</h3><input type="hidden" id="monthId">
- <div class="grid2"><div><label>Month Name</label><input id="monthName" placeholder="January"></div>
- <div><label>Year</label><input id="monthYear" type="number" placeholder="2027"></div>
- <div><label>Committee Amount</label><input id="monthAmount" type="number"></div>
- <div><label>Receiving Date</label><input id="monthDate" type="date"></div></div>
- <button onclick="saveMonth()">SAVE MONTH</button><button class="btnblue" onclick="clearMonth()">CLEAR</button></div>
- <div class="panel"><h3>Scheduled Months</h3>${rows.months.map(m=>`<div class="item"><b>${esc(m.name)} ${esc(m.year)}</b><small>${money(m.amount)} | Receiving: ${esc(m.date)}</small>
- <button class="btnblue" onclick="editMonth('${m.id}')">EDIT</button><button class="btnred" onclick="remove('months','${m.id}')">DELETE</button></div>`).join("")||`<div class="empty">No months added.</div>`}</div>`;
 }
-window.clearMonth=()=>["monthId","monthName","monthYear","monthAmount","monthDate"].forEach(x=>$(x).value="");
-window.saveMonth=async()=>{
- if(!$("monthName").value.trim()||!$("monthYear").value)return alert("Enter month and year");
- await save("months",{name:$("monthName").value.trim(),year:$("monthYear").value,amount:Number($("monthAmount").value||0),date:$("monthDate").value},$("monthId").value);clearMonth();
-};
-window.editMonth=id=>{
- const m=rows.months.find(x=>x.id===id);$("monthId").value=id;
- $("monthName").value=m.name;$("monthYear").value=m.year;$("monthAmount").value=m.amount;$("monthDate").value=m.date||"";
- window.scrollTo(0,0);
-};
-function payments(){
- return `${head("Payment Management","Record and track member payments")}
- <div class="panel"><h3>Add Payment</h3><input type="hidden" id="pid">
- <label>Member</label><select id="pmember">${memberOptions()}</select>
- <label>Committee Month</label><select id="pmonth">${monthOptions()}</select>
- <div class="grid2"><div><label>Amount</label><input id="pamount" type="number"></div>
- <div><label>Status</label><select id="pstatus"><option>Paid</option><option>Pending</option></select></div>
- <div><label>Payment Date</label><input id="pdate" type="date"></div>
- <div><label>Payment Time</label><input id="ptime" type="time"></div>
- <div><label>Payment Method</label><select id="pmethod"><option>Cash</option><option>Bank</option><option>Online</option></select></div>
- <div><label>Collected By</label><input id="pcollector"></div>
- <div><label>Receipt Number</label><input id="preceipt"></div></div>
- <button onclick="savePayment()">SAVE PAYMENT</button><button class="btnblue" onclick="clearPayment()">CLEAR</button></div>
- <div class="panel"><h3>Payment Records</h3>${paymentTable(rows.payments.slice().reverse(),true)}</div>`;
+
+function openLogin(role){
+ selectedRole=role;
+
+ const title=document.getElementById("loginTitle");
+ const description=document.getElementById("loginDescription");
+ const label=document.getElementById("identityLabel");
+ const identity=document.getElementById("identity");
+
+ document.getElementById("password").value="";
+ identity.value="";
+ document.getElementById("loginMessage").textContent="";
+
+ if(role==="admin"){
+  title.textContent="Admin Login";
+  description.textContent="Enter your Gmail address and password.";
+  label.textContent="Gmail Address";
+  identity.type="email";
+  identity.placeholder="example@gmail.com";
+ }else{
+  title.textContent="Member Login";
+  description.textContent="Enter your registration number and password.";
+  label.textContent="Registration Number";
+  identity.type="text";
+  identity.placeholder="Enter registration number";
+ }
+
+ showScreen("login");
 }
-function paymentTable(list,actions=false){
- return `<div class="tablewrap"><table><thead><tr><th>Member</th><th>Month</th><th>Amount</th><th>Status</th><th>Date</th>${actions?"<th>Actions</th>":""}</tr></thead><tbody>
- ${list.map(p=>`<tr><td>${esc(rows.members.find(m=>m.id===p.memberId)?.name||"Member")}</td><td>${esc(rows.months.find(m=>m.id===p.monthId)?.name||"")}</td><td>${money(p.amount)}</td><td><span class="badge ${p.status==="Paid"?"":"pending"}">${esc(p.status)}</span></td><td>${esc(p.date)}</td>${actions?`<td><button class="btnblue" onclick="editPayment('${p.id}')">EDIT</button><button class="btnred" onclick="remove('payments','${p.id}')">DELETE</button></td>`:""}</tr>`).join("")||`<tr><td colspan="6">No records</td></tr>`}
- </tbody></table></div>`;
+
+function togglePassword(){
+ const field=document.getElementById("password");
+ const button=document.querySelector(".show-pass");
+
+ if(field.type==="password"){
+  field.type="text";
+  button.textContent="HIDE";
+ }else{
+  field.type="password";
+  button.textContent="SHOW";
+ }
 }
-window.clearPayment=()=>["pid","pamount","pdate","ptime","pcollector","preceipt"].forEach(x=>$(x).value="");
-window.savePayment=async()=>{
- if(!$("pmember").value||!$("pmonth").value)return alert("Select member and month");
- const o={memberId:$("pmember").value,monthId:$("pmonth").value,amount:Number($("pamount").value||0),status:$("pstatus").value,date:$("pdate").value,time:$("ptime").value,method:$("pmethod").value,collector:$("pcollector").value,receipt:$("preceipt").value};
- await save("payments",o,$("pid").value);clearPayment();
-};
-window.editPayment=id=>{
- const p=rows.payments.find(x=>x.id===id);$("pid").value=id;
- $("pmember").value=p.memberId;$("pmonth").value=p.monthId;$("pamount").value=p.amount;$("pstatus").value=p.status;$("pdate").value=p.date||"";$("ptime").value=p.time||"";$("pmethod").value=p.method||"Cash";$("pcollector").value=p.collector||"";$("preceipt").value=p.receipt||"";
- window.scrollTo(0,0);
-};
-function winners(){
- return `${head("Winners Management","Manage committee winners and payouts")}
- <div class="panel"><h3>Add Winner</h3><input type="hidden" id="wid">
- <label>Committee Month</label><select id="wmonth">${monthOptions()}</select>
- <label>Winner Member</label><select id="wmember">${memberOptions()}</select>
- <label>Winning Amount</label><input id="wamount" type="number">
- <label>Receiving Date</label><input id="wdate" type="date">
- <label>Status</label><select id="wstatus"><option>SUCCESSFUL</option><option>PENDING</option></select>
- <label>Details</label><textarea id="wdetails"></textarea>
- <button onclick="saveWinner()">SAVE WINNER</button></div>
- <div class="panel"><h3>Winner Records</h3>${rows.winners.map(w=>`<div class="item"><b>${esc(rows.members.find(m=>m.id===w.memberId)?.name||"Member")}</b><small>${esc(rows.months.find(m=>m.id===w.monthId)?.name||"")} | ${money(w.amount)}</small><small>${esc(w.status)} | ${esc(w.date)}</small><small>${esc(w.details)}</small><button class="btnblue" onclick="editWinner('${w.id}')">EDIT</button><button class="btnred" onclick="remove('winners','${w.id}')">DELETE</button></div>`).join("")||`<div class="empty">No winners added.</div>`}</div>`;
+
+function login(){
+ const identity=document.getElementById("identity").value.trim();
+ const password=document.getElementById("password").value;
+ const message=document.getElementById("loginMessage");
+
+ if(!identity || !password){
+  message.textContent="Please enter your login details.";
+  return;
+ }
+
+ message.textContent=
+ "Login authentication will be connected with Firebase next.";
 }
-window.saveWinner=async()=>{
- if(!$("wmonth").value||!$("wmember").value)return alert("Select month and member");
- await save("winners",{monthId:$("wmonth").value,memberId:$("wmember").value,amount:Number($("wamount").value||0),date:$("wdate").value,status:$("wstatus").value,details:$("wdetails").value},$("wid").value);
-};
-window.editWinner=id=>{
- const w=rows.winners.find(x=>x.id===id);$("wid").value=id;$("wmonth").value=w.monthId;$("wmember").value=w.memberId;$("wamount").value=w.amount;$("wdate").value=w.date||"";$("wstatus").value=w.status;$("wdetails").value=w.details||"";window.scrollTo(0,0);
-};
-function transactions(){return `${head("Transactions","All recorded payment transactions")}<div class="panel">${paymentTable(rows.payments.slice().reverse(),true)}</div>`}
-function reports(){
- const received=rows.payments.filter(x=>x.status==="Paid").reduce((s,x)=>s+Number(x.amount||0),0);
- const pending=rows.payments.filter(x=>x.status!=="Paid").reduce((s,x)=>s+Number(x.amount||0),0);
- return `${head("Financial Reports","Committee financial overview")}
- <div class="cards"><div class="card"><small>Total Received</small><strong>${money(received)}</strong></div><div class="card"><small>Total Pending</small><strong>${money(pending)}</strong></div><div class="card"><small>Members</small><strong>${rows.members.length}</strong></div><div class="card"><small>Winners</small><strong>${rows.winners.length}</strong></div></div>
- <div class="panel"><h3>Payment Report</h3>${paymentTable(rows.payments.slice().reverse())}<button onclick="window.print()">PRINT / SAVE PDF</button></div>`;
+
+function logout(){
+ showScreen("choice");
 }
-function files(){
- return `${head("File Manager","Upload and manage committee documents")}
- <div class="panel"><h3>Upload Document</h3><label>Document Title</label><input id="ftitle" placeholder="January Receipt"><label>Select File</label><input id="fupload" type="file"><button onclick="uploadFile()">UPLOAD FILE</button></div>
- <div class="panel"><h3>Saved Documents</h3>${rows.files.map(f=>`<div class="item"><b>${esc(f.title)}</b><small>${esc(f.name)}</small><a href="${esc(f.url)}" target="_blank" rel="noopener">Open File</a><button class="btnred" onclick="removeFile('${f.id}','${esc(f.path)}')">DELETE</button></div>`).join("")||`<div class="empty">No files uploaded.</div>`}</div>`;
-}
-window.uploadFile=async()=>{
- const file=$("fupload").files[0];if(!file)return alert("Select a file first");
- try{
-  const path="committeeFiles/"+Date.now()+"_"+file.name;
-  await uploadBytes(ref(storage,path),file);
-  const url=await getDownloadURL(ref(storage,path));
-  await addDoc(collection(db,"files"),{title:$("ftitle").value||file.name,name:file.name,path,url,createdAt:serverTimestamp()});
-  notify("File uploaded successfully");
- }catch(e){alert(e.message)}
-};
-window.removeFile=async(id,path)=>{
- if(!confirm("Delete this file?"))return;
- try{await deleteObject(ref(storage,path));await deleteDoc(doc(db,"files",id))}
- catch(e){alert(e.message)}
-};
-function settings(){return `${head("Admin Settings","Account and application settings")}<div class="panel"><h3>Administrator Account</h3><p>${esc(auth.currentUser?.email||"")}</p><label>New Password</label><input id="newpass" type="password" placeholder="Enter new password"><button onclick="changePassword()">UPDATE PASSWORD</button><p class="notice">Only approved administrators can access this portal.</p></div>`}
-window.changePassword=async()=>{
- try{await updatePassword(auth.currentUser,$("newpass").value);alert("Password updated")}
- catch(e){alert("Please sign in again before changing password: "+e.message)}
-};
-async function save(col,obj,id=""){
- try{
-  if(id)await updateDoc(doc(db,col,id),{...obj,updatedAt:serverTimestamp()});
-  else await addDoc(collection(db,col),{...obj,createdAt:serverTimestamp()});
-  notify("Record saved successfully");
- }catch(e){alert("Save failed: "+e.message)}
-}
-window.remove=async(col,id)=>{
- if(!confirm("Are you sure you want to delete this record?"))return;
- try{await deleteDoc(doc(db,col,id));notify("Record deleted")}
- catch(e){alert("Delete failed: "+e.message)}
-};
+
+/* Open splash first, then welcome */
+setTimeout(()=>{
+ showScreen("welcome");
+},2400);
 </script>
+
 </body>
 </html>
