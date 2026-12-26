@@ -1,51 +1,146 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102344">
 <title>HK Online Committee</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-:root{--navy:#102344;--navy2:#1b3d69;--gold:#c9a45c;--bg:#f3f6fb;--text:#17243b;--muted:#78869b;--line:#e5eaf2;--green:#15966a;--red:#d94c58}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
-header{background:var(--navy);color:white;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:5}header h1{font-size:17px;margin:0}header small{color:#d9c18e}.wrap{max-width:1400px;margin:auto;padding:18px}.login{max-width:430px;margin:8vh auto;background:white;padding:25px;border-radius:16px;box-shadow:0 8px 30px #14284b18}.login h2{text-align:center;color:var(--navy)}
-input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;color:#17243b;margin:5px 0 12px}label{font-size:12px;font-weight:700}button{border:0;border-radius:9px;padding:10px 14px;background:var(--navy);color:white;font-weight:600}.secondary{background:#eaf0f8;color:var(--navy)}.danger{background:#fff0f1;color:#b52c3a}.success{background:#e7f7f0;color:#08784f}.gold{background:var(--gold);color:#17243b}.nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.nav button{font-size:12px}.nav button.active{background:var(--gold);color:#17243b}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}.card,.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:13px;box-shadow:0 5px 16px #1e325008}.card small{color:var(--muted)}.card strong{display:block;font-size:24px;color:var(--navy);margin-top:7px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1;min-width:150px}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{font-size:11px;padding:7px 9px}table{width:100%;border-collapse:collapse;font-size:12px;min-width:650px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f5f7fb;color:var(--navy)}.table-wrap{overflow:auto}.muted{color:var(--muted);font-size:12px}.status{font-weight:700}.paid{color:var(--green)}.unpaid{color:var(--red)}.notice{padding:10px;background:#fff8e9;border:1px solid #f0dfb9;border-radius:9px;font-size:12px;line-height:1.6;margin:12px 0}.hidden{display:none!important}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.toolbar h2{font-size:18px;color:var(--navy)}.month-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.month{border:1px solid var(--line);border-radius:12px;background:white;padding:14px;text-align:left;color:var(--text)}.month strong{display:block;color:var(--navy);margin-bottom:8px}.fileline{padding:9px;border-bottom:1px solid var(--line);font-size:12px}.right{margin-left:auto}footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
-@media(max-width:600px){header{padding:12px}header h1{font-size:14px}.wrap{padding:12px}.nav button{flex:1 1 42%;padding:10px 6px}.login{margin:5vh 12px}.toolbar h2{font-size:16px}}
+:root{--navy:#102344;--blue:#1764c0;--gold:#e5bd65;--bg:#f3f6fb;--white:#fff;--muted:#78869b;--green:#16865b;--red:#d74747}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#17243b}
+button,input,select,textarea{font:inherit}
+button{border:0;border-radius:10px;padding:11px 15px;background:var(--navy);color:white;cursor:pointer}
+button:disabled{opacity:.5}
+input,select,textarea{width:100%;padding:12px;border:1px solid #dce3ed;border-radius:10px;margin:5px 0 13px;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#2878d1}
+label{font-size:12px;font-weight:bold;color:#526078}
+.hidden{display:none!important}
+#auth{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(145deg,#071329,#102d55,#1764a1)}
+.authbox{width:100%;max-width:390px;background:white;border-radius:22px;padding:26px;box-shadow:0 20px 60px #0004}
+.brand{text-align:center;color:var(--navy)}
+.crown{font-size:42px;color:#c99d3e}
+.authbox h2{text-align:center;margin:5px 0 22px}
+.authbox button{width:100%;margin:5px 0}
+.goldbtn{background:var(--gold);color:#17243b}
+#app{min-height:100vh}
+.topbar{background:var(--navy);color:white;padding:15px 18px;display:flex;align-items:center;justify-content:space-between}
+.topbar h2{font-size:17px;margin:0}
+.topbar small{color:#c5d1e2}
+.layout{display:flex;max-width:1400px;margin:auto}
+.sidebar{width:225px;min-height:calc(100vh - 60px);background:#fff;padding:17px 12px;border-right:1px solid #e7ebf2}
+.sidebar button{display:block;width:100%;text-align:left;background:white;color:#42516a;margin:3px 0;padding:13px}
+.sidebar button.active,.sidebar button:hover{background:#eaf1fb;color:#124c91}
+.main{flex:1;min-width:0;padding:22px}
+.pagehead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}
+.pagehead h2{margin:0;color:var(--navy);font-size:22px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}
+.card,.panel{background:white;border-radius:15px;padding:17px;box-shadow:0 3px 15px #1023440b;margin-bottom:14px}
+.card small{color:var(--muted)}
+.card strong{display:block;color:var(--navy);font-size:23px;margin-top:10px;overflow-wrap:anywhere}
+.card .symbol{float:right;font-size:22px;color:#bd984e}
+.panel h3{margin:0 0 15px;color:var(--navy);font-size:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btnrow{display:flex;gap:7px;flex-wrap:wrap}
+.btnblue{background:#e6effc;color:#164d8e}
+.btnred{background:#ffe8e8;color:#a52c36}
+.btngreen{background:#e1f6eb;color:#087347}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:550px;font-size:13px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #edf0f5}
+th{background:#f4f7fb;color:#63718a}
+td{color:#33425a}
+.badge{display:inline-block;border-radius:20px;padding:5px 9px;background:#e4f6eb;color:#087347;font-size:11px}
+.pending{background:#fff2d9;color:#936000}
+.empty{text-align:center;color:#8490a2;padding:20px}
+.search{max-width:300px}
+.mobilemenu{display:none}
+.notice{padding:11px;border-radius:9px;background:#eaf1fb;color:#174b85;margin-bottom:12px;font-size:13px}
+@media(max-width:850px){
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .layout{display:block}
+ .sidebar{width:100%;min-height:auto;display:flex;overflow:auto;padding:7px;border-right:0;border-bottom:1px solid #e7ebf2}
+ .sidebar button{min-width:max-content;width:auto;margin:2px;padding:10px}
+ .main{padding:13px}
+ .topbar{padding:13px}
+}
+@media(max-width:450px){
+ .cards{grid-template-columns:1fr 1fr;gap:8px}
+ .card{padding:12px}
+ .card strong{font-size:18px}
+ .grid2{grid-template-columns:1fr}
+ .pagehead h2{font-size:19px}
+}
+@media print{
+ .topbar,.sidebar,button,.no-print{display:none!important}
+ .main{padding:0}
+ body{background:white}
+ .card,.panel{box-shadow:none;border:1px solid #ddd}
+}
 </style>
 </head>
 <body>
-<header><div><h1><i class="fa-solid fa-crown" style="color:#c9a45c"></i> HK ONLINE COMMITTEE</h1><small>Committee Management System</small></div><div id="userLabel">Not signed in</div></header>
 
-<section id="loginView" class="login">
-<h2>HK Committee Login</h2>
-<label>Email Address</label><input id="email" type="email" autocomplete="username" placeholder="Enter email">
-<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter password">
-<button id="loginBtn" style="width:100%">Sign In</button>
-<p id="loginMsg" class="muted" role="alert"></p>
+<section id="auth">
+ <div class="authbox">
+  <div class="brand">
+   <div class="crown">♛</div>
+   <h2>HK ONLINE COMMITTEE</h2>
+   <p>ADMIN MANAGEMENT PORTAL</p>
+  </div>
+  <div id="loginForm">
+   <h3>Admin Login</h3>
+   <label>Email Address</label>
+   <input id="email" type="email" placeholder="Enter admin email">
+   <label>Password</label>
+   <input id="password" type="password" placeholder="Enter password">
+   <button onclick="login()">LOGIN TO DASHBOARD</button>
+   <p id="authMsg" class="empty"></p>
+  </div>
+  <div id="setupForm" class="hidden">
+   <h3>Create First Account</h3>
+   <p class="empty">Create your Firebase account first. An administrator must approve access before the dashboard opens.</p>
+   <label>Email Address</label><input id="newEmail" type="email">
+   <label>Password</label><input id="newPassword" type="password">
+   <button onclick="register()">CREATE ACCOUNT</button>
+   <p id="setupMsg" class="empty"></p>
+  </div>
+  <button class="goldbtn" onclick="toggleSetup()">CREATE FIRST ACCOUNT</button>
+ </div>
 </section>
 
-<main id="appView" class="wrap hidden">
-<div class="toolbar"><div><h2 id="welcome">Dashboard</h2><div class="muted">Manage members, monthly payments and committee winners.</div></div><div class="actions"><button class="secondary" id="refreshBtn">Refresh</button><button class="danger" id="logoutBtn">Logout</button></div></div>
-<nav class="nav" id="nav">
-<button data-page="dashboard" class="active">Dashboard</button><button data-page="members">Members</button><button data-page="calendar">Payment Calendar</button><button data-page="winners">Committee Winners</button><button data-page="payments">Payment History</button><button data-page="reports">Financial Reports</button><button data-page="files">File Manager</button><button data-page="messages">Messages / Notices</button><button data-page="about">About</button>
-</nav>
-<div id="page"></div>
-<div class="notice">اہم: ریکارڈ Firebase میں محفوظ ہوں گے۔ صرف Admin اکاؤنٹ کو ریکارڈ شامل/تبدیل/ڈیلیٹ کرنے کی اجازت دیں۔ Firebase Console میں Firestore اور Storage Rules لازماً لگائیں۔</div>
-</main>
-<footer>HK Online Committee © 2026–2027</footer>
+<section id="app" class="hidden">
+ <header class="topbar">
+  <div><h2>♛ HK <span style="color:#e5bd65">ONLINE COMMITTEE</span></h2><small>Administrator Control Center</small></div>
+  <button class="goldbtn" onclick="logout()">LOG OUT</button>
+ </header>
+ <div class="layout">
+  <nav class="sidebar" id="nav">
+   <button class="active" onclick="go('dashboard',this)">▦ Dashboard</button>
+   <button onclick="go('members',this)">♙ Members</button>
+   <button onclick="go('months',this)">▣ Committee Calendar</button>
+   <button onclick="go('payments',this)">⇄ Payments</button>
+   <button onclick="go('winners',this)">★ Winners</button>
+   <button onclick="go('transactions',this)">▤ Transactions</button>
+   <button onclick="go('reports',this)">▥ Reports</button>
+   <button onclick="go('files',this)">▧ File Manager</button>
+   <button onclick="go('settings',this)">⚙ Settings</button>
+  </nav>
+  <main class="main">
+   <div id="message" class="notice hidden"></div>
+   <div id="content"></div>
+  </main>
+ </div>
+</section>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,getDoc,collection,getDocs,addDoc,setDoc,updateDoc,deleteDoc,query,where,serverTimestamp,orderBy} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import {getStorage,ref,uploadBytes,getDownloadURL,deleteObject} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,onAuthStateChanged,signOut,updatePassword}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getFirestore,collection,doc,addDoc,updateDoc,deleteDoc,onSnapshot,serverTimestamp,getDoc}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import{getStorage,ref,uploadBytes,getDownloadURL,deleteObject}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
-/* Existing HK Firebase project connection */
 const firebaseConfig={
- apiKey:"AIzaSyARQTqaZFGeBYWk1FrlCY2GU6MGoSh37A",
+ apiKey:"AIzaSyARQTqaZFgFeBYWk1FrlCY2GU6MGoSh37A",
  authDomain:"hk--online-committee-67ba9.firebaseapp.com",
  projectId:"hk--online-committee-67ba9",
  storageBucket:"hk--online-committee-67ba9.firebasestorage.app",
@@ -53,139 +148,241 @@ const firebaseConfig={
  appId:"1:988779090688:web:282bc7fdf30da31358d9e5",
  measurementId:"G-BY5VCNEMB6"
 };
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
+const fb=initializeApp(firebaseConfig),auth=getAuth(fb),db=getFirestore(fb),storage=getStorage(fb);
 const $=id=>document.getElementById(id);
-let user=null,profile=null,pageNow="dashboard",members=[],months=[],payments=[],winners=[],notices=[],files=[];
 const money=n=>"Rs. "+Number(n||0).toLocaleString("en-PK");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const isAdmin=()=>profile?.role==="admin";
-const msg=(s)=>alert(s);
-async function getRows(name){const snap=await getDocs(collection(db,name));return snap.docs.map(d=>({id:d.id,...d.data()}))}
-async function refreshData(){
- [members,months,payments,winners,notices,files]=await Promise.all(["members","committeeMonths","payments","winners","notices","files"].map(getRows));
- render();
-}
-function go(p){pageNow=p;document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));render()}
-$("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-page]");if(b)go(b.dataset.page)});
-$("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);$("loginMsg").textContent=""}catch(e){$("loginMsg").textContent="Login failed: "+e.message}};
-$("logoutBtn").onclick=()=>signOut(auth);
-$("refreshBtn").onclick=()=>refreshData().catch(e=>msg("Could not refresh: "+e.message));
-onAuthStateChanged(auth,async u=>{
- user=u;
- if(!u){profile=null;$("appView").classList.add("hidden");$("loginView").classList.remove("hidden");$("userLabel").textContent="Not signed in";return}
+let rows={members:[],months:[],payments:[],winners:[],files:[]};
+let stops=[],current="dashboard",editId="";
+const names={members:"Members",months:"Committee Calendar",payments:"Payments",winners:"Winners",files:"Files"};
+
+window.toggleSetup=()=>{$("setupForm").classList.toggle("hidden");$("loginForm").classList.toggle("hidden")};
+window.register=async()=>{
  try{
-  const snap=await getDoc(doc(db,"members",u.uid));
-  if(!snap.exists())throw Error("Admin/member profile not found in members/"+u.uid);
-  profile=snap.data();
-  if(profile.active!==true||!["admin","member"].includes(profile.role))throw Error("Account inactive or role not authorized.");
-  $("loginView").classList.add("hidden");$("appView").classList.remove("hidden");
-  $("userLabel").textContent=profile.fullName||profile.fullname||profile.role;
-  if(profile.role==="member")document.querySelectorAll('#nav button[data-page="members"],#nav button[data-page="reports"],#nav button[data-page="files"]').forEach(b=>b.classList.add("hidden"));
-  await refreshData();
- }catch(e){msg(e.message);await signOut(auth)}
+  await createUserWithEmailAndPassword(auth,$("newEmail").value.trim(),$("newPassword").value);
+  $("setupMsg").textContent="Account created. Ask the project owner to approve your Admin access.";
+ }catch(e){$("setupMsg").textContent=e.message}
+};
+window.login=async()=>{
+ try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}
+ catch(e){$("authMsg").textContent=e.message}
+};
+window.logout=()=>signOut(auth);
+
+onAuthStateChanged(auth,async user=>{
+ stops.forEach(f=>f());stops=[];
+ if(!user){$("app").classList.add("hidden");$("auth").classList.remove("hidden");return}
+ try{
+  const a=await getDoc(doc(db,"admins",user.uid));
+  if(!a.exists()||a.data().active!==true){
+   await signOut(auth);
+   $("authMsg").textContent="Admin access has not been approved for this account.";
+   return;
+  }
+  $("auth").classList.add("hidden");$("app").classList.remove("hidden");
+  Object.keys(rows).forEach(k=>{
+   stops.push(onSnapshot(collection(db,k),s=>{
+    rows[k]=s.docs.map(d=>({id:d.id,...d.data()}));
+    if(!$("app").classList.contains("hidden"))render();
+   },e=>notify("Database error: "+e.message)));
+  });
+  go("dashboard");
+ }catch(e){notify("Access error: "+e.message)}
 });
 
-function btn(label,action,cls=""){return `<button class="${cls}" data-action="${action}">${label}</button>`}
-function memberName(m){return m.fullName||m.fullname||m.Fullname||m.name||"Unnamed Member"}
+function notify(s){$("message").textContent=s;$("message").classList.remove("hidden")}
+function clearNotify(){$("message").classList.add("hidden")}
+window.go=(p,b)=>{
+ current=p;editId="";
+ document.querySelectorAll("#nav button").forEach(x=>x.classList.remove("active"));
+ if(b)b.classList.add("active");
+ else [...$("nav").children].find(x=>x.getAttribute("onclick")?.includes("'"+p+"'"))?.classList.add("active");
+ render();
+};
 function render(){
- const root=$("page");if(!root)return;
- if(pageNow==="dashboard"){
-  const paid=payments.filter(p=>p.status==="paid"),unpaid=payments.filter(p=>p.status!=="paid"),total=paid.reduce((a,p)=>a+Number(p.amount||0),0);
-  root.innerHTML=`<div class="cards">
-  <div class="card"><small>Total Members</small><strong>${members.filter(m=>m.role==="member").length}</strong></div>
-  <div class="card"><small>Committee Months</small><strong>${months.length}</strong></div>
-  <div class="card"><small>Paid Records</small><strong>${paid.length}</strong></div>
-  <div class="card"><small>Pending Records</small><strong>${unpaid.length}</strong></div>
-  <div class="card"><small>Total Received</small><strong>${money(total)}</strong></div>
-  <div class="card"><small>Winner Records</small><strong>${winners.length}</strong></div></div>
-  <section class="panel"><h3>Quick Member Search</h3><div class="row"><input id="quickSearch" placeholder="Member name / registration number"><button id="quickSearchBtn">Search</button></div><div id="quickResult" class="muted"></div></section>
-  <section class="panel"><h3>Recent payment records</h3>${table(["Member","Month","Amount","Status"],payments.slice(-8).reverse().map(p=>[esc(p.memberName||p.memberUid),esc(p.month),money(p.amount),`<span class="${p.status==="paid"?"paid":"unpaid"}">${esc(p.status||"unpaid")}</span>`]))}</section>`;
-  $("quickSearchBtn").onclick=()=>{let q=$("quickSearch").value.toLowerCase();let found=members.filter(m=>(memberName(m)+" "+(m.registrationNumber||"")).toLowerCase().includes(q));$("quickResult").innerHTML=found.length?found.map(m=>esc(memberName(m))+" — "+esc(m.registrationNumber||"")).join("<br>"):"No member found"};
- }else if(pageNow==="members")renderMembers(root);
- else if(pageNow==="calendar")renderCalendar(root);
- else if(pageNow==="month")renderMonth(root,window.currentMonthId);
- else if(pageNow==="winners")renderWinners(root);
- else if(pageNow==="payments")renderPayments(root);
- else if(pageNow==="reports")renderReports(root);
- else if(pageNow==="files")renderFiles(root);
- else if(pageNow==="messages")renderMessages(root);
- else root.innerHTML=`<section class="panel"><h2>HK Online Committee</h2><p class="muted">Committee member records, payment tracking and winner management.</p><p class="muted">For help, contact the system administrator.</p></section>`;
+ clearNotify();
+ const f={dashboard:dashboard,members:members,months:months,payments:payments,winners:winners,transactions:transactions,reports:reports,files:files,settings:settings};
+ $("content").innerHTML=(f[current]||dashboard)();
 }
-function table(headers,rows){if(!rows.length)return `<p class="muted">No records available.</p>`;return `<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c??""}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`}
-function renderMembers(root){
- root.innerHTML=`<section class="panel"><div class="toolbar"><h2>Total Members</h2>${isAdmin()?btn("＋ Add Member","add-member","gold"):""}</div><div class="muted">Select a member to view or edit their profile.</div></section>${table(["#","Name","Registration No.","Phone","Status","Actions"],members.filter(m=>m.role==="member").map((m,i)=>[String(i+1).padStart(2,"0"),esc(memberName(m)),esc(m.registrationNumber||""),esc(m.phone||""),esc(m.status|| (m.active?"Active":"Inactive")),`<div class="actions">${btn("View","view-member:"+m.id,"secondary")}${isAdmin()?btn("Edit","edit-member:"+m.id,"secondary")+btn("Delete","delete-member:"+m.id,"danger"):""}</div>`]))}`;
+function head(title,sub="Manage your committee records"){
+ return `<div class="pagehead"><div><h2>${title}</h2><small style="color:#78869b">${sub}</small></div></div>`;
 }
-function memberForm(m={}){
- const id=m.id||"", fields=[["fullName","Full Name"],["fatherName","Father Name"],["registrationNumber","Registration Number"],["cnic","CNIC"],["phone","Phone"],["address","Address"],["joinDate","Join Date"],["committeeNumber","Committee Number"],["committeeAmount","Committee Amount"],["status","Status"]];
- const form=fields.map(([k,l])=>`<label>${l}</label><input name="${k}" value="${esc(m[k]||"")}" ${k==="committeeAmount"?"type=number":""}>`).join("");
- $("page").innerHTML=`<section class="panel"><h2>${id?"Edit":"Add"} Member</h2><form id="memberForm">${form}<button>Save Member</button> <button type="button" class="secondary" id="cancelForm">Cancel</button></form></section>`;
- $("cancelForm").onclick=()=>go("members");
- $("memberForm").onsubmit=async e=>{e.preventDefault();let data=Object.fromEntries(new FormData(e.target));data.role="member";data.active=true;data.updatedAt=serverTimestamp();try{if(id)await updateDoc(doc(db,"members",id),data);else{data.createdAt=serverTimestamp();await addDoc(collection(db,"members"),data)}await refreshData();go("members");msg("Member saved.")}catch(err){msg("Save failed: "+err.message)}};
+function dashboard(){
+ let paid=rows.payments.filter(x=>x.status==="Paid").reduce((s,x)=>s+Number(x.amount||0),0);
+ let pending=rows.payments.filter(x=>x.status!=="Paid").reduce((s,x)=>s+Number(x.amount||0),0);
+ return `${head("Dashboard","Welcome to your administration center")}
+ <div class="cards">
+ <div class="card"><span class="symbol">♙</span><small>Total Members</small><strong>${rows.members.length}</strong></div>
+ <div class="card"><span class="symbol">▣</span><small>Committee Months</small><strong>${rows.months.length}</strong></div>
+ <div class="card"><span class="symbol">↗</span><small>Total Received</small><strong>${money(paid)}</strong></div>
+ <div class="card"><span class="symbol">◷</span><small>Pending Payments</small><strong>${money(pending)}</strong></div>
+ </div>
+ <div class="panel"><h3>Quick Actions</h3>
+ <div class="btnrow">
+ <button onclick="go('members')">+ Add Member</button>
+ <button onclick="go('months')">+ Add Month</button>
+ <button onclick="go('payments')">+ Add Payment</button>
+ <button onclick="go('winners')">+ Add Winner</button>
+ </div></div>
+ <div class="panel"><h3>Recent Payments</h3>${paymentTable(rows.payments.slice(-5).reverse())}</div>`;
 }
-async function deleteRecord(coll,id){if(!confirm("Are you sure you want to delete this record?"))return;await deleteDoc(doc(db,coll,id));await refreshData()}
-function renderCalendar(root){
- root.innerHTML=`<section class="panel"><div class="toolbar"><h2>Payment Calendar</h2>${isAdmin()?btn("＋ Add Month","add-month","gold"):""}</div><p class="muted">مہینے خود شامل کریں؛ مستقبل کے مہینے خودکار طور پر شامل نہیں ہوں گے۔</p></section><div class="month-grid">${months.sort((a,b)=>(a.month||"").localeCompare(b.month||"")).map(m=>`<button class="month" data-action="open-month:${m.id}"><strong>${esc(m.title||m.month)}</strong><span class="muted">Winner: ${esc(m.winnerName||"Not assigned")}</span><br><span class="${m.status==="received"?"paid":"unpaid"}">${esc(m.status||"Pending")}</span></button>`).join("")||'<section class="panel muted">No months added yet.</section>'}</div>`;
+function memberOptions(){return `<option value="">Select Member</option>`+rows.members.map(x=>`<option value="${x.id}">${esc(x.name)} (${esc(x.number)})</option>`).join("")}
+function monthOptions(){return `<option value="">Select Month</option>`+rows.months.map(x=>`<option value="${x.id}">${esc(x.name)} ${esc(x.year)}</option>`).join("")}
+function members(){
+ return `${head("Member Management","Create and manage committee members")}
+ <div class="panel"><h3 id="formTitle">Add New Member</h3>
+ <input type="hidden" id="mid">
+ <div class="grid2">
+ <div><label>Full Name</label><input id="mname"></div>
+ <div><label>Father Name</label><input id="mfather"></div>
+ <div><label>Registration Number</label><input id="mnumber"></div>
+ <div><label>CNIC</label><input id="mcnic"></div>
+ <div><label>Mobile Number</label><input id="mphone"></div>
+ <div><label>Joining Date</label><input id="mjoin" type="date"></div>
+ <div><label>Committee Amount</label><input id="mamount" type="number"></div>
+ <div><label>Address</label><input id="maddress"></div>
+ </div><div class="btnrow"><button onclick="saveMember()">SAVE MEMBER</button><button class="btnblue" onclick="resetMember()">CLEAR</button></div>
+ </div>
+ <div class="panel"><h3>All Members (${rows.members.length})</h3>
+ <input class="search" placeholder="Search members..." oninput="filterMembers(this.value)">
+ <div id="memberList">${memberRows(rows.members)}</div></div>`;
 }
-function monthForm(){
- $("page").innerHTML=`<section class="panel"><h2>Add Committee Month</h2><form id="monthForm"><label>Month (YYYY-MM)</label><input name="month" type="month" required><label>Display Title</label><input name="title" placeholder="January 2027"><label>Monthly Committee Amount</label><input name="amount" type="number" min="0" value="1500"><label>Winner Name (optional)</label><input name="winnerName"><label>Status</label><select name="status"><option value="pending">Pending</option><option value="received">Received</option></select><button>Save Month</button> <button type="button" class="secondary" id="cancelMonth">Cancel</button></form></section>`;
- $("cancelMonth").onclick=()=>go("calendar");
- $("monthForm").onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));d.createdAt=serverTimestamp();try{await addDoc(collection(db,"committeeMonths"),d);await refreshData();go("calendar")}catch(x){msg(x.message)}};
+function memberRows(list){
+ return list.map(m=>`<div class="item"><b>${esc(m.name)}</b>
+ <small>Member No: ${esc(m.number)} | Phone: ${esc(m.phone)}</small>
+ <small>Father: ${esc(m.father)} | Amount: ${money(m.amount)}</small>
+ <small>CNIC: ${esc(m.cnic)} | ${esc(m.address)}</small>
+ <div class="btnrow"><button class="btnblue" onclick="editMember('${m.id}')">EDIT</button><button class="btnred" onclick="remove('members','${m.id}')">DELETE</button></div></div>`).join("")||`<div class="empty">No members added yet.</div>`;
 }
-function renderMonth(root,id){
- const m=months.find(x=>x.id===id);if(!m){go("calendar");return}
- const records=payments.filter(p=>p.month===m.month);
- root.innerHTML=`<section class="panel"><div class="toolbar"><h2>${esc(m.title||m.month)} — Payment Details</h2>${btn("← Back","back-calendar","secondary")}</div><p>Committee amount: <b>${money(m.amount)}</b> | Winner: <b>${esc(m.winnerName||"Not assigned")}</b></p>${isAdmin()?btn("＋ Add Payment Record","add-payment:"+m.month,"gold"):""}</section>${table(["Member","Amount","Status","Date","Time","Method","Collected By","Actions"],records.map(p=>[esc(p.memberName||""),money(p.amount),`<span class="${p.status==="paid"?"paid":"unpaid"}">${esc(p.status||"unpaid")}</span>`,esc(p.paymentDate||""),esc(p.paymentTime||""),esc(p.method||""),esc(p.collectedBy||""),isAdmin()?`<div class="actions">${btn("Edit","edit-payment:"+p.id,"secondary")}${btn("Delete","delete-payment:"+p.id,"danger")}</div>`:""])))}<section class="panel"><b>Total collected: ${money(records.filter(p=>p.status==="paid").reduce((a,p)=>a+Number(p.amount||0),0))}</b> <span class="muted">| Pending: ${money(records.filter(p=>p.status!=="paid").reduce((a,p)=>a+Number(p.amount||0),0))}</span></section>`;
+window.filterMembers=q=>{$("memberList").innerHTML=memberRows(rows.members.filter(m=>(m.name+" "+m.number+" "+m.phone).toLowerCase().includes(q.toLowerCase())))};
+window.resetMember=()=>{["mid","mname","mfather","mnumber","mcnic","mphone","mjoin","mamount","maddress"].forEach(x=>$(x).value="");$("formTitle").textContent="Add New Member"};
+window.saveMember=async()=>{
+ const name=$("mname").value.trim();if(!name)return alert("Enter member name");
+ const o={name,father:$("mfather").value,number:$("mnumber").value,cnic:$("mcnic").value,phone:$("mphone").value,join:$("mjoin").value,amount:Number($("mamount").value||0),address:$("maddress").value};
+ await save("members",o,$("mid").value);resetMember();
+};
+window.editMember=id=>{
+ const m=rows.members.find(x=>x.id===id);if(!m)return;
+ $("mid").value=id;$("formTitle").textContent="Edit Member";
+ ["name","father","number","cnic","phone","join","amount","address"].forEach((k,i)=>{["mname","mfather","mnumber","mcnic","mphone","mjoin","mamount","maddress"].forEach((x,j)=>{if(i===j)$(x).value=m[k]??""})});
+ window.scrollTo(0,0);
+};
+function months(){
+ return `${head("Committee Calendar","Create and manage monthly committee schedules")}
+ <div class="panel"><h3>Add Committee Month</h3><input type="hidden" id="monthId">
+ <div class="grid2"><div><label>Month Name</label><input id="monthName" placeholder="January"></div>
+ <div><label>Year</label><input id="monthYear" type="number" placeholder="2027"></div>
+ <div><label>Committee Amount</label><input id="monthAmount" type="number"></div>
+ <div><label>Receiving Date</label><input id="monthDate" type="date"></div></div>
+ <button onclick="saveMonth()">SAVE MONTH</button><button class="btnblue" onclick="clearMonth()">CLEAR</button></div>
+ <div class="panel"><h3>Scheduled Months</h3>${rows.months.map(m=>`<div class="item"><b>${esc(m.name)} ${esc(m.year)}</b><small>${money(m.amount)} | Receiving: ${esc(m.date)}</small>
+ <button class="btnblue" onclick="editMonth('${m.id}')">EDIT</button><button class="btnred" onclick="remove('months','${m.id}')">DELETE</button></div>`).join("")||`<div class="empty">No months added.</div>`}</div>`;
 }
-function paymentForm(month,p={}){
- const id=p.id||"";
- $("page").innerHTML=`<section class="panel"><h2>${id?"Edit":"Add"} Payment</h2><form id="payForm"><label>Member</label><select name="memberUid" id="payMember" required>${members.filter(m=>m.role==="member").map(m=>`<option value="${m.id}" ${p.memberUid===m.id?"selected":""}>${esc(memberName(m))}</option>`).join("")}</select><label>Month</label><input name="month" value="${esc(month||p.month||"")}" type="month" required><label>Amount (Rs.)</label><input name="amount" type="number" value="${esc(p.amount??1500)}" required><label>Status</label><select name="status"><option value="unpaid" ${p.status!=="paid"?"selected":""}>Unpaid</option><option value="paid" ${p.status==="paid"?"selected":""}>Paid</option></select><label>Payment Date</label><input name="paymentDate" type="date" value="${esc(p.paymentDate||"")}"><label>Payment Time</label><input name="paymentTime" type="time" value="${esc(p.paymentTime||"")}"><label>Payment Method</label><select name="method"><option>Cash</option><option>Bank</option><option>Online</option></select><label>Collected By</label><input name="collectedBy" value="${esc(p.collectedBy||"")}"><label>Receipt Number</label><input name="receiptNumber" value="${esc(p.receiptNumber||"")}"><button>Save Payment</button> <button type="button" class="secondary" id="cancelPay">Cancel</button></form></section>`;
- $("cancelPay").onclick=()=>{window.currentMonthId=months.find(m=>m.month===month)?.id;go("month")};
- $("payForm").onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));const selected=members.find(m=>m.id===d.memberUid);d.memberName=selected?memberName(selected):"";d.updatedAt=serverTimestamp();try{if(id)await updateDoc(doc(db,"payments",id),d);else{d.createdAt=serverTimestamp();await addDoc(collection(db,"payments"),d)}await refreshData();window.currentMonthId=months.find(m=>m.month===month)?.id;go("month")}catch(x){msg(x.message)}};
+window.clearMonth=()=>["monthId","monthName","monthYear","monthAmount","monthDate"].forEach(x=>$(x).value="");
+window.saveMonth=async()=>{
+ if(!$("monthName").value.trim()||!$("monthYear").value)return alert("Enter month and year");
+ await save("months",{name:$("monthName").value.trim(),year:$("monthYear").value,amount:Number($("monthAmount").value||0),date:$("monthDate").value},$("monthId").value);clearMonth();
+};
+window.editMonth=id=>{
+ const m=rows.months.find(x=>x.id===id);$("monthId").value=id;
+ $("monthName").value=m.name;$("monthYear").value=m.year;$("monthAmount").value=m.amount;$("monthDate").value=m.date||"";
+ window.scrollTo(0,0);
+};
+function payments(){
+ return `${head("Payment Management","Record and track member payments")}
+ <div class="panel"><h3>Add Payment</h3><input type="hidden" id="pid">
+ <label>Member</label><select id="pmember">${memberOptions()}</select>
+ <label>Committee Month</label><select id="pmonth">${monthOptions()}</select>
+ <div class="grid2"><div><label>Amount</label><input id="pamount" type="number"></div>
+ <div><label>Status</label><select id="pstatus"><option>Paid</option><option>Pending</option></select></div>
+ <div><label>Payment Date</label><input id="pdate" type="date"></div>
+ <div><label>Payment Time</label><input id="ptime" type="time"></div>
+ <div><label>Payment Method</label><select id="pmethod"><option>Cash</option><option>Bank</option><option>Online</option></select></div>
+ <div><label>Collected By</label><input id="pcollector"></div>
+ <div><label>Receipt Number</label><input id="preceipt"></div></div>
+ <button onclick="savePayment()">SAVE PAYMENT</button><button class="btnblue" onclick="clearPayment()">CLEAR</button></div>
+ <div class="panel"><h3>Payment Records</h3>${paymentTable(rows.payments.slice().reverse(),true)}</div>`;
 }
-function renderWinners(root){
- root.innerHTML=`<section class="panel"><div class="toolbar"><h2>Committee Winners</h2>${isAdmin()?btn("＋ Add Winner","add-winner","gold"):""}</div></section>${table(["Month","Winner","Committee No.","Amount","Received Date","Status","Actions"],winners.map(w=>[esc(w.month),esc(w.winnerName),esc(w.committeeNumber||""),money(w.amount),esc(w.receivedDate||""),`<span class="${w.status==="received"?"paid":"unpaid"}">${esc(w.status||"pending")}</span>`,isAdmin()?`<div class="actions">${btn("Edit","edit-winner:"+w.id,"secondary")}${btn("Delete","delete-winner:"+w.id,"danger")}</div>`:""]))}`;
+function paymentTable(list,actions=false){
+ return `<div class="tablewrap"><table><thead><tr><th>Member</th><th>Month</th><th>Amount</th><th>Status</th><th>Date</th>${actions?"<th>Actions</th>":""}</tr></thead><tbody>
+ ${list.map(p=>`<tr><td>${esc(rows.members.find(m=>m.id===p.memberId)?.name||"Member")}</td><td>${esc(rows.months.find(m=>m.id===p.monthId)?.name||"")}</td><td>${money(p.amount)}</td><td><span class="badge ${p.status==="Paid"?"":"pending"}">${esc(p.status)}</span></td><td>${esc(p.date)}</td>${actions?`<td><button class="btnblue" onclick="editPayment('${p.id}')">EDIT</button><button class="btnred" onclick="remove('payments','${p.id}')">DELETE</button></td>`:""}</tr>`).join("")||`<tr><td colspan="6">No records</td></tr>`}
+ </tbody></table></div>`;
 }
-function winnerForm(w={}){
- const id=w.id||"";
- $("page").innerHTML=`<section class="panel"><h2>${id?"Edit":"Add"} Winner</h2><form id="winnerForm"><label>Month</label><input name="month" type="month" value="${esc(w.month||"")}" required><label>Winner Name</label><input name="winnerName" value="${esc(w.winnerName||"")}" required><label>Committee Number</label><input name="committeeNumber" value="${esc(w.committeeNumber||"")}"><label>Amount</label><input name="amount" type="number" value="${esc(w.amount||"")}"><label>Received Date</label><input name="receivedDate" type="date" value="${esc(w.receivedDate||"")}"><label>Received Time</label><input name="receivedTime" type="time" value="${esc(w.receivedTime||"")}"><label>Status</label><select name="status"><option value="pending">Pending</option><option value="received" ${w.status==="received"?"selected":""}>Received / SUCCESSFUL</option></select><label>Thank You Message</label><textarea name="thankYouMessage">${esc(w.thankYouMessage||"Thank you! I have successfully received my committee amount. I am grateful to all members.")}</textarea><button>Save Winner</button> <button type="button" class="secondary" id="cancelWinner">Cancel</button></form></section>`;
- $("cancelWinner").onclick=()=>go("winners");
- $("winnerForm").onsubmit=async e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));d.updatedAt=serverTimestamp();try{if(id)await updateDoc(doc(db,"winners",id),d);else{d.createdAt=serverTimestamp();await addDoc(collection(db,"winners"),d)}await refreshData();go("winners")}catch(x){msg(x.message)}};
+window.clearPayment=()=>["pid","pamount","pdate","ptime","pcollector","preceipt"].forEach(x=>$(x).value="");
+window.savePayment=async()=>{
+ if(!$("pmember").value||!$("pmonth").value)return alert("Select member and month");
+ const o={memberId:$("pmember").value,monthId:$("pmonth").value,amount:Number($("pamount").value||0),status:$("pstatus").value,date:$("pdate").value,time:$("ptime").value,method:$("pmethod").value,collector:$("pcollector").value,receipt:$("preceipt").value};
+ await save("payments",o,$("pid").value);clearPayment();
+};
+window.editPayment=id=>{
+ const p=rows.payments.find(x=>x.id===id);$("pid").value=id;
+ $("pmember").value=p.memberId;$("pmonth").value=p.monthId;$("pamount").value=p.amount;$("pstatus").value=p.status;$("pdate").value=p.date||"";$("ptime").value=p.time||"";$("pmethod").value=p.method||"Cash";$("pcollector").value=p.collector||"";$("preceipt").value=p.receipt||"";
+ window.scrollTo(0,0);
+};
+function winners(){
+ return `${head("Winners Management","Manage committee winners and payouts")}
+ <div class="panel"><h3>Add Winner</h3><input type="hidden" id="wid">
+ <label>Committee Month</label><select id="wmonth">${monthOptions()}</select>
+ <label>Winner Member</label><select id="wmember">${memberOptions()}</select>
+ <label>Winning Amount</label><input id="wamount" type="number">
+ <label>Receiving Date</label><input id="wdate" type="date">
+ <label>Status</label><select id="wstatus"><option>SUCCESSFUL</option><option>PENDING</option></select>
+ <label>Details</label><textarea id="wdetails"></textarea>
+ <button onclick="saveWinner()">SAVE WINNER</button></div>
+ <div class="panel"><h3>Winner Records</h3>${rows.winners.map(w=>`<div class="item"><b>${esc(rows.members.find(m=>m.id===w.memberId)?.name||"Member")}</b><small>${esc(rows.months.find(m=>m.id===w.monthId)?.name||"")} | ${money(w.amount)}</small><small>${esc(w.status)} | ${esc(w.date)}</small><small>${esc(w.details)}</small><button class="btnblue" onclick="editWinner('${w.id}')">EDIT</button><button class="btnred" onclick="remove('winners','${w.id}')">DELETE</button></div>`).join("")||`<div class="empty">No winners added.</div>`}</div>`;
 }
-function renderPayments(root){
- root.innerHTML=`<section class="panel"><h2>Payment History</h2><p class="muted">تمام مہینوں کی ادائیگیوں کا ریکارڈ۔</p></section>${table(["Member","Month","Amount","Status","Date","Time","Receipt"],payments.map(p=>[esc(p.memberName||""),esc(p.month),money(p.amount),`<span class="${p.status==="paid"?"paid":"unpaid"}">${esc(p.status||"unpaid")}</span>`,esc(p.paymentDate||""),esc(p.paymentTime||""),esc(p.receiptNumber||"")]))}`;
+window.saveWinner=async()=>{
+ if(!$("wmonth").value||!$("wmember").value)return alert("Select month and member");
+ await save("winners",{monthId:$("wmonth").value,memberId:$("wmember").value,amount:Number($("wamount").value||0),date:$("wdate").value,status:$("wstatus").value,details:$("wdetails").value},$("wid").value);
+};
+window.editWinner=id=>{
+ const w=rows.winners.find(x=>x.id===id);$("wid").value=id;$("wmonth").value=w.monthId;$("wmember").value=w.memberId;$("wamount").value=w.amount;$("wdate").value=w.date||"";$("wstatus").value=w.status;$("wdetails").value=w.details||"";window.scrollTo(0,0);
+};
+function transactions(){return `${head("Transactions","All recorded payment transactions")}<div class="panel">${paymentTable(rows.payments.slice().reverse(),true)}</div>`}
+function reports(){
+ const received=rows.payments.filter(x=>x.status==="Paid").reduce((s,x)=>s+Number(x.amount||0),0);
+ const pending=rows.payments.filter(x=>x.status!=="Paid").reduce((s,x)=>s+Number(x.amount||0),0);
+ return `${head("Financial Reports","Committee financial overview")}
+ <div class="cards"><div class="card"><small>Total Received</small><strong>${money(received)}</strong></div><div class="card"><small>Total Pending</small><strong>${money(pending)}</strong></div><div class="card"><small>Members</small><strong>${rows.members.length}</strong></div><div class="card"><small>Winners</small><strong>${rows.winners.length}</strong></div></div>
+ <div class="panel"><h3>Payment Report</h3>${paymentTable(rows.payments.slice().reverse())}<button onclick="window.print()">PRINT / SAVE PDF</button></div>`;
 }
-function renderReports(root){
- const paid=payments.filter(p=>p.status==="paid"),pending=payments.filter(p=>p.status!=="paid"),sum=a=>a.reduce((n,p)=>n+Number(p.amount||0),0);
- root.innerHTML=`<section class="panel"><h2>Financial Reports</h2><div class="cards"><div class="card"><small>Total received</small><strong>${money(sum(paid))}</strong></div><div class="card"><small>Pending amount</small><strong>${money(sum(pending))}</strong></div><div class="card"><small>Paid records</small><strong>${paid.length}</strong></div><div class="card"><small>Unpaid records</small><strong>${pending.length}</strong></div></div><div class="actions"><button onclick="window.print()">Print / Save PDF</button></div></section>${table(["Month","Paid","Pending","Received Amount","Pending Amount"],[...new Set(payments.map(p=>p.month))].sort().map(m=>{let a=payments.filter(p=>p.month===m);return [esc(m),a.filter(p=>p.status==="paid").length,a.filter(p=>p.status!=="paid").length,money(sum(a.filter(p=>p.status==="paid"))),money(sum(a.filter(p=>p.status!=="paid")))]}))}`;
+function files(){
+ return `${head("File Manager","Upload and manage committee documents")}
+ <div class="panel"><h3>Upload Document</h3><label>Document Title</label><input id="ftitle" placeholder="January Receipt"><label>Select File</label><input id="fupload" type="file"><button onclick="uploadFile()">UPLOAD FILE</button></div>
+ <div class="panel"><h3>Saved Documents</h3>${rows.files.map(f=>`<div class="item"><b>${esc(f.title)}</b><small>${esc(f.name)}</small><a href="${esc(f.url)}" target="_blank" rel="noopener">Open File</a><button class="btnred" onclick="removeFile('${f.id}','${esc(f.path)}')">DELETE</button></div>`).join("")||`<div class="empty">No files uploaded.</div>`}</div>`;
 }
-function renderFiles(root){
- root.innerHTML=`<section class="panel"><h2>File Manager</h2><p class="muted">Receipts and documents upload کریں۔</p>${isAdmin()?`<label>Select file</label><input type="file" id="uploadFile"><label>Description</label><input id="fileDescription" placeholder="Receipt / member document"><button id="uploadBtn">Upload File</button>`:""}</section><section class="panel">${files.map(f=>`<div class="fileline"><b>${esc(f.name)}</b> — ${esc(f.description||"")} <a href="${esc(f.url)}" target="_blank" rel="noopener">View / Download</a> ${isAdmin()?btn("Delete","delete-file:"+f.id,"danger"):""}</div>`).join("")||'<p class="muted">No files uploaded.</p>'}</section>`;
- if(isAdmin())$("uploadBtn").onclick=async()=>{const file=$("uploadFile").files[0];if(!file)return msg("Select a file first.");try{const path="committee-files/"+Date.now()+"_"+file.name;const storageRef=ref(storage,path);await uploadBytes(storageRef,file);const url=await getDownloadURL(storageRef);await addDoc(collection(db,"files"),{name:file.name,path,url,description:$("fileDescription").value,uploadedBy:user.uid,createdAt:serverTimestamp()});await refreshData();msg("File uploaded.")}catch(e){msg("Upload failed: "+e.message)}};
-}
-function renderMessages(root){
- root.innerHTML=`<section class="panel"><h2>Messages & Notifications</h2>${isAdmin()?`<label>Announcement</label><textarea id="noticeText" placeholder="Write committee announcement"></textarea><button id="sendNotice">Publish Notice</button>`:""}</section>${notices.slice().reverse().map(n=>`<section class="panel"><b>${esc(n.title||"Committee Notice")}</b><p>${esc(n.message||"")}</p><small class="muted">${esc(n.createdAt?.toDate?.().toLocaleString?.()||"")}</small>${isAdmin()?btn("Delete","delete-notice:"+n.id,"danger"):""}</section>`).join("")||'<p class="muted">No notices available.</p>'}`;
- if(isAdmin())$("sendNotice").onclick=async()=>{const message=$("noticeText").value.trim();if(!message)return;await addDoc(collection(db,"notices"),{title:"Committee Notice",message,createdAt:serverTimestamp(),createdBy:user.uid});await refreshData()};
-}
-document.addEventListener("click",async e=>{
- const b=e.target.closest("[data-action]");if(!b)return;const [action,id]=b.dataset.action.split(":");
+window.uploadFile=async()=>{
+ const file=$("fupload").files[0];if(!file)return alert("Select a file first");
  try{
- if(action==="add-member")memberForm();
- if(action==="view-member"){const m=members.find(x=>x.id===id);if(m){$("page").innerHTML=`<section class="panel"><h2>${esc(memberName(m))}</h2>${Object.entries(m).filter(([k])=>!["id","role","active","createdAt","updatedAt"].includes(k)).map(([k,v])=>`<p><b>${esc(k)}:</b> ${esc(v)}</p>`).join("")}<button class="secondary" id="backMembers">Back</button></section>`;$("backMembers").onclick=()=>go("members")}}
- if(action==="edit-member")memberForm(members.find(x=>x.id===id)||{});
- if(action==="delete-member")await deleteRecord("members",id);
- if(action==="add-month")monthForm();
- if(action==="open-month"){window.currentMonthId=id;go("month")}
- if(action==="back-calendar")go("calendar");
- if(action==="add-payment")paymentForm(id);
- if(action==="edit-payment"){const p=payments.find(x=>x.id===id);if(p)paymentForm(p.month,p)}
- if(action==="delete-payment")await deleteRecord("payments",id);
- if(action==="add-winner")winnerForm();
- if(action==="edit-winner")winnerForm(winners.find(x=>x.id===id)||{});
- if(action==="delete-winner")await deleteRecord("winners",id);
- if(action==="delete-file"){const f=files.find(x=>x.id===id);if(f&&confirm("Delete this uploaded file?")){await deleteObject(ref(storage,f.path));await deleteRecord("files",id)}}
- if(action==="delete-notice")await deleteRecord("notices",id);
- }catch(err){msg("Action failed: "+err.message)}
-});
+  const path="committeeFiles/"+Date.now()+"_"+file.name;
+  await uploadBytes(ref(storage,path),file);
+  const url=await getDownloadURL(ref(storage,path));
+  await addDoc(collection(db,"files"),{title:$("ftitle").value||file.name,name:file.name,path,url,createdAt:serverTimestamp()});
+  notify("File uploaded successfully");
+ }catch(e){alert(e.message)}
+};
+window.removeFile=async(id,path)=>{
+ if(!confirm("Delete this file?"))return;
+ try{await deleteObject(ref(storage,path));await deleteDoc(doc(db,"files",id))}
+ catch(e){alert(e.message)}
+};
+function settings(){return `${head("Admin Settings","Account and application settings")}<div class="panel"><h3>Administrator Account</h3><p>${esc(auth.currentUser?.email||"")}</p><label>New Password</label><input id="newpass" type="password" placeholder="Enter new password"><button onclick="changePassword()">UPDATE PASSWORD</button><p class="notice">Only approved administrators can access this portal.</p></div>`}
+window.changePassword=async()=>{
+ try{await updatePassword(auth.currentUser,$("newpass").value);alert("Password updated")}
+ catch(e){alert("Please sign in again before changing password: "+e.message)}
+};
+async function save(col,obj,id=""){
+ try{
+  if(id)await updateDoc(doc(db,col,id),{...obj,updatedAt:serverTimestamp()});
+  else await addDoc(collection(db,col),{...obj,createdAt:serverTimestamp()});
+  notify("Record saved successfully");
+ }catch(e){alert("Save failed: "+e.message)}
+}
+window.remove=async(col,id)=>{
+ if(!confirm("Are you sure you want to delete this record?"))return;
+ try{await deleteDoc(doc(db,col,id));notify("Record deleted")}
+ catch(e){alert("Delete failed: "+e.message)}
+};
 </script>
 </body>
 </html>
