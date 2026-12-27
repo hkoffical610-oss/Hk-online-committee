@@ -4,10 +4,22 @@
   "display": "standalone",
   "name": "HK Committee Premium Pro Portal",
   "orientation": "any",
-  "scope": "/",
+  "scope": "/Hk-online-committee/",
   "short_name": "HK Committee",
-  "start_url": "/",
+  "start_url": "/Hk-online-committee/",
   "theme_color": "#0e3978",
   "id": "hk-committee-premium-pro",
-  "description": "HK Committee Premium Pro Portal is a secure and easy-to-use committee management application for managing members, monthly collections, payments, records, and financial summaries."
+  "description": "HK Committee Premium Pro Portal is a secure and easy-to-use committee management application for managing members, monthly collections, payments, records, and financial summaries.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
