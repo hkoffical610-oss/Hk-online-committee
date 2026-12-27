@@ -17,7 +17,7 @@ button{cursor:pointer}
 .hidden{display:none!important}
 
 /* Splash */
-#splashScreen{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at top,#11478a,#031229 72%);color:#fff;transition:opacity .5s ease,transform .5s ease}
+#splashScreen{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at top,#11478a,#031229 72%);color:#fff;transition:opacity .55s ease,transform .55s ease}
 #splashScreen.fade-out{opacity:0;transform:scale(1.04);pointer-events:none}
 .splash-ring{width:110px;height:110px;border-radius:50%;border:3px solid var(--gold);display:grid;place-items:center;background:rgba(6,27,61,.9);box-shadow:0 0 0 10px rgba(245,189,54,.16),0 20px 50px rgba(0,0,0,.45);font-size:38px;font-weight:bold;color:var(--gold);animation:spinCoin 2.2s linear infinite}
 @keyframes spinCoin{0%{transform:rotateY(0)}50%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
@@ -40,7 +40,7 @@ button{cursor:pointer}
 #app{max-width:880px;margin:0 auto;min-height:100dvh;padding-bottom:98px;opacity:0;transition:opacity .35s ease}
 #app.ready{opacity:1}
 .topbar{background:linear-gradient(120deg,#041630,#092d60);color:#fff;padding:13px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30;border-bottom:2px solid var(--gold);box-shadow:0 6px 20px rgba(4,22,48,.18)}
-.menu{font-size:24px;background:none;color:#fff;border:0;padding:4px 6px}
+.dots-btn{font-size:24px;background:none;color:var(--gold);border:1px solid rgba(245,189,54,.45);border-radius:10px;padding:4px 10px;line-height:1}
 .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
 .brand-logo{height:48px;width:48px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:18px;font-weight:bold;flex-shrink:0;background:rgba(255,255,255,.04)}
 .brand h2{font-family:Georgia,serif;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -49,6 +49,11 @@ button{cursor:pointer}
 .admin-badge{background:var(--gold-soft);border:1px solid var(--gold);color:#ffe082;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:bold}
 .net-badge{font-size:10px;font-weight:bold;padding:3px 8px;border-radius:999px;background:#e3f7ed;color:var(--green)}
 .net-badge.offline{background:#ffe5e8;color:var(--red)}
+
+.dots-menu{position:absolute;top:68px;right:14px;width:235px;background:#fff;border:2px solid var(--gold);border-radius:16px;box-shadow:0 18px 40px rgba(4,22,48,.32);z-index:60;overflow:hidden}
+.dots-menu button{width:100%;border:0;background:#fff;color:var(--navy);padding:12px 14px;text-align:left;font-size:13px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eef2f8}
+.dots-menu button:last-child{border-bottom:0}
+.dots-menu button:hover{background:#f4f8fe}
 
 .welcome{margin:0 0 14px;background:linear-gradient(110deg,#061a38,#0b3972);color:#fff;padding:18px;border-radius:0 0 22px 22px;border-bottom:4px solid var(--gold);position:relative;overflow:hidden}
 .welcome:after{content:"♛";position:absolute;right:18px;top:4px;font-size:80px;color:rgba(245,189,54,.18)}
@@ -178,7 +183,6 @@ tr.clickable:hover{background:#f9fbff}
 
 <div id="app" class="hidden">
  <header class="topbar">
-  <button class="menu" onclick="showPage('dashboard')">☰</button>
   <div class="brand">
    <div class="brand-logo">HK</div>
    <div><h2>HK Committee</h2><small>19 Members • Rs. 28,500 Pool</small></div>
@@ -186,6 +190,13 @@ tr.clickable:hover{background:#f9fbff}
   <div class="status-group">
    <div class="admin-badge">Admin Mode</div>
    <div id="netBadge" class="net-badge">Online Sync</div>
+  </div>
+  <button class="dots-btn" id="dotsBtn" aria-label="Menu" onclick="toggleDotsMenu(event)">⋮</button>
+  <div id="dotsMenu" class="dots-menu hidden" onclick="event.stopPropagation()">
+   <button onclick="openMessagesModal();closeDotsMenu()">💬 Messages / Notices <span>›</span></button>
+   <button onclick="openNotificationsModal();closeDotsMenu()">🔔 Notifications <span id="notifCount" class="pill warn">5–6</span></button>
+   <button onclick="showPage('reports');closeDotsMenu()">📄 Reports <span>›</span></button>
+   <button onclick="showPage('settings');closeDotsMenu()">⚙️ Settings <span>›</span></button>
   </div>
  </header>
 
@@ -284,6 +295,7 @@ tr.clickable:hover{background:#f9fbff}
     <h3>Committee Information</h3>
     <div class="kv"><span>Committee Name</span><b>HK Committee</b></div>
     <div class="kv"><span>Cycle</span><b>Feb 2026 – Aug 2027 (19M)</b></div>
+    <div class="kv"><span>Payment Window</span><b>1st – 6th (Cutoff 20th)</b></div>
     <div class="kv"><span>Monthly Installment</span><b>Rs. 1,500</b></div>
     <div class="kv"><span>Monthly Pool</span><b>Rs. 28,500</b></div>
     <div class="kv"><span>Admin</span><b>Hamza Khan</b></div>
@@ -361,13 +373,24 @@ const FALLBACK_AVATAR="data:image/svg+xml;utf8,"+encodeURIComponent(
  `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#061b3d"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#f5bd36" font-size="28" font-family="Arial">HK</text></svg>`
 );
 
-let members=[],payments=[],winners=[],currentUser=null,unsubs=[];
+let members=[],payments=[],winners=[],notices=[],currentUser=null,unsubs=[];
 const $=id=>document.getElementById(id);
 const money=n=>"Rs. "+Number(n||0).toLocaleString("en-PK");
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const getMonthMeta=key=>MONTHS.find(m=>m.key===key)||MONTHS[0];
 
-$("today").textContent=new Date().toLocaleDateString("en-PK",{day:"numeric",month:"short",year:"numeric"});
+function updateClock(){
+ const now=new Date();
+ const d=now.toLocaleDateString("en-PK",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+ const t=now.toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+ $("today").textContent=`${d} • ${t}`;
+}
+updateClock();
+setInterval(updateClock,1000);
+
+window.toggleDotsMenu=e=>{e.stopPropagation();$("dotsMenu").classList.toggle("hidden")};
+window.closeDotsMenu=()=>$("dotsMenu").classList.add("hidden");
+document.addEventListener("click",()=>closeDotsMenu());
 
 function syncNetworkBadge(){
  const el=$("netBadge");if(!el)return;
@@ -409,8 +432,7 @@ async function compressImage(file,maxDim=720,quality=0.72){
     const canvas=document.createElement("canvas");
     canvas.width=Math.round(img.width*scale);
     canvas.height=Math.round(img.height*scale);
-    const ctx=canvas.getContext("2d");
-    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
     resolve(canvas.toDataURL("image/jpeg",quality));
    };
    img.onerror=reject;
@@ -426,15 +448,12 @@ function renderMonthStrip(){
  $("monthStrip").innerHTML=MONTHS.map(m=>
   `<button class="m-chip ${m.key===activeMonthKey?"active":""}" onclick="selectMonth('${m.key}')">${m.shortLabel}</button>`
  ).join("");
- $("guardNote").textContent=`Month Isolation Guard: Showing strictly ${meta.label} (${meta.key}). Payments & receipts cannot bleed into other months.`;
+ $("guardNote").textContent=`Month Isolation Guard: Strictly ${meta.label} (${meta.key}). One committee entry per member per month.`;
  $("activeMonthLabel1").textContent=meta.shortLabel;
  $("reportMonthHeading").textContent=`${meta.label} Summary`;
 }
 
-window.selectMonth=key=>{
- activeMonthKey=key;
- renderAll();
-};
+window.selectMonth=key=>{activeMonthKey=key;renderAll()};
 
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
@@ -443,10 +462,7 @@ $("loginForm").addEventListener("submit",async e=>{
  catch(err){$("loginError").textContent="Login failed: "+err.message}
 });
 
-function stopListeners(){
- unsubs.forEach(fn=>{try{fn()}catch{}});
- unsubs=[];
-}
+function stopListeners(){unsubs.forEach(fn=>{try{fn()}catch{}});unsubs=[]}
 
 function startLiveSync(){
  stopListeners();
@@ -463,6 +479,9 @@ function startLiveSync(){
   winners=snap.docs.map(d=>({id:d.id,...d.data()}));
   renderAll();
  }));
+ unsubs.push(onSnapshot(collection(db,"notices"),snap=>{
+  notices=snap.docs.map(d=>({id:d.id,...d.data()}));
+ },()=>{}));
 }
 
 onAuthStateChanged(auth,async user=>{
@@ -565,18 +584,19 @@ function renderDashboard(){
 
  const recent=[...mPayments].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).slice(0,5);
  $("recentActivity").innerHTML=recent.length
-  ?recent.map(p=>`<div class="activity">📢 <b>${safe(p.memberName||"Member")}</b> — ${safe(p.status||"Paid")} <small>${safe(meta.shortLabel)} · ${safe(p.date||"")} · ${money(p.amount)}</small></div>`).join("")
+  ?recent.map(p=>`<div class="activity">📢 <b>${safe(p.memberName||"Member")}</b> — ${safe(p.status||"Paid")} <small>${safe(meta.shortLabel)} · ${safe(p.date||"")} · ${safe(p.time||"")} · ${money(p.amount)}</small></div>`).join("")
   :`<div class="activity">No payments in ${safe(meta.shortLabel)} yet.</div>`;
 }
 
 function renderMembers(){
  const q=($("memberSearch")?.value||"").toLowerCase();
  const mPayments=getMonthPayments(activeMonthKey);
+ const meta=getMonthMeta(activeMonthKey);
  const list=members.filter(m=>(m.name||"").toLowerCase().includes(q)||(m.phone||"").includes(q));
  $("memberTableBody").innerHTML=list.map((m,i)=>{
   const paid=mPayments.some(p=>p.memberId===m.id&&p.status!=="Pending");
   const cleanPhone=String(m.phone||"").replace(/[^\d]/g,"");
-  const waMsg=encodeURIComponent(`Assalam-o-Alaikum ${m.name}, your HK Committee fee of Rs. 1,500 for ${getMonthMeta(activeMonthKey).label} is pending.`);
+  const waMsg=encodeURIComponent(`Assalam-o-Alaikum ${m.name}, ap ne ${meta.label} ki committee qist (Rs. 1,500) 5–6 tarikh tak jama karwani hai.`);
   return `<tr class="clickable" onclick="viewMember('${m.id}')">
    <td>${safe(m.memberNumber||String(i+1).padStart(2,"0"))}</td>
    <td><div class="member-cell"><img class="avatar" src="${safe(m.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)"><b>${safe(m.name||"Unnamed")}</b></div></td>
@@ -684,15 +704,16 @@ function renderPayments(){
 
 window.openPaymentEditor=(id=null,presetMemberId="")=>{
  const meta=getMonthMeta(activeMonthKey);
- const p=id?payments.find(x=>x.id===id):{memberId:presetMemberId,monthKey:activeMonthKey,amount:1500,status:"Paid",date:`${activeMonthKey}-15`,time:"06:30 PM",method:"Cash"};
+ const nowTime=new Date().toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit"});
+ const p=id?payments.find(x=>x.id===id):{memberId:presetMemberId,monthKey:activeMonthKey,amount:1500,status:"Paid",date:`${activeMonthKey}-05`,time:nowTime,method:"Cash"};
  openModal(id?`Edit Payment (${meta.shortLabel})`:`Add Payment (${meta.shortLabel})`,`
   <form id="paymentFormEl">
-   <div class="field"><label>Member</label>
+   <div class="field"><label>Member (1 Committee / Month)</label>
     <select name="memberId" required>${members.map(m=>`<option value="${m.id}" ${m.id===p.memberId?"selected":""}>${safe(m.name)}</option>`).join("")}</select>
    </div>
    <div class="field"><label>Amount (Rs.)</label><input name="amount" type="number" value="${safe(p.amount??1500)}" required></div>
-   <div class="field"><label>Date (Must match ${activeMonthKey})</label><input name="date" type="date" value="${safe(p.date||`${activeMonthKey}-15`)}" required></div>
-   <div class="field"><label>Time</label><input name="time" value="${safe(p.time||"06:30 PM")}"></div>
+   <div class="field"><label>Date (Must match ${activeMonthKey})</label><input name="date" type="date" value="${safe(p.date||`${activeMonthKey}-05`)}" required></div>
+   <div class="field"><label>Time</label><input name="time" value="${safe(p.time||nowTime)}"></div>
    <div class="field"><label>Status</label><select name="status"><option ${p.status==="Paid"?"selected":""}>Paid</option><option ${p.status==="Pending"?"selected":""}>Pending</option></select></div>
    <div class="field"><label>Receipt Photo</label><input name="receiptFile" type="file" accept="image/*"></div>
    <div class="modal-actions"><button class="primary" type="submit">Save to ${meta.shortLabel}</button><button class="secondary" type="button" onclick="closeModal()">Cancel</button></div>
@@ -706,7 +727,14 @@ window.openPaymentEditor=(id=null,presetMemberId="")=>{
    alert(`Month Guard Blocked: Date must belong to ${activeMonthKey}. Switch month chip first.`);
    return;
   }
-  const member=members.find(m=>m.id===fd.get("memberId"));
+  const memberId=fd.get("memberId");
+  const duplicate=getMonthPayments(activeMonthKey).find(x=>x.memberId===memberId&&x.id!==id);
+  if(duplicate){
+   const memberName=members.find(m=>m.id===memberId)?.name||"This member";
+   alert(`Duplicate Blocked: ${memberName} already has a committee payment in ${meta.label}. Edit the existing entry instead.`);
+   return;
+  }
+  const member=members.find(m=>m.id===memberId);
   const file=fd.get("receiptFile");
   const receiptUrl=file&&file.size?await compressImage(file,800,0.72):(p.receiptUrl||"");
   const data={
@@ -802,11 +830,53 @@ window.unlockWinner=async monthKey=>{
  catch(err){alert(err.message)}
 };
 
+window.openMessagesModal=()=>{
+ const meta=getMonthMeta(activeMonthKey);
+ const defaultNotice=`Ap ne ${meta.label} ki committee qist (Rs. 1,500) 5–6 tarikh tak jama karwani hai.`;
+ const list=[...notices].sort((a,b)=>String(b.stamp||"").localeCompare(String(a.stamp||"")));
+ openModal("Messages & Notices",`
+  <form id="noticeFormEl">
+   <div class="field"><label>Notice Text (${meta.shortLabel})</label><textarea name="text" rows="3" required>${safe(defaultNotice)}</textarea></div>
+   <div class="modal-actions">
+    <button class="primary" type="submit">Save Notice Online</button>
+    <button class="secondary" type="button" id="waNoticeBtn">WhatsApp</button>
+   </div>
+  </form>
+  <div style="margin-top:14px">
+   ${list.map(n=>`<div class="activity">📢 <b>${safe(n.text||"")}</b><small>${safe(n.month||"")} · ${safe(n.stamp||"")}</small></div>`).join("")||`<div class="activity">${safe(defaultNotice)}</div>`}
+  </div>
+ `);
+ $("waNoticeBtn").onclick=()=>{
+  const txt=document.querySelector('#noticeFormEl textarea[name="text"]').value;
+  window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`,"_blank");
+ };
+ $("noticeFormEl").onsubmit=async e=>{
+  e.preventDefault();
+  const text=new FormData(e.target).get("text").trim();
+  const stamp=new Date().toLocaleString("en-PK");
+  try{
+   await addDoc(collection(db,"notices"),{text,monthKey:activeMonthKey,month:meta.label,stamp,createdAt:serverTimestamp()});
+   closeModal();
+  }catch(err){alert(err.message)}
+ };
+};
+
+window.openNotificationsModal=()=>{
+ const meta=getMonthMeta(activeMonthKey);
+ const paidCount=new Set(getMonthPayments(activeMonthKey).filter(p=>p.status!=="Pending").map(p=>p.memberId)).size;
+ const remainingCount=Math.max(0,members.length-paidCount);
+ openModal("Notifications",`
+  <div class="activity">⏰ <b>Reminder:</b> Ap ne ${safe(meta.label)} ki committee qist <b>5–6 tarikh tak</b> jama karwani hai. <small>Due Window: 1st – 6th</small></div>
+  <div class="activity">✅ <b>Paid Status:</b> ${paidCount} / ${members.length} members paid. <small>${safe(meta.shortLabel)}</small></div>
+  <div class="activity">⏳ <b>Pending:</b> ${remainingCount} members remaining (${money(remainingCount*1500)}). <small>Cutoff: 20th</small></div>
+ `);
+};
+
 window.shareMonthReport=()=>{
  const meta=getMonthMeta(activeMonthKey);
  const paid=getMonthPayments(activeMonthKey).filter(p=>p.status!=="Pending").reduce((s,p)=>s+Number(p.amount||0),0);
  const win=getMonthWinner(activeMonthKey);
- const txt=encodeURIComponent(`*HK Committee — ${meta.label}*\nCollected: Rs. ${paid.toLocaleString("en-PK")} / Rs. 28,500\nWinner: ${win?win.memberName+" (Locked)":"Pending"}`);
+ const txt=encodeURIComponent(`*HK Committee — ${meta.label}*\nReminder: Qist 5–6 tarikh tak jama karwayein.\nCollected: Rs. ${paid.toLocaleString("en-PK")} / Rs. 28,500\nWinner: ${win?win.memberName+" (Locked)":"Pending"}`);
  window.open(`https://wa.me/?text=${txt}`,"_blank");
 };
 
