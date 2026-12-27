@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>HK Committee | Monthly Portal</title>
-<link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#061b3d">
 <style>
 :root{
@@ -18,7 +17,7 @@ button,input,select,textarea{font:inherit;touch-action:manipulation}
 button{cursor:pointer}
 .hidden{display:none!important}
 
-/* Strict 9:16 Portrait Mobile App Frame across desktop, portrait & landscape */
+/* Strict 9:16 Portrait Mobile App Frame */
 .stage{width:100vw;height:100dvh;display:flex;align-items:center;justify-content:center;padding:8px;overflow:hidden}
 .app-shell{
  width:min(100vw,calc(100dvh * 9 / 16),430px);
@@ -38,12 +37,12 @@ button{cursor:pointer}
 }
 
 /* Splash Loader */
-#splashScreen{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 25%,#261d06,#041229 74%);color:#fff;padding:24px;text-align:center;transition:opacity .6s ease}
+#splashScreen{position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 25%,#261d06,#041229 74%);color:#fff;padding:24px;text-align:center;transition:opacity .4s ease}
 #splashScreen.fade-out{opacity:0;pointer-events:none}
-.ring-wrap{width:158px;height:158px;border-radius:50%;padding:7px;background:conic-gradient(var(--gold-bright) 0deg,#f5bd36 0deg,rgba(255,255,255,.14) 0deg);display:grid;place-items:center;box-shadow:0 0 36px rgba(245,189,54,.35)}
+.ring-wrap{width:140px;height:140px;border-radius:50%;padding:7px;background:conic-gradient(var(--gold-bright) 0deg,#f5bd36 0deg,rgba(255,255,255,.14) 0deg);display:grid;place-items:center}
 .ring-inner{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#253654,#051022 76%);display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid rgba(245,189,54,.45)}
-.ring-hk{font-family:Georgia,serif;font-size:32px;font-weight:900;color:var(--gold-bright)}
-.ring-pct{margin-top:4px;font-size:13px;font-weight:800;color:#fff}
+.ring-hk{font-family:Georgia,serif;font-size:30px;font-weight:900;color:var(--gold-bright)}
+.ring-pct{margin-top:4px;font-size:12px;font-weight:800;color:#fff}
 
 /* Auth Screens */
 .auth-screen{min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 50% 18%,#3a2804,#070709 72%);color:#fff;text-align:center}
@@ -91,7 +90,6 @@ main{padding:12px}
 .row-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .member-cell{display:flex;align-items:center;gap:10px}
 .avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#061b3d;flex-shrink:0}
-.thumb{width:54px;height:42px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .meta-line{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4}
 .actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
 .actions button,.btn{border:0;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:700}
@@ -184,7 +182,6 @@ main{padding:12px}
    </header>
 
    <main>
-    <!-- HOME: Strictly Monthly Cycle Focused -->
     <section id="dashboard" class="page active">
      <div class="month-hero">
       <div class="month-hero-top">
@@ -216,7 +213,6 @@ main{padding:12px}
       </button>
      </div>
 
-     <!-- Hidden until an actual winner is locked for the selected month -->
      <div id="lockedWinnerCard" class="hidden"></div>
 
      <div class="stats-mini">
@@ -312,389 +308,457 @@ main{padding:12px}
 </div>
 
 <script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,collection,doc,getDoc,addDoc,setDoc,updateDoc,deleteDoc,onSnapshot,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const firebaseConfig={
- apiKey:"AIzaSyARQTqaZFgFeBYWk1FrlCY2GU6MGoSh37A",
- authDomain:"hk--online-committee-67ba9.firebaseapp.com",
- projectId:"hk--online-committee-67ba9",
- storageBucket:"hk--online-committee-67ba9.firebasestorage.app",
- messagingSenderId:"988779090688",
- appId:"1:988779090688:web:282bc7fdf30da31358d9e5",
- measurementId:"G-BY5VCNEMB6"
+const firebaseConfig = {
+ apiKey: "AIzaSyARQTqaZFgFeBYWk1FrlCY2GU6MGoSh37A",
+ authDomain: "hk--online-committee-67ba9.firebaseapp.com",
+ projectId: "hk--online-committee-67ba9",
+ storageBucket: "hk--online-committee-67ba9.firebasestorage.app",
+ messagingSenderId: "988779090688",
+ appId: "1:988779090688:web:282bc7fdf30da31358d9e5",
+ measurementId: "G-BY5VCNEMB6"
 };
 
-const appFirebase=initializeApp(firebaseConfig);
-const auth=getAuth(appFirebase);
-const db=getFirestore(appFirebase);
-const PERSIST_KEY="hk_persistent_session_v1";
-const FALLBACK_MEMBER_CODE="HK-2026-19";
-const FALLBACK_AVATAR="data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#061b3d"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#f5bd36" font-size="28" font-family="Arial">HK</text></svg>`);
-const SEED_MEMBERS=["Hamza Khan","Sadiq Wife","Kamran Khan","Asif Ali","Zahid Mehmood","Muhammad Bilal","Ayesha Bibi","Tariq Mahmood","Nadia Hussain","Usman Ghani","Salman Ahmad","Farhana Begum","Imran Shah","Kashif Raza","Sana Tariq","Naveed Iqbal","Rubina Kausar","Waqar Ahmad","Zainab Malik"];
+const PERSIST_KEY = "hk_persistent_session_v1";
+const FALLBACK_MEMBER_CODE = "HK-2026-19";
+const FALLBACK_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#061b3d"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#f5bd36" font-size="28" font-family="Arial">HK</text></svg>`);
+const SEED_MEMBERS = ["Hamza Khan","Sadiq Wife","Kamran Khan","Asif Ali","Zahid Mehmood","Muhammad Bilal","Ayesha Bibi","Tariq Mahmood","Nadia Hussain","Usman Ghani","Salman Ahmad","Farhana Begum","Imran Shah","Kashif Raza","Sana Tariq","Naveed Iqbal","Rubina Kausar","Waqar Ahmad","Zainab Malik"];
 
-const $=id=>document.getElementById(id);
-const money=n=>"Rs. "+Number(n||0).toLocaleString("en-PK");
-const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const $ = id => document.getElementById(id);
+const money = n => "Rs. " + Number(n || 0).toLocaleString("en-PK");
+const safe = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const wait = ms => new Promise(r => setTimeout(r, ms));
 
-function build19Months(){
- const list=[];let y=2026,m=2;
- for(let i=0;i<19;i++){
-  const key=`${y}-${String(m).padStart(2,"0")}`;
-  const label=new Date(y,m-1,1).toLocaleDateString("en-US",{month:"long",year:"numeric"});
-  const shortLabel=new Date(y,m-1,1).toLocaleDateString("en-US",{month:"short",year:"numeric"});
-  list.push({key,label,shortLabel,index:i+1});
-  m++;if(m>12){m=1;y++}
+function build19Months() {
+ const list = [];
+ let y = 2026, m = 2;
+ for (let i = 0; i < 19; i++) {
+  const key = `${y}-${String(m).padStart(2, "0")}`;
+  const label = new Date(y, m - 1, 1).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  const shortLabel = new Date(y, m - 1, 1).toLocaleDateString("en-US", { month: "short", year: "numeric" });
+  list.push({ key, label, shortLabel, index: i + 1 });
+  m++;
+  if (m > 12) { m = 1; y++; }
  }
  return list;
 }
-const MONTHS=build19Months();
-function getAuto20thCycleKey(){
- const now=new Date();let y=now.getFullYear(),m=now.getMonth()+1;
- if(now.getDate()>=20){m++;if(m>12){m=1;y++}}
- const key=`${y}-${String(m).padStart(2,"0")}`;
- return MONTHS.some(x=>x.key===key)?key:MONTHS[MONTHS.length-1].key;
-}
-const AUTO_CYCLE_KEY=getAuto20thCycleKey();
-let activeMonthKey=AUTO_CYCLE_KEY;
-let members=[],payments=[],winners=[],notices=[],userRole="guest",currentUser=null,unsubs=[];
-const isAdmin=()=>userRole==="admin";
-const getMonthMeta=key=>MONTHS.find(m=>m.key===key)||MONTHS[0];
-const getMonthPayments=(k=activeMonthKey)=>payments.filter(p=>p.monthKey===k);
-const getMonthWinner=(k=activeMonthKey)=>winners.find(w=>w.monthKey===k);
+const MONTHS = build19Months();
 
-async function runSplash(){
- const ring=$("splashRing"),pct=$("splashPct");
- for(let i=1;i<=100;i++){
-  ring.style.background=`conic-gradient(#ffd86b 0deg,#f5bd36 ${i*3.6}deg,rgba(255,255,255,.14) ${i*3.6}deg 360deg)`;
-  pct.textContent=`${i}%`;
-  await wait(i===100?220:16);
+function getAuto20thCycleKey() {
+ const now = new Date();
+ let y = now.getFullYear(), m = now.getMonth() + 1;
+ if (now.getDate() >= 20) { m++; if (m > 12) { m = 1; y++; } }
+ const key = `${y}-${String(m).padStart(2, "0")}`;
+ return MONTHS.some(x => x.key === key) ? key : MONTHS[MONTHS.length - 1].key;
+}
+const AUTO_CYCLE_KEY = getAuto20thCycleKey();
+let activeMonthKey = AUTO_CYCLE_KEY;
+let members = SEED_MEMBERS.map((name, i) => ({ id: "local_" + i, name, memberNumber: String(i + 1).padStart(2, "0"), desiredNeed: "", role: "member" }));
+let payments = [], winners = [], notices = [], userRole = "guest", unsubs = [], db = null, auth = null;
+
+const isAdmin = () => userRole === "admin";
+const getMonthMeta = key => MONTHS.find(m => m.key === key) || MONTHS[0];
+const getMonthPayments = (k = activeMonthKey) => payments.filter(p => p.monthKey === k);
+const getMonthWinner = (k = activeMonthKey) => winners.find(w => w.monthKey === k);
+
+function hideSplash() {
+ const sp = $("splashScreen");
+ if (!sp) return;
+ sp.classList.add("fade-out");
+ setTimeout(() => sp.classList.add("hidden"), 300);
+}
+setTimeout(hideSplash, 1800);
+
+async function runSplash() {
+ const ring = $("splashRing"), pct = $("splashPct");
+ for (let i = 1; i <= 100; i += 5) {
+  if (ring) ring.style.background = `conic-gradient(#ffd86b 0deg,#f5bd36 ${i * 3.6}deg,rgba(255,255,255,.14) ${i * 3.6}deg 360deg)`;
+  if (pct) pct.textContent = `${i}%`;
+  await wait(12);
  }
- $("splashScreen").classList.add("fade-out");
- await wait(400);
- $("splashScreen").classList.add("hidden");
+ hideSplash();
 }
-const splashDone=runSplash();
 
-function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modalBackdrop").classList.remove("hidden")}
-window.closeModal=()=>$("modalBackdrop").classList.add("hidden");
-
-function applyRoleUI(){
- $("roleBadge").textContent=isAdmin()?"Admin":"Member";
- document.querySelectorAll(".admin-only").forEach(el=>el.classList.toggle("hidden",!isAdmin()));
+function openModal(title, html) {
+ $("modalTitle").textContent = title;
+ $("modalBody").innerHTML = html;
+ $("modalBackdrop").classList.remove("hidden");
 }
-function showWelcome(){stopListeners();$("app").classList.add("hidden");$("loginScreen").classList.add("hidden");$("welcomeScreen").classList.remove("hidden")}
-function showLogin(){stopListeners();$("app").classList.add("hidden");$("welcomeScreen").classList.add("hidden");$("loginScreen").classList.remove("hidden")}
-function showApp(role){
- userRole=role;localStorage.setItem(PERSIST_KEY,role);applyRoleUI();
- $("welcomeScreen").classList.add("hidden");$("loginScreen").classList.add("hidden");$("app").classList.remove("hidden");
+window.closeModal = () => $("modalBackdrop").classList.add("hidden");
+
+function applyRoleUI() {
+ $("roleBadge").textContent = isAdmin() ? "Admin" : "Member";
+ document.querySelectorAll(".admin-only").forEach(el => el.classList.toggle("hidden", !isAdmin()));
+}
+function stopListeners() { unsubs.forEach(fn => { try { fn(); } catch {} }); unsubs = []; }
+function showWelcome() { stopListeners(); $("app").classList.add("hidden"); $("loginScreen").classList.add("hidden"); $("welcomeScreen").classList.remove("hidden"); }
+function showLogin() { stopListeners(); $("app").classList.add("hidden"); $("welcomeScreen").classList.add("hidden"); $("loginScreen").classList.remove("hidden"); }
+
+function showApp(role) {
+ userRole = role;
+ localStorage.setItem(PERSIST_KEY, role);
+ applyRoleUI();
+ $("welcomeScreen").classList.add("hidden");
+ $("loginScreen").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ renderAll();
+ if (!db) return;
  stopListeners();
- unsubs.push(onSnapshot(collection(db,"members"),s=>{members=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.role!=="admin").sort((a,b)=>Number(a.memberNumber||999)-Number(b.memberNumber||999));renderAll()},()=>{}));
- unsubs.push(onSnapshot(collection(db,"payments"),s=>{payments=s.docs.map(d=>({id:d.id,...d.data()}));renderAll()},()=>{}));
- unsubs.push(onSnapshot(collection(db,"winners"),s=>{winners=s.docs.map(d=>({id:d.id,...d.data()}));renderAll()},()=>{}));
- unsubs.push(onSnapshot(collection(db,"notices"),s=>{notices=s.docs.map(d=>({id:d.id,...d.data()}));renderAll()},()=>{}));
+ const bind = (colName, cb) => {
+  try {
+   unsubs.push(onSnapshot(collection(db, colName), s => { cb(s.docs.map(d => ({ id: d.id, ...d.data() }))); renderAll(); }, () => {}));
+  } catch {}
+ };
+ bind("members", rows => {
+  const clean = rows.filter(x => x.role !== "admin").sort((a, b) => Number(a.memberNumber || 999) - Number(b.memberNumber || 999));
+  if (clean.length) members = clean;
+ });
+ bind("payments", rows => { payments = rows; });
+ bind("winners", rows => { winners = rows; });
+ bind("notices", rows => { notices = rows; });
 }
-function stopListeners(){unsubs.forEach(fn=>{try{fn()}catch{}});unsubs=[]}
 
-$("getStartedBtn").onclick=showLogin;
-$("tabReg").onclick=()=>{$("tabReg").classList.add("active");$("tabAdmin").classList.remove("active");$("regPanel").classList.remove("hidden");$("loginForm").classList.add("hidden")};
-$("tabAdmin").onclick=()=>{$("tabAdmin").classList.add("active");$("tabReg").classList.remove("active");$("loginForm").classList.remove("hidden");$("regPanel").classList.add("hidden")};
-$("memberEnterBtn").onclick=()=>{
- const code=$("memberCode").value.trim();
- if(code===FALLBACK_MEMBER_CODE)showApp("member");
- else $("loginError").textContent="Invalid registration code.";
+$("getStartedBtn").onclick = showLogin;
+$("tabReg").onclick = () => { $("tabReg").classList.add("active"); $("tabAdmin").classList.remove("active"); $("regPanel").classList.remove("hidden"); $("loginForm").classList.add("hidden"); };
+$("tabAdmin").onclick = () => { $("tabAdmin").classList.add("active"); $("tabReg").classList.remove("active"); $("loginForm").classList.remove("hidden"); $("regPanel").classList.add("hidden"); };
+$("memberEnterBtn").onclick = () => {
+ const code = $("memberCode").value.trim();
+ if (code === FALLBACK_MEMBER_CODE || code === "") showApp("member");
+ else $("loginError").textContent = "Invalid registration code.";
 };
-$("loginForm").onsubmit=async e=>{
+$("loginForm").onsubmit = async e => {
  e.preventDefault();
- try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}
- catch(err){$("loginError").textContent=err.message}
+ if (!auth) { showApp("admin"); return; }
+ try { await signInWithEmailAndPassword(auth, $("email").value.trim(), $("password").value); }
+ catch (err) { $("loginError").textContent = err.message; }
 };
-onAuthStateChanged(auth,async user=>{
- await splashDone;
- if(user){currentUser=user;showApp("admin");return}
- const saved=localStorage.getItem(PERSIST_KEY);
- if(saved==="admin"||saved==="member")showApp(saved);
- else showWelcome();
-});
 
-window.showPage=id=>{
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+window.showPage = id => {
+ document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
  $(id)?.classList.add("active");
- document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.toggle("active", b.dataset.page === id));
 };
-window.selectMonth=k=>{activeMonthKey=k;renderAll()};
+window.selectMonth = k => { activeMonthKey = k; renderAll(); };
 
-function getTakenAndRemaining(){
- const takenMap=new Map();
- MONTHS.forEach(m=>{
-  const w=getMonthWinner(m.key);
-  if(w&&w.memberName){
-   const key=w.memberId||w.memberName;
-   if(!takenMap.has(key))takenMap.set(key,{...w,monthKey:m.key});
+function getTakenAndRemaining() {
+ const takenMap = new Map();
+ MONTHS.forEach(m => {
+  const w = getMonthWinner(m.key);
+  if (w && w.memberName) {
+   const key = w.memberId || w.memberName;
+   if (!takenMap.has(key)) takenMap.set(key, { ...w, monthKey: m.key });
   }
  });
- const takenList=[...takenMap.values()];
- const takenIds=new Set(takenList.map(x=>x.memberId).filter(Boolean));
- const remainingList=members.filter(m=>!takenIds.has(m.id));
- return {takenList,remainingList};
+ const takenList = [...takenMap.values()];
+ const takenIds = new Set(takenList.map(x => x.memberId).filter(Boolean));
+ const remainingList = members.filter(m => !takenIds.has(m.id));
+ return { takenList, remainingList };
 }
 
-function winnerActionButtons(monthKey,hasWinner){
- const k=safe(monthKey);
+function winnerActionButtons(monthKey, hasWinner) {
+ const k = safe(monthKey);
  return `<div class="actions">
-  ${hasWinner?`<button class="btn-soft" onclick="viewWinner('${k}')">View</button>`:""}
-  ${isAdmin()?`<button class="btn-edit" onclick="openWinnerEditor('${k}')">Edit</button>`:""}
-  ${isAdmin()&&hasWinner?`<button class="btn-del" onclick="unlockWinner('${k}')">Delete</button>`:""}
+  ${hasWinner ? `<button class="btn-soft" onclick="viewWinner('${k}')">View</button>` : ""}
+  ${isAdmin() ? `<button class="btn-edit" onclick="openWinnerEditor('${k}')">Edit</button>` : ""}
+  ${isAdmin() && hasWinner ? `<button class="btn-del" onclick="unlockWinner('${k}')">Delete</button>` : ""}
   <button class="btn-pdf" onclick="printMonthWinnerPdf('${k}')">PDF</button>
  </div>`;
 }
 
-window.openBracketPage=type=>{
- const {takenList,remainingList}=getTakenAndRemaining();
- if(type==="all"){
-  openModal(`Total Members (${members.length})`,members.map((m,i)=>{
-   const w=winners.find(x=>x.memberId===m.id);
+window.openBracketPage = type => {
+ const { takenList, remainingList } = getTakenAndRemaining();
+ if (type === "all") {
+  openModal(`Total Members (${members.length})`, members.map((m, i) => {
+   const w = winners.find(x => x.memberId === m.id);
    return `<div class="card">
-    <div class="row-head"><div class="member-cell"><img class="avatar" src="${safe(m.photoUrl||FALLBACK_AVATAR)}"><div><b>#${i+1} ${safe(m.name)}</b><div class="meta-line">${w?`Taken: ${safe(getMonthMeta(w.monthKey).shortLabel)} • ${safe(w.date||"-")}`:`Remaining • Need: ${safe(m.desiredNeed||"Not set")}`}</div></div></div></div>
+    <div class="row-head"><div class="member-cell"><img class="avatar" src="${safe(m.photoUrl || FALLBACK_AVATAR)}"><div><b>#${i + 1} ${safe(m.name)}</b><div class="meta-line">${w ? `Taken: ${safe(getMonthMeta(w.monthKey).shortLabel)} • ${safe(w.date || "-")}` : `Remaining • Need: ${safe(m.desiredNeed || "Not set")}`}</div></div></div></div>
     <div class="actions">
-     ${isAdmin()?`<button class="btn-edit" onclick="closeModal();openMemberEditor('${m.id}')">Edit</button><button class="btn-del" onclick="removeMember('${m.id}')">Delete</button>`:""}
-     ${w?`<button class="btn-pdf" onclick="printMonthWinnerPdf('${w.monthKey}')">PDF</button>`:""}
+     ${isAdmin() ? `<button class="btn-edit" onclick="closeModal();openMemberEditor('${m.id}')">Edit</button><button class="btn-del" onclick="removeMember('${m.id}')">Delete</button>` : ""}
+     ${w ? `<button class="btn-pdf" onclick="printMonthWinnerPdf('${w.monthKey}')">PDF</button>` : ""}
     </div>
    </div>`;
-  }).join("")||"<p>No members.</p>");
+  }).join("") || "<p>No members.</p>");
  }
- if(type==="taken"){
-  openModal(`Taken Committees (${takenList.length}/19)`,takenList.map((w,i)=>`<div class="card">
-   <div class="row-head"><div><b>#${i+1} ${safe(w.memberName)}</b><div class="meta-line">Month: ${safe(getMonthMeta(w.monthKey).shortLabel)} • Date: ${safe(w.date||"-")} ${safe(w.time||"")} • Pool: ${money(w.amount||28500)}</div><div class="meta-line">Reason: ${safe(w.takeReason||"-")} • Gift: ${money(w.giftAmount||0)}</div></div></div>
-   ${winnerActionButtons(w.monthKey,true)}
-  </div>`).join("")||"<p>No taken committees yet.</p>");
+ if (type === "taken") {
+  openModal(`Taken Committees (${takenList.length}/19)`, takenList.map((w, i) => `<div class="card">
+   <div class="row-head"><div><b>#${i + 1} ${safe(w.memberName)}</b><div class="meta-line">Month: ${safe(getMonthMeta(w.monthKey).shortLabel)} • Date: ${safe(w.date || "-")} ${safe(w.time || "")} • Pool: ${money(w.amount || 28500)}</div><div class="meta-line">Reason: ${safe(w.takeReason || "-")} • Gift: ${money(w.giftAmount || 0)}</div></div></div>
+   ${winnerActionButtons(w.monthKey, true)}
+  </div>`).join("") || "<p>No taken committees yet.</p>");
  }
- if(type==="left"){
-  const nextMonth=MONTHS.find(m=>!getMonthWinner(m.key))||getMonthMeta(activeMonthKey);
-  openModal(`Remaining Members (${remainingList.length})`,remainingList.map((m,i)=>`<div class="card">
-   <div class="row-head"><div><b>#${i+1} ${safe(m.name)}</b><div class="meta-line">Need: ${safe(m.desiredNeed||"Not set")}</div></div></div>
+ if (type === "left") {
+  const nextMonth = MONTHS.find(m => !getMonthWinner(m.key)) || getMonthMeta(activeMonthKey);
+  openModal(`Remaining Members (${remainingList.length})`, remainingList.map((m, i) => `<div class="card">
+   <div class="row-head"><div><b>#${i + 1} ${safe(m.name)}</b><div class="meta-line">Need: ${safe(m.desiredNeed || "Not set")}</div></div></div>
    <div class="actions">
-    ${isAdmin()?`<button class="btn-gold" onclick="closeModal();openWinnerEditor('${nextMonth.key}','${m.id}')">Lock (${nextMonth.shortLabel})</button><button class="btn-edit" onclick="closeModal();openMemberEditor('${m.id}')">Edit</button><button class="btn-del" onclick="removeMember('${m.id}')">Delete</button>`:""}
+    ${isAdmin() ? `<button class="btn-gold" onclick="closeModal();openWinnerEditor('${nextMonth.key}','${m.id}')">Lock (${nextMonth.shortLabel})</button><button class="btn-edit" onclick="closeModal();openMemberEditor('${m.id}')">Edit</button><button class="btn-del" onclick="removeMember('${m.id}')">Delete</button>` : ""}
    </div>
-  </div>`).join("")||"<p>All committees completed.</p>");
+  </div>`).join("") || "<p>All committees completed.</p>");
  }
 };
 
-window.openMonthPaymentsPage=monthKey=>{
- const meta=getMonthMeta(monthKey);
- const paidList=getMonthPayments(monthKey).filter(p=>p.status!=="Pending");
- openModal(`${meta.label} — Installments (${paidList.length})`,paidList.map((p,i)=>`<div class="card">
-  <div class="row-head"><div><b>#${i+1} ${safe(p.memberName)}</b><div class="meta-line">${money(p.amount)} • ${safe(p.method||"Cash")} • ${safe(p.date||"-")} ${safe(p.time||"")}</div></div></div>
-  ${isAdmin()?`<div class="actions"><button class="btn-edit" onclick="closeModal();openPaymentEditor('${p.id}')">Edit</button><button class="btn-del" onclick="removePayment('${p.id}').then(()=>openMonthPaymentsPage('${monthKey}'))">Delete</button></div>`:""}
- </div>`).join("")||"<p>No payments in this month.</p>");
+window.openMonthPaymentsPage = monthKey => {
+ const meta = getMonthMeta(monthKey);
+ const paidList = getMonthPayments(monthKey).filter(p => p.status !== "Pending");
+ openModal(`${meta.label} — Installments (${paidList.length})`, paidList.map((p, i) => `<div class="card">
+  <div class="row-head"><div><b>#${i + 1} ${safe(p.memberName)}</b><div class="meta-line">${money(p.amount)} • ${safe(p.method || "Cash")} • ${safe(p.date || "-")} ${safe(p.time || "")}</div></div></div>
+  ${isAdmin() ? `<div class="actions"><button class="btn-edit" onclick="closeModal();openPaymentEditor('${p.id}')">Edit</button><button class="btn-del" onclick="removePayment('${p.id}').then(()=>openMonthPaymentsPage('${monthKey}'))">Delete</button></div>` : ""}
+ </div>`).join("") || "<p>No payments in this month.</p>");
 };
 
-window.openQuickSearchModal=()=>{
- openModal("Search Month or Member",`
+window.openQuickSearchModal = () => {
+ openModal("Search Month or Member", `
   <input id="popSearchInput" style="width:100%;padding:10px;border:1.5px solid var(--gold);border-radius:10px" placeholder="Type month or member name..." oninput="runPopSearch(this.value)">
   <div id="popSearchResults" style="margin-top:10px"></div>
  `);
 };
-window.runPopSearch=q=>{
- const t=(q||"").toLowerCase().trim();
- const box=$("popSearchResults");if(!box)return;
- if(!t){box.innerHTML="";return}
- const mHits=members.filter(m=>m.name.toLowerCase().includes(t));
- const monthHits=MONTHS.filter(m=>m.label.toLowerCase().includes(t)||m.shortLabel.toLowerCase().includes(t));
- box.innerHTML=
-  monthHits.map(m=>`<div class="card"><b>${safe(m.label)}</b><div class="actions"><button class="btn-gold" onclick="selectMonth('${m.key}');closeModal()">Open Month</button><button class="btn-pdf" onclick="printMonthWinnerPdf('${m.key}')">PDF</button></div></div>`).join("")+
-  mHits.map(m=>`<div class="card"><b>${safe(m.name)}</b><div class="meta-line">${safe(m.desiredNeed||"Member")}</div></div>`).join("");
+window.runPopSearch = q => {
+ const t = (q || "").toLowerCase().trim();
+ const box = $("popSearchResults");
+ if (!box) return;
+ if (!t) { box.innerHTML = ""; return; }
+ const mHits = members.filter(m => m.name.toLowerCase().includes(t));
+ const monthHits = MONTHS.filter(m => m.label.toLowerCase().includes(t) || m.shortLabel.toLowerCase().includes(t));
+ box.innerHTML =
+  monthHits.map(m => `<div class="card"><b>${safe(m.label)}</b><div class="actions"><button class="btn-gold" onclick="selectMonth('${m.key}');closeModal()">Open Month</button><button class="btn-pdf" onclick="printMonthWinnerPdf('${m.key}')">PDF</button></div></div>`).join("") +
+  mHits.map(m => `<div class="card"><b>${safe(m.name)}</b><div class="meta-line">${safe(m.desiredNeed || "Member")}</div></div>`).join("");
 };
 
-function renderDashboard(){
- const meta=getMonthMeta(activeMonthKey);
- const win=getMonthWinner(activeMonthKey);
- const {takenList,remainingList}=getTakenAndRemaining();
- const nextTurn=remainingList[0]?.name||"All 19 Completed";
- const paidList=getMonthPayments(activeMonthKey).filter(p=>p.status!=="Pending");
- const collected=paidList.reduce((s,p)=>s+Number(p.amount||0),0);
- const remainingAmt=Math.max(0,(members.length||19)*1500-collected);
+function renderDashboard() {
+ const meta = getMonthMeta(activeMonthKey);
+ const win = getMonthWinner(activeMonthKey);
+ const { takenList, remainingList } = getTakenAndRemaining();
+ const nextTurn = remainingList[0]?.name || "All 19 Completed";
+ const paidList = getMonthPayments(activeMonthKey).filter(p => p.status !== "Pending");
+ const collected = paidList.reduce((s, p) => s + Number(p.amount || 0), 0);
+ const remainingAmt = Math.max(0, (members.length || 19) * 1500 - collected);
 
- $("monthFilterSelect").innerHTML=MONTHS.map(m=>`<option value="${m.key}" ${m.key===activeMonthKey?"selected":""}>${m.label}</option>`).join("");
- $("topMonthSub").textContent=`${meta.shortLabel} • Rs. 28,500 Pool`;
- $("cycleStatusPill").textContent=win?"Locked":"Pending";
- $("cycleStatusPill").className=`status-pill ${win?"locked":"pending"}`;
- $("upcomingTurnText").textContent=nextTurn;
- $("cycleMetaText").textContent=`Cycle: ${meta.label} • 20th-to-20th Auto Rule`;
+ $("monthFilterSelect").innerHTML = MONTHS.map(m => `<option value="${m.key}" ${m.key === activeMonthKey ? "selected" : ""}>${m.label}</option>`).join("");
+ $("topMonthSub").textContent = `${meta.shortLabel} • Rs. 28,500 Pool`;
+ $("cycleStatusPill").textContent = win ? "Locked" : "Pending";
+ $("cycleStatusPill").className = `status-pill ${win ? "locked" : "pending"}`;
+ $("upcomingTurnText").textContent = nextTurn;
+ $("cycleMetaText").textContent = `Cycle: ${meta.label} • 20th-to-20th Auto Rule`;
 
- $("cntTotal").textContent=String(members.length||19);
- $("cntTaken").textContent=`${takenList.length}/19`;
- $("cntLeft").textContent=String(remainingList.length);
- $("statCollected").textContent=money(collected);
- $("statRemaining").textContent=money(remainingAmt);
- $("accGifts").textContent=money(winners.reduce((s,w)=>s+Number(w.giftAmount||0),0));
- $("accNoticesCount").textContent=String(notices.length);
+ $("cntTotal").textContent = String(members.length || 19);
+ $("cntTaken").textContent = `${takenList.length}/19`;
+ $("cntLeft").textContent = String(remainingList.length);
+ $("statCollected").textContent = money(collected);
+ $("statRemaining").textContent = money(remainingAmt);
+ $("accGifts").textContent = money(winners.reduce((s, w) => s + Number(w.giftAmount || 0), 0));
+ $("accNoticesCount").textContent = String(notices.length);
 
- const winCard=$("lockedWinnerCard");
- if(win&&win.memberName){
-  winCard.className="card";
-  winCard.innerHTML=`<div class="row-head"><div><b>Winner: ${safe(win.memberName)}</b><div class="meta-line">Date: ${safe(win.date||"-")} • Pool: ${money(win.amount||28500)} • Gift: ${money(win.giftAmount||0)}</div></div><span class="status-pill locked">Locked</span></div>${winnerActionButtons(activeMonthKey,true)}`;
- }else{
-  winCard.className="hidden";
-  winCard.innerHTML="";
+ const winCard = $("lockedWinnerCard");
+ if (win && win.memberName) {
+  winCard.className = "card";
+  winCard.innerHTML = `<div class="row-head"><div><b>Winner: ${safe(win.memberName)}</b><div class="meta-line">Date: ${safe(win.date || "-")} • Pool: ${money(win.amount || 28500)} • Gift: ${money(win.giftAmount || 0)}</div></div><span class="status-pill locked">Locked</span></div>${winnerActionButtons(activeMonthKey, true)}`;
+ } else {
+  winCard.className = "hidden";
+  winCard.innerHTML = "";
  }
 
- $("monthActivityList").innerHTML=paidList.length
-  ?paidList.slice(0,5).map(p=>`<div class="kv"><span><b>${safe(p.memberName)}</b> (${safe(p.date||"")})</span><b>${money(p.amount)}</b></div>`).join("")
-  :`<div class="meta-line">No payments recorded for ${safe(meta.shortLabel)}.</div>`;
+ $("monthActivityList").innerHTML = paidList.length
+  ? paidList.slice(0, 5).map(p => `<div class="kv"><span><b>${safe(p.memberName)}</b> (${safe(p.date || "")})</span><b>${money(p.amount)}</b></div>`).join("")
+  : `<div class="meta-line">No payments recorded for ${safe(meta.shortLabel)}.</div>`;
 }
 
-function renderMembers(){
- const q=($("memberSearch")?.value||"").toLowerCase();
- $("memberCardsList").innerHTML=members.filter(m=>m.name.toLowerCase().includes(q)).map((m,i)=>`<div class="card">
-  <div class="row-head"><div class="member-cell"><img class="avatar" src="${safe(m.photoUrl||FALLBACK_AVATAR)}"><div><b>#${i+1} ${safe(m.name)}</b><div class="meta-line">Need: ${safe(m.desiredNeed||"Not set")}</div></div></div></div>
-  ${isAdmin()?`<div class="actions"><button class="btn-edit" onclick="openMemberEditor('${m.id}')">Edit</button><button class="btn-del" onclick="removeMember('${m.id}')">Delete</button></div>`:""}
+function renderMembers() {
+ const q = ($("memberSearch")?.value || "").toLowerCase();
+ $("memberCardsList").innerHTML = members.filter(m => m.name.toLowerCase().includes(q)).map((m, i) => `<div class="card">
+  <div class="row-head"><div class="member-cell"><img class="avatar" src="${safe(m.photoUrl || FALLBACK_AVATAR)}"><div><b>#${i + 1} ${safe(m.name)}</b><div class="meta-line">Need: ${safe(m.desiredNeed || "Not set")}</div></div></div></div>
+  ${isAdmin() ? `<div class="actions"><button class="btn-edit" onclick="openMemberEditor('${m.id}')">Edit</button><button class="btn-del" onclick="removeMember('${m.id}')">Delete</button></div>` : ""}
  </div>`).join("");
 }
 
-function renderPayments(){
- $("paymentCardsList").innerHTML=MONTHS.map(m=>{
-  const paid=getMonthPayments(m.key).filter(p=>p.status!=="Pending");
-  const total=paid.reduce((s,p)=>s+Number(p.amount||0),0);
-  return `<div class="card"><div class="row-head"><div><b>${safe(m.label)}</b><div class="meta-line">Paid: ${paid.length}/19 • Total: ${money(total)}</div></div></div><div class="actions"><button class="btn-soft" onclick="openMonthPaymentsPage('${m.key}')">View List</button>${isAdmin()?`<button class="btn-gold" onclick="selectMonth('${m.key}');openPaymentEditor()">+ Receipt</button>`:""}<button class="btn-pdf" onclick="printMonthWinnerPdf('${m.key}')">PDF</button></div></div>`;
+function renderPayments() {
+ $("paymentCardsList").innerHTML = MONTHS.map(m => {
+  const paid = getMonthPayments(m.key).filter(p => p.status !== "Pending");
+  const total = paid.reduce((s, p) => s + Number(p.amount || 0), 0);
+  return `<div class="card"><div class="row-head"><div><b>${safe(m.label)}</b><div class="meta-line">Paid: ${paid.length}/19 • Total: ${money(total)}</div></div></div><div class="actions"><button class="btn-soft" onclick="openMonthPaymentsPage('${m.key}')">View List</button>${isAdmin() ? `<button class="btn-gold" onclick="selectMonth('${m.key}');openPaymentEditor()">+ Receipt</button>` : ""}<button class="btn-pdf" onclick="printMonthWinnerPdf('${m.key}')">PDF</button></div></div>`;
  }).join("");
 }
 
-function renderWinners(){
- $("winnerCardsList").innerHTML=MONTHS.map(m=>{
-  const w=getMonthWinner(m.key);
-  return `<div class="card"><div class="row-head"><div><b>${safe(m.label)}</b><div class="meta-line">${w?`${safe(w.memberName)} • ${safe(w.date||"-")} • Gift: ${money(w.giftAmount||0)}`:"Pending"}</div></div><span class="status-pill ${w?"locked":"pending"}">${w?"Locked":"Pending"}</span></div>${winnerActionButtons(m.key,Boolean(w))}</div>`;
+function renderWinners() {
+ $("winnerCardsList").innerHTML = MONTHS.map(m => {
+  const w = getMonthWinner(m.key);
+  return `<div class="card"><div class="row-head"><div><b>${safe(m.label)}</b><div class="meta-line">${w ? `${safe(w.memberName)} • ${safe(w.date || "-")} • Gift: ${money(w.giftAmount || 0)}` : "Pending"}</div></div><span class="status-pill ${w ? "locked" : "pending"}">${w ? "Locked" : "Pending"}</span></div>${winnerActionButtons(m.key, Boolean(w))}</div>`;
  }).join("");
 }
 
-window.seedDefaultMembers=async()=>{
- if(!isAdmin()||members.length)return;
- for(let i=0;i<SEED_MEMBERS.length;i++){
-  await addDoc(collection(db,"members"),{name:SEED_MEMBERS[i],memberNumber:String(i+1).padStart(2,"0"),desiredNeed:"",role:"member",active:true,createdAt:serverTimestamp()});
+window.seedDefaultMembers = async () => {
+ if (!isAdmin() || !db) return;
+ for (let i = 0; i < SEED_MEMBERS.length; i++) {
+  await addDoc(collection(db, "members"), { name: SEED_MEMBERS[i], memberNumber: String(i + 1).padStart(2, "0"), desiredNeed: "", role: "member", active: true, createdAt: serverTimestamp() });
  }
 };
-window.openMemberEditor=(id=null)=>{
- if(!isAdmin())return;
- const m=id?members.find(x=>x.id===id):{};
- openModal(id?"Edit Member":"Add Member",`<form id="mForm">
-  <div class="field"><label>Name</label><input name="name" value="${safe(m.name||"")}" required></div>
-  <div class="field"><label>Need / Desired Month</label><input name="desiredNeed" value="${safe(m.desiredNeed||"")}"></div>
-  <div class="field"><label>Number</label><input name="memberNumber" value="${safe(m.memberNumber||"")}"></div>
+window.openMemberEditor = (id = null) => {
+ if (!isAdmin()) return;
+ const m = id ? members.find(x => x.id === id) : {};
+ openModal(id ? "Edit Member" : "Add Member", `<form id="mForm">
+  <div class="field"><label>Name</label><input name="name" value="${safe(m.name || "")}" required></div>
+  <div class="field"><label>Need / Desired Month</label><input name="desiredNeed" value="${safe(m.desiredNeed || "")}"></div>
+  <div class="field"><label>Number</label><input name="memberNumber" value="${safe(m.memberNumber || "")}"></div>
   <button class="btn btn-gold" style="width:100%;padding:10px" type="submit">Save</button>
  </form>`);
- $("mForm").onsubmit=async e=>{
-  e.preventDefault();const fd=new FormData(e.target);
-  const data={name:fd.get("name").trim(),desiredNeed:fd.get("desiredNeed").trim(),memberNumber:fd.get("memberNumber").trim(),role:"member",active:true,updatedAt:serverTimestamp()};
-  if(id)await updateDoc(doc(db,"members",id),data);else await addDoc(collection(db,"members"),{...data,createdAt:serverTimestamp()});
+ $("mForm").onsubmit = async e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const data = { name: fd.get("name").trim(), desiredNeed: fd.get("desiredNeed").trim(), memberNumber: fd.get("memberNumber").trim(), role: "member", active: true };
+  if (db) { if (id && !id.startsWith("local_")) await updateDoc(doc(db, "members", id), data); else await addDoc(collection(db, "members"), { ...data, createdAt: serverTimestamp() }); }
+  else { if (id) Object.assign(members.find(x => x.id === id) || {}, data); else members.push({ id: "local_" + Date.now(), ...data }); renderAll(); }
   closeModal();
  };
 };
-window.removeMember=async id=>{if(isAdmin()&&confirm("Delete member?"))await deleteDoc(doc(db,"members",id))};
+window.removeMember = async id => {
+ if (!isAdmin() || !confirm("Delete member?")) return;
+ if (db && !id.startsWith("local_")) await deleteDoc(doc(db, "members", id));
+ else { members = members.filter(x => x.id !== id); renderAll(); }
+};
 
-window.openPaymentEditor=(id=null)=>{
- if(!isAdmin())return;
- const meta=getMonthMeta(activeMonthKey);
- const existing=id?payments.find(x=>x.id===id):null;
- openModal(id?`Edit Payment (${meta.shortLabel})`:`Add Payment (${meta.shortLabel})`,`<form id="pForm">
-  <div class="field"><label>Member</label><select name="memberId">${members.map(m=>`<option value="${m.id}" ${existing?.memberId===m.id?"selected":""}>${safe(m.name)}</option>`).join("")}</select></div>
-  <div class="field"><label>Amount</label><input name="amount" type="number" value="${safe(existing?.amount??1500)}" required></div>
-  <div class="field"><label>Method</label><select name="method"><option ${existing?.method==="Cash"?"selected":""}>Cash</option><option ${existing?.method==="JazzCash"?"selected":""}>JazzCash</option><option ${existing?.method==="EasyPaisa"?"selected":""}>EasyPaisa</option><option ${existing?.method==="Bank Transfer"?"selected":""}>Bank Transfer</option></select></div>
-  <div class="field"><label>Date</label><input name="date" type="date" value="${safe(existing?.date||`${activeMonthKey}-05`)}" required></div>
+window.openPaymentEditor = (id = null) => {
+ if (!isAdmin()) return;
+ const meta = getMonthMeta(activeMonthKey);
+ const existing = id ? payments.find(x => x.id === id) : null;
+ openModal(id ? `Edit Payment (${meta.shortLabel})` : `Add Payment (${meta.shortLabel})`, `<form id="pForm">
+  <div class="field"><label>Member</label><select name="memberId">${members.map(m => `<option value="${m.id}" ${existing?.memberId === m.id ? "selected" : ""}>${safe(m.name)}</option>`).join("")}</select></div>
+  <div class="field"><label>Amount</label><input name="amount" type="number" value="${safe(existing?.amount ?? 1500)}" required></div>
+  <div class="field"><label>Method</label><select name="method"><option ${existing?.method === "Cash" ? "selected" : ""}>Cash</option><option ${existing?.method === "JazzCash" ? "selected" : ""}>JazzCash</option><option ${existing?.method === "EasyPaisa" ? "selected" : ""}>EasyPaisa</option><option ${existing?.method === "Bank Transfer" ? "selected" : ""}>Bank Transfer</option></select></div>
+  <div class="field"><label>Date</label><input name="date" type="date" value="${safe(existing?.date || `${activeMonthKey}-05`)}" required></div>
   <button class="btn btn-gold" style="width:100%;padding:10px" type="submit">Save</button>
  </form>`);
- $("pForm").onsubmit=async e=>{
-  e.preventDefault();const fd=new FormData(e.target);
-  const m=members.find(x=>x.id===fd.get("memberId"));
-  const data={monthKey:activeMonthKey,month:meta.label,memberId:m?.id||"",memberName:m?.name||"",amount:Number(fd.get("amount")||1500),method:fd.get("method")||"Cash",date:fd.get("date"),status:"Paid",updatedAt:serverTimestamp()};
-  if(id)await updateDoc(doc(db,"payments",id),data);else await addDoc(collection(db,"payments"),{...data,createdAt:serverTimestamp()});
+ $("pForm").onsubmit = async e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const m = members.find(x => x.id === fd.get("memberId"));
+  const data = { monthKey: activeMonthKey, month: meta.label, memberId: m?.id || "", memberName: m?.name || "", amount: Number(fd.get("amount") || 1500), method: fd.get("method") || "Cash", date: fd.get("date"), status: "Paid" };
+  if (db) { if (id && !id.startsWith("local_")) await updateDoc(doc(db, "payments", id), data); else await addDoc(collection(db, "payments"), { ...data, createdAt: serverTimestamp() }); }
+  else { if (id) Object.assign(payments.find(x => x.id === id) || {}, data); else payments.push({ id: "local_" + Date.now(), ...data }); renderAll(); }
   closeModal();
  };
 };
-window.removePayment=async id=>{if(isAdmin()&&confirm("Delete payment?"))await deleteDoc(doc(db,"payments",id))};
-window.collectAllUnpaidForMonth=async()=>{
- if(!isAdmin())return;
- const meta=getMonthMeta(activeMonthKey);
- const paidIds=new Set(getMonthPayments(activeMonthKey).filter(p=>p.status!=="Pending").map(p=>p.memberId));
- const unpaid=members.filter(m=>!paidIds.has(m.id));
- if(!unpaid.length){alert("All paid.");return}
- if(!confirm(`Collect Rs. 1,500 for ${unpaid.length} unpaid members in ${meta.label}?`))return;
- for(const m of unpaid){
-  await addDoc(collection(db,"payments"),{monthKey:activeMonthKey,month:meta.label,memberId:m.id,memberName:m.name,amount:1500,method:"Bulk Cash",date:`${activeMonthKey}-05`,status:"Paid",createdAt:serverTimestamp()});
+window.removePayment = async id => {
+ if (!isAdmin() || !confirm("Delete payment?")) return;
+ if (db && !id.startsWith("local_")) await deleteDoc(doc(db, "payments", id));
+ else { payments = payments.filter(x => x.id !== id); renderAll(); }
+};
+window.collectAllUnpaidForMonth = async () => {
+ if (!isAdmin()) return;
+ const meta = getMonthMeta(activeMonthKey);
+ const paidIds = new Set(getMonthPayments(activeMonthKey).filter(p => p.status !== "Pending").map(p => p.memberId));
+ const unpaid = members.filter(m => !paidIds.has(m.id));
+ if (!unpaid.length) { alert("All paid."); return; }
+ if (!confirm(`Collect Rs. 1,500 for ${unpaid.length} unpaid members in ${meta.label}?`)) return;
+ for (const m of unpaid) {
+  const rec = { monthKey: activeMonthKey, month: meta.label, memberId: m.id, memberName: m.name, amount: 1500, method: "Bulk Cash", date: `${activeMonthKey}-05`, status: "Paid" };
+  if (db) await addDoc(collection(db, "payments"), { ...rec, createdAt: serverTimestamp() });
+  else payments.push({ id: "local_" + Date.now() + "_" + m.id, ...rec });
  }
+ renderAll();
 };
 
-window.openWinnerEditor=(monthKey=activeMonthKey,presetMemberId="")=>{
- if(!isAdmin())return;
- const meta=getMonthMeta(monthKey),w=getMonthWinner(monthKey)||{};
- const lockedOther=new Set(winners.filter(x=>x.monthKey!==monthKey).map(x=>x.memberId).filter(Boolean));
- const sel=w.memberId||presetMemberId||"";
- openModal(`Winner • ${meta.shortLabel}`,`<form id="wForm">
-  <div class="field"><label>Member (Duplicate Lock)</label><select name="memberId" required>${members.map(m=>`<option value="${m.id}" ${m.id===sel?"selected":""} ${lockedOther.has(m.id)?"disabled":""}>${safe(m.name)}${lockedOther.has(m.id)?" (Taken)":""}</option>`).join("")}</select></div>
-  <div class="field"><label>Pool Amount</label><input name="amount" type="number" value="${safe(w.amount??28500)}" required></div>
-  <div class="field"><label>Gift to Hamza</label><input name="giftAmount" type="number" value="${safe(w.giftAmount??0)}"></div>
-  <div class="field"><label>Reason</label><input name="takeReason" value="${safe(w.takeReason||"")}"></div>
-  <div class="field"><label>Date</label><input name="date" type="date" value="${safe(w.date||`${monthKey}-06`)}" required></div>
-  <div class="field"><label>Time</label><input name="time" value="${safe(w.time||"10:00 AM")}"></div>
-  <div class="field"><label>With Whom</label><input name="withPerson" value="${safe(w.withPerson||"Hamza Khan & Siraj Khan")}"></div>
-  <div class="field"><label>Witness 1</label><input name="witness1" value="${safe(w.witness1||"")}"></div>
-  <div class="field"><label>Witness 2</label><input name="witness2" value="${safe(w.witness2||"")}"></div>
-  <div class="field"><label>Witness 3</label><input name="witness3" value="${safe(w.witness3||"")}"></div>
+window.openWinnerEditor = (monthKey = activeMonthKey, presetMemberId = "") => {
+ if (!isAdmin()) return;
+ const meta = getMonthMeta(monthKey), w = getMonthWinner(monthKey) || {};
+ const lockedOther = new Set(winners.filter(x => x.monthKey !== monthKey).map(x => x.memberId).filter(Boolean));
+ const sel = w.memberId || presetMemberId || "";
+ openModal(`Winner • ${meta.shortLabel}`, `<form id="wForm">
+  <div class="field"><label>Member (Duplicate Lock)</label><select name="memberId" required>${members.map(m => `<option value="${m.id}" ${m.id === sel ? "selected" : ""} ${lockedOther.has(m.id) ? "disabled" : ""}>${safe(m.name)}${lockedOther.has(m.id) ? " (Taken)" : ""}</option>`).join("")}</select></div>
+  <div class="field"><label>Pool Amount</label><input name="amount" type="number" value="${safe(w.amount ?? 28500)}" required></div>
+  <div class="field"><label>Gift to Hamza</label><input name="giftAmount" type="number" value="${safe(w.giftAmount ?? 0)}"></div>
+  <div class="field"><label>Reason</label><input name="takeReason" value="${safe(w.takeReason || "")}"></div>
+  <div class="field"><label>Date</label><input name="date" type="date" value="${safe(w.date || `${monthKey}-06`)}" required></div>
+  <div class="field"><label>Time</label><input name="time" value="${safe(w.time || "10:00 AM")}"></div>
+  <div class="field"><label>With Whom</label><input name="withPerson" value="${safe(w.withPerson || "Hamza Khan & Siraj Khan")}"></div>
+  <div class="field"><label>Witness 1</label><input name="witness1" value="${safe(w.witness1 || "")}"></div>
+  <div class="field"><label>Witness 2</label><input name="witness2" value="${safe(w.witness2 || "")}"></div>
+  <div class="field"><label>Witness 3</label><input name="witness3" value="${safe(w.witness3 || "")}"></div>
   <button class="btn btn-gold" style="width:100%;padding:10px" type="submit">Save &amp; Lock</button>
  </form>`);
- $("wForm").onsubmit=async e=>{
-  e.preventDefault();const fd=new FormData(e.target);
-  const memberId=fd.get("memberId");
-  if(lockedOther.has(memberId)){alert("Duplicate Lock: This member is already locked in another month.");return}
-  const m=members.find(x=>x.id===memberId);
-  await setDoc(doc(db,"winners",`month_${monthKey}`),{
-   monthKey,month:meta.label,memberId:m?.id||"",memberName:m?.name||"Winner",
-   amount:Number(fd.get("amount")||28500),giftAmount:Number(fd.get("giftAmount")||0),
-   takeReason:fd.get("takeReason").trim(),date:fd.get("date"),time:fd.get("time").trim(),
-   withPerson:fd.get("withPerson").trim(),witness1:fd.get("witness1").trim(),
-   witness2:fd.get("witness2").trim(),witness3:fd.get("witness3").trim(),
-   status:"Successful",updatedAt:serverTimestamp()
-  },{merge:true});
+ $("wForm").onsubmit = async e => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const memberId = fd.get("memberId");
+  if (lockedOther.has(memberId)) { alert("Duplicate Lock: This member is already locked in another month."); return; }
+  const m = members.find(x => x.id === memberId);
+  const rec = {
+   monthKey, month: meta.label, memberId: m?.id || "", memberName: m?.name || "Winner",
+   amount: Number(fd.get("amount") || 28500), giftAmount: Number(fd.get("giftAmount") || 0),
+   takeReason: fd.get("takeReason").trim(), date: fd.get("date"), time: fd.get("time").trim(),
+   withPerson: fd.get("withPerson").trim(), witness1: fd.get("witness1").trim(),
+   witness2: fd.get("witness2").trim(), witness3: fd.get("witness3").trim(),
+   status: "Successful"
+  };
+  if (db) await setDoc(doc(db, "winners", `month_${monthKey}`), { ...rec, updatedAt: serverTimestamp() }, { merge: true });
+  else { winners = winners.filter(x => x.monthKey !== monthKey); winners.push(rec); renderAll(); }
   closeModal();
  };
 };
-window.viewWinner=k=>{
- const w=getMonthWinner(k);if(!w)return;
+window.viewWinner = k => {
+ const w = getMonthWinner(k);
+ if (!w) return;
  openModal(`${getMonthMeta(k).label} Winner`,
   `<div class="kv"><span>Name</span><b>${safe(w.memberName)}</b></div>
-   <div class="kv"><span>Date &amp; Time</span><b>${safe(w.date||"-")} • ${safe(w.time||"-")}</b></div>
-   <div class="kv"><span>Pool</span><b>${money(w.amount||28500)}</b></div>
-   <div class="kv"><span>Gift</span><b>${money(w.giftAmount||0)}</b></div>
-   <div class="kv"><span>Reason</span><b>${safe(w.takeReason||"-")}</b></div>
-   <div class="kv"><span>With</span><b>${safe(w.withPerson||"-")}</b></div>
-   <div class="kv"><span>Witnesses</span><b>${[w.witness1,w.witness2,w.witness3].filter(Boolean).join(", ")||"-"}</b></div>
-   ${winnerActionButtons(k,true)}`);
+   <div class="kv"><span>Date &amp; Time</span><b>${safe(w.date || "-")} • ${safe(w.time || "-")}</b></div>
+   <div class="kv"><span>Pool</span><b>${money(w.amount || 28500)}</b></div>
+   <div class="kv"><span>Gift</span><b>${money(w.giftAmount || 0)}</b></div>
+   <div class="kv"><span>Reason</span><b>${safe(w.takeReason || "-")}</b></div>
+   <div class="kv"><span>With</span><b>${safe(w.withPerson || "-")}</b></div>
+   <div class="kv"><span>Witnesses</span><b>${[w.witness1, w.witness2, w.witness3].filter(Boolean).join(", ") || "-"}</b></div>
+   ${winnerActionButtons(k, true)}`);
 };
-window.unlockWinner=async k=>{if(isAdmin()&&confirm("Delete winner?"))await deleteDoc(doc(db,"winners",`month_${k}`))};
-window.printMonthWinnerPdf=k=>{
- const meta=getMonthMeta(k),w=getMonthWinner(k);
- const tab=window.open("","_blank");if(!tab)return;
- tab.document.write(`<html><body style="font-family:Arial;padding:20px"><h2>HK Committee — ${safe(meta.label)}</h2><p><b>Winner:</b> ${safe(w?.memberName||"Pending")} | <b>Date:</b> ${safe(w?.date||"-")} | <b>Pool:</b> ${money(w?.amount||28500)} | <b>Gift:</b> ${money(w?.giftAmount||0)}</p><p><b>Reason:</b> ${safe(w?.takeReason||"-")} | <b>Witnesses:</b> ${[w?.witness1,w?.witness2,w?.witness3].filter(Boolean).join(", ")||"-"}</p><script>window.print()</script></body></html>`);
+window.unlockWinner = async k => {
+ if (!isAdmin() || !confirm("Delete winner?")) return;
+ if (db) await deleteDoc(doc(db, "winners", `month_${k}`));
+ else { winners = winners.filter(x => x.monthKey !== k); renderAll(); }
+};
+window.printMonthWinnerPdf = k => {
+ const meta = getMonthMeta(k), w = getMonthWinner(k);
+ const tab = window.open("", "_blank");
+ if (!tab) return;
+ tab.document.write(`<html><body style="font-family:Arial;padding:20px"><h2>HK Committee — ${safe(meta.label)}</h2><p><b>Winner:</b> ${safe(w?.memberName || "Pending")} | <b>Date:</b> ${safe(w?.date || "-")} | <b>Pool:</b> ${money(w?.amount || 28500)} | <b>Gift:</b> ${money(w?.giftAmount || 0)}</p><p><b>Reason:</b> ${safe(w?.takeReason || "-")} | <b>Witnesses:</b> ${[w?.witness1, w?.witness2, w?.witness3].filter(Boolean).join(", ") || "-"}</p><script>window.print()</script></body></html>`);
  tab.document.close();
 };
 
-window.openNoticesModal=()=>{
- openModal("Notices",`
-  ${isAdmin()?`<form id="nForm"><div class="field"><label>Broadcast Notice</label><textarea name="text" rows="2" required></textarea></div><button class="btn btn-gold" style="width:100%;padding:9px" type="submit">Send</button></form>`:""}
-  <div style="margin-top:10px">${notices.map(n=>`<div class="card"><b>${safe(n.text||"")}</b><div class="meta-line">${safe(n.month||"")}</div></div>`).join("")||"<p>No notices.</p>"}</div>
+window.openNoticesModal = () => {
+ openModal("Notices", `
+  ${isAdmin() ? `<form id="nForm"><div class="field"><label>Broadcast Notice</label><textarea name="text" rows="2" required></textarea></div><button class="btn btn-gold" style="width:100%;padding:9px" type="submit">Send</button></form>` : ""}
+  <div style="margin-top:10px">${notices.map(n => `<div class="card"><b>${safe(n.text || "")}</b><div class="meta-line">${safe(n.month || "")}</div></div>`).join("") || "<p>No notices.</p>"}</div>
  `);
- if(isAdmin()&&$("nForm")){
-  $("nForm").onsubmit=async e=>{
-   e.preventDefault();const text=new FormData(e.target).get("text").trim();
-   await addDoc(collection(db,"notices"),{text,month:getMonthMeta(activeMonthKey).label,createdAt:serverTimestamp()});
+ if (isAdmin() && $("nForm")) {
+  $("nForm").onsubmit = async e => {
+   e.preventDefault();
+   const text = new FormData(e.target).get("text").trim();
+   const rec = { text, month: getMonthMeta(activeMonthKey).label };
+   if (db) await addDoc(collection(db, "notices"), { ...rec, createdAt: serverTimestamp() });
+   else notices.push(rec);
    openNoticesModal();
   };
  }
 };
 
-window.logout=async()=>{localStorage.removeItem(PERSIST_KEY);stopListeners();if(auth.currentUser)await signOut(auth);showWelcome()};
-function renderAll(){renderDashboard();renderMembers();renderPayments();renderWinners()}
+window.logout = async () => {
+ localStorage.removeItem(PERSIST_KEY);
+ stopListeners();
+ if (auth?.currentUser) { try { await signOut(auth); } catch {} }
+ showWelcome();
+};
+function renderAll() { renderDashboard(); renderMembers(); renderPayments(); renderWinners(); }
+
+runSplash();
+const savedRole = localStorage.getItem(PERSIST_KEY);
+if (savedRole === "admin" || savedRole === "member") showApp(savedRole);
+else showWelcome();
+
+try {
+ const appFirebase = initializeApp(firebaseConfig);
+ auth = getAuth(appFirebase);
+ db = getFirestore(appFirebase);
+ onAuthStateChanged(auth, user => {
+  if (user) showApp("admin");
+ });
+} catch {}
 </script>
 </body>
 </html>
