@@ -267,7 +267,13 @@ tr.clickable:hover{background:#f9fbff}
   </section>
 
   <section id="payments" class="page">
-   <div class="page-title"><h2>Payments & Receipts</h2><button class="action" onclick="openPaymentEditor()">+ Add Payment</button></div>
+   <div class="page-title">
+    <h2>Payments & Receipts</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+     <button class="secondary" onclick="collectAllUnpaidForMonth()">Collect All Unpaid</button>
+     <button class="action" onclick="openPaymentEditor()">+ Add Payment</button>
+    </div>
+   </div>
    <input class="search" id="paymentSearch" placeholder="Search payments by member..." oninput="renderPayments()">
    <div id="paymentList"></div>
   </section>
@@ -330,7 +336,7 @@ tr.clickable:hover{background:#f9fbff}
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,collection,doc,getDoc,addDoc,updateDoc,deleteDoc,onSnapshot,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getFirestore,collection,doc,getDoc,addDoc,setDoc,updateDoc,deleteDoc,onSnapshot,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyARQTqaZFgFeBYWk1FrlCY2GU6MGoSh37A",
@@ -432,7 +438,8 @@ async function compressImage(file,maxDim=720,quality=0.72){
     const canvas=document.createElement("canvas");
     canvas.width=Math.round(img.width*scale);
     canvas.height=Math.round(img.height*scale);
-    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+    const ctx=canvas.getContext("2d");
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
     resolve(canvas.toDataURL("image/jpeg",quality));
    };
    img.onerror=reject;
@@ -565,7 +572,7 @@ function renderDashboard(){
    <img class="avatar" src="${safe(win?.proofPhotoUrl||winMember?.photoUrl||FALLBACK_AVATAR)}" onclick="openLightbox(this.src)">
    <div>
     <small style="color:#ffd45c;font-weight:bold">${safe(meta.label.toUpperCase())} WINNER</small>
-    <div style="font-size:16px;font-weight:bold">${win?safe(win.memberName)+" (Locked)":"Not Locked Yet"}</div>
+    <div style="font-size:16px;font-weight:bold">${win?safe(win.memberName)+" (Successful)":"Not Locked Yet"}</div>
    </div>
   </div>
   <button class="action" onclick="openWinnerEditor('${activeMonthKey}')">${win?"Update / Proof":"Lock Winner"}</button>
@@ -584,7 +591,7 @@ function renderDashboard(){
 
  const recent=[...mPayments].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).slice(0,5);
  $("recentActivity").innerHTML=recent.length
-  ?recent.map(p=>`<div class="activity">📢 <b>${safe(p.memberName||"Member")}</b> — ${safe(p.status||"Paid")} <small>${safe(meta.shortLabel)} · ${safe(p.date||"")} · ${safe(p.time||"")} · ${money(p.amount)}</small></div>`).join("")
+  ?recent.map(p=>`<div class="activity" style="cursor:pointer" onclick="viewPayment('${p.id}')">📢 <b>${safe(p.memberName||"Member")}</b> — ${safe(p.status||"Paid")} <small>${safe(meta.shortLabel)} · ${safe(p.date||"")} · ${safe(p.time||"")} · ${safe(p.method||"Cash")} · ${money(p.amount)}</small></div>`).join("")
   :`<div class="activity">No payments in ${safe(meta.shortLabel)} yet.</div>`;
 }
 
@@ -687,14 +694,15 @@ function renderPayments(){
  const list=getMonthPayments(activeMonthKey).filter(p=>(p.memberName||"").toLowerCase().includes(q));
  $("paymentList").innerHTML=list.map(p=>{
   const m=members.find(x=>x.id===p.memberId);
-  return `<div class="record">
+  return `<div class="record" style="cursor:pointer" onclick="viewPayment('${p.id}')">
    <div class="member-cell">
-    <img class="avatar" src="${safe(m?.photoUrl||FALLBACK_AVATAR)}" onclick="openLightbox(this.src)">
-    <div><h4>${safe(p.memberName||"Member")}</h4><small style="color:var(--muted)">${safe(meta.label)} · ${safe(p.date||"")} · ${safe(p.time||"")}</small></div>
+    <img class="avatar" src="${safe(m?.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)">
+    <div><h4>${safe(p.memberName||"Member")}</h4><small style="color:var(--muted)">${safe(meta.label)} · ${safe(p.date||"")} · ${safe(p.time||"")} · ${safe(p.method||"Cash")}</small></div>
    </div>
    <p style="margin-top:8px">Amount: <b>${money(p.amount)}</b> · Status: <span class="pill ${p.status==="Pending"?"warn":"ok"}">${safe(p.status||"Paid")}</span></p>
-   ${p.receiptUrl?`<div style="margin-top:8px"><img class="thumb" src="${safe(p.receiptUrl)}" onclick="openLightbox(this.src)"></div>`:""}
-   <div class="record-actions">
+   ${p.receiptUrl?`<div style="margin-top:8px"><img class="thumb" src="${safe(p.receiptUrl)}" onclick="event.stopPropagation();openLightbox(this.src)"></div>`:""}
+   <div class="record-actions" onclick="event.stopPropagation()">
+    <button class="edit" onclick="viewPayment('${p.id}')">Details</button>
     <button class="edit" onclick="openPaymentEditor('${p.id}')">Edit</button>
     <button class="del" onclick="removePayment('${p.id}')">Delete</button>
    </div>
@@ -702,16 +710,57 @@ function renderPayments(){
  }).join("")||`<div class="record">No payments in ${safe(meta.label)}.</div>`;
 }
 
+window.viewPayment=id=>{
+ const p=payments.find(x=>x.id===id);if(!p)return;
+ const m=members.find(x=>x.id===p.memberId);
+ openModal("Payment Receipt Details",`
+  <div style="text-align:center;margin-bottom:12px"><img class="avatar" style="width:70px;height:70px" src="${safe(m?.photoUrl||FALLBACK_AVATAR)}" onclick="openLightbox(this.src)"></div>
+  <div class="kv"><span>Member</span><b>${safe(p.memberName||"-")}</b></div>
+  <div class="kv"><span>Month</span><b>${safe(p.month||getMonthMeta(p.monthKey).label)}</b></div>
+  <div class="kv"><span>Amount</span><b>${money(p.amount)}</b></div>
+  <div class="kv"><span>Date</span><b>${safe(p.date||"-")}</b></div>
+  <div class="kv"><span>Time</span><b>${safe(p.time||"-")}</b></div>
+  <div class="kv"><span>Payment Method</span><b>${safe(p.method||"Cash")}</b></div>
+  <div class="kv"><span>Status</span><b>${safe(p.status||"Paid")}</b></div>
+  ${p.receiptUrl?`<div style="margin-top:12px;text-align:center"><img src="${safe(p.receiptUrl)}" style="max-width:100%;max-height:220px;border-radius:12px;border:1px solid var(--line)" onclick="openLightbox(this.src)"></div>`:""}
+  <div class="modal-actions">
+   <button class="action" onclick="closeModal();openPaymentEditor('${p.id}')">Edit</button>
+   <button class="del" style="padding:10px 14px;border-radius:10px;border:0" onclick="removePayment('${p.id}');closeModal()">Delete</button>
+  </div>
+ `);
+};
+
 window.openPaymentEditor=(id=null,presetMemberId="")=>{
  const meta=getMonthMeta(activeMonthKey);
  const nowTime=new Date().toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit"});
  const p=id?payments.find(x=>x.id===id):{memberId:presetMemberId,monthKey:activeMonthKey,amount:1500,status:"Paid",date:`${activeMonthKey}-05`,time:nowTime,method:"Cash"};
+
+ const paidMemberIds=new Set(
+  getMonthPayments(activeMonthKey)
+   .filter(x=>x.status!=="Pending"&&x.id!==id)
+   .map(x=>x.memberId)
+ );
+ const availableMembers=members.filter(m=>!paidMemberIds.has(m.id)||m.id===p.memberId);
+
+ if(!id&&!availableMembers.length){
+  alert(`All members have already paid for ${meta.label}.`);
+  return;
+ }
+
  openModal(id?`Edit Payment (${meta.shortLabel})`:`Add Payment (${meta.shortLabel})`,`
   <form id="paymentFormEl">
-   <div class="field"><label>Member (1 Committee / Month)</label>
-    <select name="memberId" required>${members.map(m=>`<option value="${m.id}" ${m.id===p.memberId?"selected":""}>${safe(m.name)}</option>`).join("")}</select>
+   <div class="field"><label>Member (${availableMembers.length} Unpaid Left)</label>
+    <select name="memberId" required>${availableMembers.map(m=>`<option value="${m.id}" ${m.id===p.memberId?"selected":""}>${safe(m.name)}</option>`).join("")}</select>
    </div>
    <div class="field"><label>Amount (Rs.)</label><input name="amount" type="number" value="${safe(p.amount??1500)}" required></div>
+   <div class="field"><label>Payment Method</label>
+    <select name="method">
+     <option ${p.method==="Cash"?"selected":""}>Cash</option>
+     <option ${p.method==="JazzCash"?"selected":""}>JazzCash</option>
+     <option ${p.method==="EasyPaisa"?"selected":""}>EasyPaisa</option>
+     <option ${p.method==="Bank Transfer"?"selected":""}>Bank Transfer</option>
+    </select>
+   </div>
    <div class="field"><label>Date (Must match ${activeMonthKey})</label><input name="date" type="date" value="${safe(p.date||`${activeMonthKey}-05`)}" required></div>
    <div class="field"><label>Time</label><input name="time" value="${safe(p.time||nowTime)}"></div>
    <div class="field"><label>Status</label><select name="status"><option ${p.status==="Paid"?"selected":""}>Paid</option><option ${p.status==="Pending"?"selected":""}>Pending</option></select></div>
@@ -728,7 +777,7 @@ window.openPaymentEditor=(id=null,presetMemberId="")=>{
    return;
   }
   const memberId=fd.get("memberId");
-  const duplicate=getMonthPayments(activeMonthKey).find(x=>x.memberId===memberId&&x.id!==id);
+  const duplicate=getMonthPayments(activeMonthKey).find(x=>x.memberId===memberId&&x.id!==id&&x.status!=="Pending");
   if(duplicate){
    const memberName=members.find(m=>m.id===memberId)?.name||"This member";
    alert(`Duplicate Blocked: ${memberName} already has a committee payment in ${meta.label}. Edit the existing entry instead.`);
@@ -740,8 +789,8 @@ window.openPaymentEditor=(id=null,presetMemberId="")=>{
   const data={
    monthKey:activeMonthKey,month:meta.label,
    memberId:member?.id||"",memberName:member?.name||"",
-   amount:Number(fd.get("amount")||1500),date:dateVal,
-   time:fd.get("time"),status:fd.get("status"),receiptUrl,
+   amount:Number(fd.get("amount")||1500),method:fd.get("method")||"Cash",
+   date:dateVal,time:fd.get("time"),status:fd.get("status"),receiptUrl,
    updatedAt:serverTimestamp()
   };
   try{
@@ -750,6 +799,26 @@ window.openPaymentEditor=(id=null,presetMemberId="")=>{
    closeModal();
   }catch(err){alert(err.message)}
  };
+};
+
+window.collectAllUnpaidForMonth=async()=>{
+ const meta=getMonthMeta(activeMonthKey);
+ const paidIds=new Set(getMonthPayments(activeMonthKey).filter(p=>p.status!=="Pending").map(p=>p.memberId));
+ const unpaid=members.filter(m=>!paidIds.has(m.id));
+ if(!unpaid.length){alert(`All members are already paid for ${meta.label}.`);return}
+ if(!confirm(`Collect Rs. 1,500 for ${unpaid.length} unpaid members in ${meta.label}?`))return;
+ const dateVal=`${activeMonthKey}-05`;
+ const timeVal=new Date().toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit"});
+ try{
+  for(const m of unpaid){
+   await addDoc(collection(db,"payments"),{
+    monthKey:activeMonthKey,month:meta.label,memberId:m.id,memberName:m.name,
+    amount:1500,method:"Bulk Cash",date:dateVal,time:timeVal,status:"Paid",receiptUrl:"",
+    createdAt:serverTimestamp(),updatedAt:serverTimestamp()
+   });
+  }
+  alert(`${unpaid.length} payments recorded for ${meta.label}.`);
+ }catch(err){alert(err.message)}
 };
 
 window.removePayment=async id=>{
@@ -766,18 +835,50 @@ function renderWinners(){
  $("winnerList").innerHTML=list.map(m=>{
   const w=getMonthWinner(m.key);
   const mem=w?members.find(x=>x.id===w.memberId):null;
-  return `<div class="record" style="cursor:pointer" onclick="openWinnerEditor('${m.key}')">
+  const paidCount=new Set(getMonthPayments(m.key).filter(p=>p.status!=="Pending").map(p=>p.memberId)).size;
+  const isComplete=members.length>0&&paidCount>=members.length;
+  return `<div class="record" style="cursor:pointer" onclick="viewWinner('${m.key}')">
    <div class="section-head" style="margin-bottom:6px">
     <div class="member-cell">
      <img class="avatar" src="${safe(w?.proofPhotoUrl||mem?.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)">
-     <div><h4>${safe(m.label)}</h4><small style="color:var(--muted)">${w?safe(w.memberName)+" • "+money(w.amount||28500):"Tap to select & lock winner"}</small></div>
+     <div>
+      <h4>${safe(m.label)}</h4>
+      <small style="color:var(--muted)">${w?safe(w.memberName)+" • Successful • "+money(w.amount||28500):"Tap to lock winner"}</small>
+     </div>
     </div>
-    <span class="pill ${w?"ok":"warn"}">${w?"Locked":"Open"}</span>
+    <span class="pill ${w?"ok":"warn"}">${w?"Successful":"Open"}</span>
    </div>
-   ${w?.proofPhotoUrl?`<img class="thumb" src="${safe(w.proofPhotoUrl)}" onclick="event.stopPropagation();openLightbox(this.src)">`:""}
+   <p style="font-size:12px;color:var(--muted)">Collection: <b>${paidCount}/${members.length||19}</b> ${isComplete?"(Complete)":"(Pending)"}</p>
+   ${w?.note?`<p style="margin-top:6px;font-size:12px">📝 <b>Note:</b> ${safe(w.note)}</p>`:""}
+   ${w?.proofPhotoUrl?`<div style="margin-top:8px"><img class="thumb" src="${safe(w.proofPhotoUrl)}" onclick="event.stopPropagation();openLightbox(this.src)"></div>`:""}
+   <div class="record-actions" onclick="event.stopPropagation()">
+    <button class="edit" onclick="viewWinner('${m.key}')">View</button>
+    <button class="edit" onclick="openWinnerEditor('${m.key}')">Edit</button>
+    ${w?`<button class="del" onclick="unlockWinner('${m.key}')">Delete</button>`:""}
+   </div>
   </div>`;
  }).join("");
 }
+
+window.viewWinner=monthKey=>{
+ const meta=getMonthMeta(monthKey);
+ const w=getMonthWinner(monthKey);
+ if(!w){openWinnerEditor(monthKey);return;}
+ const paidCount=new Set(getMonthPayments(monthKey).filter(p=>p.status!=="Pending").map(p=>p.memberId)).size;
+ const isComplete=members.length>0&&paidCount>=members.length;
+ openModal(`${meta.label} — Winner Details`,`
+  <div class="kv"><span>Winner</span><b>${safe(w.memberName)}</b></div>
+  <div class="kv"><span>Committee Status</span><b>${safe(w.status||"Successful")} (Received)</b></div>
+  <div class="kv"><span>Payout Amount</span><b>${money(w.amount||28500)}</b></div>
+  <div class="kv"><span>Collection Status</span><b>${paidCount} / ${members.length||19} ${isComplete?"Complete":"Pending"}</b></div>
+  <div class="kv"><span>Note / Message</span><b>${safe(w.note||"Excited & grateful for receiving the committee.")}</b></div>
+  ${w.proofPhotoUrl?`<div style="margin-top:12px;text-align:center"><img src="${safe(w.proofPhotoUrl)}" style="max-width:100%;max-height:220px;border-radius:12px;border:1px solid var(--line)" onclick="openLightbox(this.src)"></div>`:""}
+  <div class="modal-actions">
+   <button class="action" onclick="closeModal();openWinnerEditor('${monthKey}')">Edit Winner</button>
+   <button class="del" style="padding:10px 14px;border-radius:10px;border:0" onclick="unlockWinner('${monthKey}');closeModal()">Delete / Unlock</button>
+  </div>
+ `);
+};
 
 window.openWinnerEditor=(monthKey=activeMonthKey)=>{
  const meta=getMonthMeta(monthKey);
@@ -796,10 +897,11 @@ window.openWinnerEditor=(monthKey=activeMonthKey)=>{
     </select>
    </div>
    <div class="field"><label>Payout Amount (Rs.)</label><input name="amount" type="number" value="${safe(existing?.amount??28500)}" required></div>
+   <div class="field"><label>Winner Note / Excited Message</label><textarea name="note" rows="2" placeholder="Alhamdulillah committee mil gayi, bohot excited hain!">${safe(existing?.note||"")}</textarea></div>
    <div class="field"><label>Proof / Payout Photo</label><input name="proofFile" type="file" accept="image/*"></div>
    <div class="modal-actions">
     <button class="primary" type="submit">Save & Lock ${meta.shortLabel}</button>
-    ${existing?`<button class="del" style="padding:11px 14px;border-radius:10px;border:0" type="button" onclick="unlockWinner('${monthKey}')">Unlock</button>`:""}
+    ${existing?`<button class="del" style="padding:11px 14px;border-radius:10px;border:0" type="button" onclick="unlockWinner('${monthKey}');closeModal()">Delete</button>`:""}
    </div>
   </form>
  `);
@@ -814,10 +916,10 @@ window.openWinnerEditor=(monthKey=activeMonthKey)=>{
   const docId=`month_${monthKey}`;
   const payload={
    monthKey,month:meta.label,memberId,memberName:member?.name||"Winner",
-   amount:Number(fd.get("amount")||28500),proofPhotoUrl,status:"Locked",updatedAt:serverTimestamp()
+   amount:Number(fd.get("amount")||28500),note:String(fd.get("note")||"").trim(),
+   proofPhotoUrl,status:"Successful",updatedAt:serverTimestamp()
   };
   try{
-   const {setDoc}=await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
    await setDoc(doc(db,"winners",docId),payload,{merge:true});
    closeModal();
   }catch(err){alert(err.message)}
@@ -825,8 +927,8 @@ window.openWinnerEditor=(monthKey=activeMonthKey)=>{
 };
 
 window.unlockWinner=async monthKey=>{
- if(!confirm("Unlock winner for this month?"))return;
- try{await deleteDoc(doc(db,"winners",`month_${monthKey}`));closeModal()}
+ if(!confirm("Delete / unlock winner for this month?"))return;
+ try{await deleteDoc(doc(db,"winners",`month_${monthKey}`))}
  catch(err){alert(err.message)}
 };
 
@@ -876,7 +978,7 @@ window.shareMonthReport=()=>{
  const meta=getMonthMeta(activeMonthKey);
  const paid=getMonthPayments(activeMonthKey).filter(p=>p.status!=="Pending").reduce((s,p)=>s+Number(p.amount||0),0);
  const win=getMonthWinner(activeMonthKey);
- const txt=encodeURIComponent(`*HK Committee — ${meta.label}*\nReminder: Qist 5–6 tarikh tak jama karwayein.\nCollected: Rs. ${paid.toLocaleString("en-PK")} / Rs. 28,500\nWinner: ${win?win.memberName+" (Locked)":"Pending"}`);
+ const txt=encodeURIComponent(`*HK Committee — ${meta.label}*\nReminder: Qist 5–6 tarikh tak jama karwayein.\nCollected: Rs. ${paid.toLocaleString("en-PK")} / Rs. 28,500\nWinner: ${win?win.memberName+" (Successful)":"Pending"}`);
  window.open(`https://wa.me/?text=${txt}`,"_blank");
 };
 
