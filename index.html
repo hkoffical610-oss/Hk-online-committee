@@ -96,10 +96,6 @@ button{cursor:pointer}
 .brand-logo{height:48px;width:48px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:18px;font-weight:bold;flex-shrink:0;background:radial-gradient(circle,#163c73,#051226)}
 .brand h2{font-family:Georgia,serif;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand small{color:#ffd45c;font-size:11px;display:block}
-.status-group{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-.admin-badge{background:var(--gold-soft);border:1px solid var(--gold);color:#ffe082;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:bold}
-.net-badge{font-size:10px;font-weight:bold;padding:3px 8px;border-radius:999px;background:#e3f7ed;color:var(--green)}
-.net-badge.offline{background:#ffe5e8;color:var(--red)}
 
 .dots-menu{position:absolute;top:68px;right:14px;width:235px;background:#fff;border:2px solid var(--gold);border-radius:16px;box-shadow:0 18px 40px rgba(4,22,48,.32);z-index:60;overflow:hidden}
 .dots-menu button{width:100%;border:0;background:#fff;color:var(--navy);padding:12px 14px;text-align:left;font-size:13px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eef2f8}
@@ -323,10 +319,6 @@ tr.clickable:hover,tr.clickable:active{background:#f2f6ff}
   <div class="brand">
    <div class="brand-logo">HK</div>
    <div><h2>HK Committee</h2><small>19 Members • Rs. 28,500 Pool</small></div>
-  </div>
-  <div class="status-group">
-   <div class="admin-badge" id="roleBadge">Admin Mode</div>
-   <div id="netBadge" class="net-badge">Online Sync</div>
   </div>
   <button class="search-icon-btn" id="searchIconBtn" type="button" aria-label="Search" onclick="openSearchModal()">🔍</button>
   <button class="dots-btn" id="dotsBtn" aria-label="Menu" onclick="toggleDotsMenu(event)">⋮</button>
@@ -609,7 +601,6 @@ const loaderPromise=runCircularLoader100();
 
 function applyRoleUI(){
  const admin=isAdmin();
- $("roleBadge").textContent=admin?"Admin Mode":"Read-Only Member";
  $("welcomeRoleText").textContent=admin?"♛ Hamza Khan (Admin)":"👥 Member View (View & Messages Only)";
  document.querySelectorAll(".admin-only").forEach(el=>el.classList.toggle("hidden",!admin));
 }
@@ -665,15 +656,6 @@ updateClock();setInterval(updateClock,1000);
 window.toggleDotsMenu=e=>{e.stopPropagation();$("dotsMenu").classList.toggle("hidden")};
 window.closeDotsMenu=()=>$("dotsMenu").classList.add("hidden");
 document.addEventListener("click",()=>closeDotsMenu());
-
-function syncNetworkBadge(){
- const el=$("netBadge");if(!el)return;
- if(navigator.onLine){el.textContent="Online Sync";el.classList.remove("offline")}
- else{el.textContent="Offline";el.classList.add("offline")}
-}
-window.addEventListener("online",syncNetworkBadge);
-window.addEventListener("offline",syncNetworkBadge);
-syncNetworkBadge();
 
 window.openLightbox=src=>{if(!src)return;$("lightboxImg").src=src;$("lightbox").classList.remove("hidden")};
 function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modalBackdrop").classList.remove("hidden")}
@@ -1224,14 +1206,18 @@ window.unlockWinner=async monthKey=>{if(!isAdmin()||!confirm("Delete / unlock wi
 
 window.printMonthWinnerPdf=monthKey=>{
  const meta=getMonthMeta(monthKey),w=getMonthWinner(monthKey),mPayments=getMonthPayments(monthKey);
+ const winMember=w?members.find(m=>m.id===w.memberId):null;
+ const winnerPhoto=w?.proofPhotoUrl||winMember?.photoUrl||FALLBACK_AVATAR;
  const paidList=mPayments.filter(p=>p.status!=="Pending");
  const gAmt=Number(w?.giftAmount||0);
  const wit=[w?.witness1,w?.witness2,w?.witness3].filter(Boolean).join(" | ");
  const rowsHtml=members.map((m,i)=>{
   const pay=paidList.find(p=>p.memberId===m.id);
-  return `<tr><td>${i+1}</td><td><b>${safe(m.name)}</b></td><td>${pay?money(pay.amount):"Rs. 0"}</td><td>${pay?"Paid":"Pending"}</td><td>${pay?`${safe(pay.date||"-")} ${safe(pay.time||"")}`:"-"}</td></tr>`;
+  const avatar=m.photoUrl||FALLBACK_AVATAR;
+  return `<tr><td>${i+1}</td><td><img src="${safe(avatar)}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px"><b>${safe(m.name)}</b></td><td>${pay?money(pay.amount):"Rs. 0"}</td><td>${pay?"Paid":"Pending"}</td><td>${pay?`${safe(pay.date||"-")} ${safe(pay.time||"")}`:"-"}</td></tr>`;
  }).join("");
- const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${safe(meta.label)} Sheet</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#102448}.box{border:2px solid #f5bd36;background:#fffdf5;padding:12px;border-radius:10px;margin-bottom:12px;font-size:12px;line-height:1.6}table{width:100%;border-collapse:collapse}th,td{border:1px solid #dce4f1;padding:6px 8px;font-size:11px;text-align:left}th{background:#061b3d;color:#fff}@media print{.actions{display:none}}</style></head><body><div class="actions"><button onclick="window.print()">Print / Save PDF</button> <button onclick="window.close()">Close</button></div><h2>HK Committee — ${safe(meta.label)} Sheet</h2><div class="box"><b>Winner:</b> ${safe(w?.memberName||"Pending")} | <b>Payout:</b> ${money(w?.amount||28500)} | <b>Gift:</b> ${money(gAmt)} | <b>Agreed:</b> ${w?.agreed===false?"No":"Yes"}<br><b>Reason:</b> ${safe(w?.takeReason||"-")} | <b>Date/Time:</b> ${safe(w?.date||"-")} ${safe(w?.time||"")} | <b>With:</b> ${safe(w?.withPerson||"-")}<br><b>Witnesses:</b> ${safe(wit||"-")}</div><table><thead><tr><th>#</th><th>Member</th><th>Amount</th><th>Status</th><th>Date/Time</th></tr></thead><tbody>${rowsHtml}</tbody></table></body></html>`;
+ const proofBlock=w?.proofPhotoUrl?`<div style="margin-top:10px"><b>Proof Photo:</b><br><img src="${safe(w.proofPhotoUrl)}" style="max-width:260px;max-height:190px;border-radius:8px;border:1px solid #dce4f1;margin-top:4px"></div>`:"";
+ const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${safe(meta.label)} Sheet</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#102448}.box{display:flex;gap:14px;align-items:flex-start;border:2px solid #f5bd36;background:#fffdf5;padding:12px;border-radius:10px;margin-bottom:12px;font-size:12px;line-height:1.6}.win-pic{width:84px;height:84px;border-radius:12px;object-fit:cover;border:2px solid #061b3d;flex-shrink:0}table{width:100%;border-collapse:collapse}th,td{border:1px solid #dce4f1;padding:6px 8px;font-size:11px;text-align:left}th{background:#061b3d;color:#fff}@media print{.actions{display:none}}</style></head><body><div class="actions"><button onclick="window.print()">Print / Save PDF</button> <button onclick="window.close()">Close</button></div><h2>HK Committee — ${safe(meta.label)} Sheet</h2><div class="box"><img class="win-pic" src="${safe(winnerPhoto)}" alt="Winner Photo"><div><b>Winner:</b> ${safe(w?.memberName||"Pending")} | <b>Payout:</b> ${money(w?.amount||28500)} | <b>Gift:</b> ${money(gAmt)} | <b>Agreed:</b> ${w?.agreed===false?"No":"Yes"}<br><b>Reason:</b> ${safe(w?.takeReason||"-")} | <b>Date/Time:</b> ${safe(w?.date||"-")} ${safe(w?.time||"")} | <b>With:</b> ${safe(w?.withPerson||"-")}<br><b>Witnesses:</b> ${safe(wit||"-")}${proofBlock}</div></div><table><thead><tr><th>#</th><th>Member</th><th>Amount</th><th>Status</th><th>Date/Time</th></tr></thead><tbody>${rowsHtml}</tbody></table></body></html>`;
  const winTab=window.open("","_blank");if(!winTab){alert("Allow popups to print PDF.");return}
  winTab.document.open();winTab.document.write(html);winTab.document.close();
 };
