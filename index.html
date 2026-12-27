@@ -18,15 +18,15 @@ button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 
-/* Splash Flow */
+/* Slow Guided Splash Flow */
 #splashScreen{
  position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;
  align-items:center;justify-content:center;
  background:radial-gradient(circle at 50% 25%,#261d06,#041229 74%);
  color:#fff;padding:24px;text-align:center;
- transition:opacity .75s ease,transform .75s ease;
+ transition:opacity .8s ease,transform .8s ease;
 }
-#splashScreen.fade-out{opacity:0;transform:translateY(-14px) scale(1.03);pointer-events:none}
+#splashScreen.fade-out{opacity:0;transform:translateY(-16px) scale(1.03);pointer-events:none}
 
 .hk-crest{
  width:128px;height:128px;border-radius:50%;position:relative;
@@ -34,28 +34,25 @@ button{cursor:pointer}
  border:4px solid var(--gold);
  box-shadow:0 0 28px rgba(245,189,54,.55),inset 0 0 18px rgba(245,189,54,.28);
  display:grid;place-items:center;
- opacity:0;transform:translateY(18px) scale(.92);
- transition:opacity .95s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1),box-shadow .9s ease;
+ opacity:0;transform:translateY(20px) scale(.9);
+ transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1),box-shadow 1s ease;
 }
 .hk-crest.stage-logo{opacity:1;transform:translateY(0) scale(1)}
-.hk-crest.stage-style{opacity:1;transform:translateY(-4px) scale(1.04);box-shadow:0 0 42px rgba(245,189,54,.82),inset 0 0 24px rgba(245,189,54,.42)}
+.hk-crest.stage-style{opacity:1;transform:translateY(-4px) scale(1.05);box-shadow:0 0 44px rgba(245,189,54,.85),inset 0 0 26px rgba(245,189,54,.45)}
 .hk-crest.stage-advance{opacity:1;transform:translateY(-14px) scale(.98)}
 .hk-crest svg.crown{position:absolute;top:-26px;width:72px;height:40px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
 .hk-crest .hk-txt{font-family:Georgia,serif;font-size:42px;font-weight:900;background:linear-gradient(180deg,#fff2b2,#f5bd36 55%,#b87d0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
 .hk-crest .hk-sub{position:absolute;bottom:14px;font-size:10px;font-weight:800;letter-spacing:.6px;color:var(--gold-bright);background:#051022;padding:2px 8px;border-radius:999px;border:1px solid rgba(245,189,54,.5)}
 
-.splash-step{
- opacity:0;transform:translateY(10px);
- transition:opacity .65s ease,transform .65s ease;
-}
+.splash-step{opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}
 .splash-step.visible{opacity:1;transform:translateY(0)}
 #splashScreen h1{margin-top:28px;font-family:Georgia,serif;font-size:25px;color:var(--gold-bright);letter-spacing:.5px}
 .loader-bar{width:220px;height:6px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden;margin:14px auto 0}
-.loader-fill{height:100%;width:0%;background:linear-gradient(90deg,#d69a1a,#fff0a8,#f5bd36);border-radius:999px;transition:width 1.4s ease-in-out}
+.loader-fill{height:100%;width:0%;background:linear-gradient(90deg,#d69a1a,#fff0a8,#f5bd36);border-radius:999px;transition:width 1.5s ease-in-out}
 #splashScreen p{margin-top:10px;color:#ffd86b;font-size:13px}
 
 /* Welcome */
-#welcomeScreen{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 50% 18%,#3a2804,#070709 70%);color:#fff;text-align:center;opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+#welcomeScreen{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 50% 18%,#3a2804,#070709 70%);color:#fff;text-align:center;opacity:0;transform:translateY(16px);transition:opacity .75s ease,transform .75s ease}
 #welcomeScreen.ready{opacity:1;transform:translateY(0)}
 .welcome-card{width:100%;max-width:410px;padding:26px 20px;border-radius:26px;background:linear-gradient(180deg,rgba(16,18,26,.92),rgba(6,8,14,.96));border:2px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.65)}
 .welcome-card h2{font-family:Georgia,serif;font-size:30px;color:var(--gold-bright);letter-spacing:1.2px;margin-top:18px}
@@ -168,7 +165,6 @@ tr.clickable:hover{background:#f9fbff}
 .record-actions button,.record-actions a{padding:7px 11px;border:0;border-radius:8px;font-size:12px;font-weight:bold;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
 .edit{background:#e6efff;color:#123e79}
 .del{background:#ffe9eb;color:#b51d32}
-.wa{background:#e3f7ed;color:#067a43}
 
 .winner-banner{background:linear-gradient(120deg,#061a38,#0d3d78);color:#fff;border:2px solid var(--gold);border-radius:18px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 
@@ -214,7 +210,7 @@ tr.clickable:hover{background:#f9fbff}
  </svg>
 </template>
 
-<!-- Stage 1-3: Slow Guided Splash -->
+<!-- Slow Guided Splash -->
 <div id="splashScreen">
  <div class="hk-crest" id="splashCrest">
   <span class="hk-txt">HK</span>
@@ -223,11 +219,11 @@ tr.clickable:hover{background:#f9fbff}
  <h1 class="splash-step" id="splashTitle">HK Committee</h1>
  <div class="splash-step" id="splashLoaderWrap">
   <div class="loader-bar"><div class="loader-fill" id="splashLoaderFill"></div></div>
-  <p id="splashStatus">Initializing brand crest...</p>
+  <p id="splashStatus">Initializing royal crest...</p>
  </div>
 </div>
 
-<!-- Stage 4: Welcome -->
+<!-- Welcome -->
 <section id="welcomeScreen" class="hidden">
  <div class="welcome-card">
   <div class="hk-crest stage-logo" id="welcomeCrest" style="margin:0 auto">
@@ -242,7 +238,7 @@ tr.clickable:hover{background:#f9fbff}
  </div>
 </section>
 
-<!-- Stage 5: Dual Access Login -->
+<!-- Login -->
 <section id="loginScreen" class="hidden">
  <div class="login-card">
   <div class="hk-crest stage-logo" id="loginCrest" style="margin:0 auto;width:96px;height:96px">
@@ -387,7 +383,7 @@ tr.clickable:hover{background:#f9fbff}
    <div class="panel">
     <h3>Committee Information</h3>
     <div class="kv"><span>Committee Name</span><b>HK Committee</b></div>
-    <div class="kv"><span>Admin</span><b>Hamza Khan</b></div>
+    <div class="kv"><span>Owners</span><b>Hamza Khan &amp; Siraj Khan</b></div>
     <div class="kv"><span>Created / Started</span><b>01 February 2026</b></div>
     <div class="kv"><span>Completes / Ends</span><b>August 2027 (19 Months)</b></div>
     <div class="kv"><span>Payment Window</span><b>1st – 6th (Cutoff 20th)</b></div>
@@ -462,26 +458,26 @@ async function runSlowSplashFlow(){
 
  // 1. Logo enters slowly
  requestAnimationFrame(()=>crest.classList.add("stage-logo"));
- await wait(1150);
+ await wait(1200);
 
- // 2. Style settles with golden glow + title
+ // 2. Royal gold style settles
  crest.classList.remove("stage-logo");
  crest.classList.add("stage-style");
  title.classList.add("visible");
- status.textContent="Applying royal gold styling...";
- await wait(1100);
+ status.textContent="Styling royal navy & gold crest...";
+ await wait(1150);
 
- // 3. Advance crest & run loading bar to 100%
+ // 3. Crest advances & loading bar fills
  crest.classList.remove("stage-style");
  crest.classList.add("stage-advance");
  loaderWrap.classList.add("visible");
- status.textContent="Syncing 19-month committee records...";
+ status.textContent="Loading 19-month committee ledger...";
  requestAnimationFrame(()=>{fill.style.width="100%"});
- await wait(1550);
+ await wait(1600);
 
- // 4. Fade out splash smoothly
+ // 4. Smooth fade out
  $("splashScreen").classList.add("fade-out");
- await wait(750);
+ await wait(800);
  $("splashScreen").classList.add("hidden");
 }
 runSlowSplashFlow();
@@ -669,7 +665,7 @@ function startLiveSync(){
 }
 
 onAuthStateChanged(auth,async user=>{
- await wait(3950);
+ await wait(4050);
  if(!user){
   currentUser=null;
   if(sessionStorage.getItem("hk_member_code_ok")==="1")showApp("member");
@@ -722,11 +718,11 @@ function renderDashboard(){
    <img class="avatar" src="${safe(win?.proofPhotoUrl||winMember?.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)">
    <div>
     <small style="color:#ffd45c;font-weight:bold">${safe(meta.label.toUpperCase())} WINNER</small>
-    <div style="font-size:16px;font-weight:bold">${win?safe(win.memberName)+" (Successful)":"Not Locked Yet"}</div>
+    <div style="font-size:16px;font-weight:bold">${win?safe(win.memberName)+" ("+safe(win.status||"Successful")+")":"Not Locked Yet"}</div>
    </div>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
-   ${win?`<button class="secondary" onclick="viewWinner('${activeMonthKey}')">View</button>`:""}
+   ${win?`<button class="secondary" onclick="viewWinner('${activeMonthKey}')">View Details</button>`:""}
    ${isAdmin()?`<button class="action" onclick="openWinnerEditor('${activeMonthKey}')">${win?"Edit / Proof":"Lock Winner"}</button>`:""}
   </div>`;
 
@@ -741,7 +737,7 @@ function renderDashboard(){
 
  const recent=[...mPayments].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).slice(0,5);
  $("recentActivity").innerHTML=recent.length
-  ?recent.map(p=>`<div class="activity" style="cursor:pointer" onclick="viewPayment('${p.id}')"><div>📢 <b>${safe(p.memberName||"Member")}</b> — ${safe(p.status||"Paid")} <small>${safe(meta.shortLabel)} · ${safe(p.date||"")} · ${safe(p.time||"")} · ${safe(p.method||"Cash")} · ${money(p.amount)}</small></div><button class="edit" style="border:0;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:bold" onclick="event.stopPropagation();viewPayment('${p.id}')">View</button></div>`).join("")
+  ?recent.map(p=>`<div class="activity" style="cursor:pointer" onclick="viewPayment('${p.id}')"><div>📢 <b>${safe(p.memberName||"Member")}</b> — ${safe(p.status||"Paid")} <small>${safe(meta.shortLabel)} · ${safe(p.date||"")} · ${safe(p.time||"")} · ${safe(p.method||"Cash")} · ${money(p.amount)} · By: ${safe(p.collectedBy||"Admin")}</small></div><button class="edit" style="border:0;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:bold" onclick="event.stopPropagation();viewPayment('${p.id}')">View</button></div>`).join("")
   :`<div class="activity"><div>No payments in ${safe(meta.shortLabel)} yet.</div></div>`;
 }
 
@@ -782,7 +778,7 @@ window.removeMember=async id=>{if(!isAdmin()||!confirm("Delete this member?"))re
 function renderCalendar(){
  $("calendarList").innerHTML=MONTHS.map(m=>{
   const mp=getMonthPayments(m.key).filter(p=>p.status!=="Pending"),collected=mp.reduce((s,p)=>s+Number(p.amount||0),0),win=getMonthWinner(m.key),isSel=m.key===activeMonthKey;
-  return `<div class="record" style="cursor:pointer;${isSel?"border:2px solid var(--gold)":""}" onclick="selectMonth('${m.key}');showPage('dashboard')"><div class="section-head" style="margin-bottom:4px"><h4>Month ${String(m.index).padStart(2,"0")} — ${safe(m.label)}</h4><span class="pill ${win?"ok":"warn"}">${win?"Locked":"Open"}</span></div><p>Winner: <b>${safe(win?.memberName||"Pending")}</b> · Collected: <b>${money(collected)}</b> / Rs. 28,500</p><div class="record-actions" onclick="event.stopPropagation()"><button class="edit" onclick="printMonthWinnerPdf('${m.key}')">PDF / Print</button></div></div>`;
+  return `<div class="record" style="cursor:pointer;${isSel?"border:2px solid var(--gold)":""}" onclick="selectMonth('${m.key}');showPage('dashboard')"><div class="section-head" style="margin-bottom:4px"><h4>Month ${String(m.index).padStart(2,"0")} — ${safe(m.label)}</h4><span class="pill ${win?"ok":"warn"}">${win?"Locked":"Open"}</span></div><p>Winner: <b>${safe(win?.memberName||"Pending")}</b> · Collected: <b>${money(collected)}</b> / Rs. 28,500</p><div class="record-actions" onclick="event.stopPropagation()"><button class="edit" onclick="printMonthWinnerPdf('${m.key}')">PDF / Print Sheet</button></div></div>`;
  }).join("");
 }
 
@@ -791,23 +787,23 @@ function renderPayments(){
  const list=getMonthPayments(activeMonthKey).filter(p=>(p.memberName||"").toLowerCase().includes(q));
  $("paymentList").innerHTML=list.map(p=>{
   const m=members.find(x=>x.id===p.memberId);
-  return `<div class="record" style="cursor:pointer" onclick="viewPayment('${p.id}')"><div class="member-cell"><img class="avatar" src="${safe(m?.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)"><div><h4>${safe(p.memberName||"Member")}</h4><small style="color:var(--muted)">${safe(meta.label)} · ${safe(p.date||"")} · ${safe(p.time||"")} · ${safe(p.method||"Cash")}</small></div></div><p style="margin-top:8px">Amount: <b>${money(p.amount)}</b> · Status: <span class="pill ${p.status==="Pending"?"warn":"ok"}">${safe(p.status||"Paid")}</span></p>${p.receiptUrl?`<div style="margin-top:8px"><img class="thumb" src="${safe(p.receiptUrl)}" onclick="event.stopPropagation();openLightbox(this.src)"></div>`:""}<div class="record-actions" onclick="event.stopPropagation()"><button class="edit" onclick="viewPayment('${p.id}')">View</button>${isAdmin()?`<button class="edit" onclick="openPaymentEditor('${p.id}')">Edit</button><button class="del" onclick="removePayment('${p.id}')">Delete</button>`:""}</div></div>`;
+  return `<div class="record" style="cursor:pointer" onclick="viewPayment('${p.id}')"><div class="member-cell"><img class="avatar" src="${safe(m?.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)"><div><h4>${safe(p.memberName||"Member")}</h4><small style="color:var(--muted)">${safe(meta.label)} · ${safe(p.date||"")} · ${safe(p.time||"")} · ${safe(p.method||"Cash")} · By: ${safe(p.collectedBy||"Admin")}</small></div></div><p style="margin-top:8px">Amount: <b>${money(p.amount)}</b> · Status: <span class="pill ${p.status==="Pending"?"warn":"ok"}">${safe(p.status||"Paid")}</span>${p.receivedBy?` · Received by: <b>${safe(p.receivedBy)}</b>`:""}</p>${p.note?`<p style="font-size:12px;color:var(--muted);margin-top:4px">Note: ${safe(p.note)}</p>`:""}${p.receiptUrl?`<div style="margin-top:8px"><img class="thumb" src="${safe(p.receiptUrl)}" onclick="event.stopPropagation();openLightbox(this.src)"></div>`:""}<div class="record-actions" onclick="event.stopPropagation()"><button class="edit" onclick="viewPayment('${p.id}')">View</button>${isAdmin()?`<button class="edit" onclick="openPaymentEditor('${p.id}')">Edit</button><button class="del" onclick="removePayment('${p.id}')">Delete</button>`:""}</div></div>`;
  }).join("")||`<div class="record">No payments in ${safe(meta.label)}.</div>`;
 }
 
 window.viewPayment=id=>{
  const p=payments.find(x=>x.id===id);if(!p)return;const m=members.find(x=>x.id===p.memberId);
- openModal("Payment Receipt View",`<div style="text-align:center;margin-bottom:12px"><img class="avatar" style="width:72px;height:72px" src="${safe(m?.photoUrl||FALLBACK_AVATAR)}" onclick="openLightbox(this.src)"></div><div class="kv"><span>Member</span><b>${safe(p.memberName||"-")}</b></div><div class="kv"><span>Month</span><b>${safe(p.month||getMonthMeta(p.monthKey).label)}</b></div><div class="kv"><span>Amount</span><b>${money(p.amount)}</b></div><div class="kv"><span>Date</span><b>${safe(p.date||"-")}</b></div><div class="kv"><span>Time</span><b>${safe(p.time||"-")}</b></div><div class="kv"><span>Method</span><b>${safe(p.method||"Cash")}</b></div><div class="kv"><span>Status</span><b>${safe(p.status||"Paid")}</b></div>${p.receiptUrl?`<div style="margin-top:12px;text-align:center"><img src="${safe(p.receiptUrl)}" style="max-width:100%;max-height:220px;border-radius:12px;border:1px solid var(--line)" onclick="openLightbox(this.src)"></div>`:""}${isAdmin()?`<div class="modal-actions"><button class="action" onclick="closeModal();openPaymentEditor('${p.id}')">Edit</button><button class="del" style="padding:10px 14px;border-radius:10px;border:0" onclick="removePayment('${p.id}');closeModal()">Delete</button></div>`:""}`);
+ openModal("Payment Receipt Details",`<div style="text-align:center;margin-bottom:12px"><img class="avatar" style="width:72px;height:72px" src="${safe(m?.photoUrl||FALLBACK_AVATAR)}" onclick="openLightbox(this.src)"></div><div class="kv"><span>Member</span><b>${safe(p.memberName||"-")}</b></div><div class="kv"><span>Month</span><b>${safe(p.month||getMonthMeta(p.monthKey).label)}</b></div><div class="kv"><span>Amount</span><b>${money(p.amount)}</b></div><div class="kv"><span>Date &amp; Time</span><b>${safe(p.date||"-")} • ${safe(p.time||"-")}</b></div><div class="kv"><span>Method</span><b>${safe(p.method||"Cash")}</b></div><div class="kv"><span>Collected By</span><b>${safe(p.collectedBy||"Hamza Khan (Admin)")}</b></div><div class="kv"><span>Received By</span><b>${safe(p.receivedBy||"Committee Pool")}</b></div><div class="kv"><span>Witnesses</span><b>${safe(p.witness||"-")}</b></div><div class="kv"><span>Reference / Txn ID</span><b>${safe(p.refNo||"-")}</b></div><div class="kv"><span>Status</span><b>${safe(p.status||"Paid")}</b></div>${p.note?`<div class="kv"><span>Note</span><b>${safe(p.note)}</b></div>`:""}${p.receiptUrl?`<div style="margin-top:12px;text-align:center"><img src="${safe(p.receiptUrl)}" style="max-width:100%;max-height:220px;border-radius:12px;border:1px solid var(--line)" onclick="openLightbox(this.src)"></div>`:""}${isAdmin()?`<div class="modal-actions"><button class="action" onclick="closeModal();openPaymentEditor('${p.id}')">Edit</button><button class="del" style="padding:10px 14px;border-radius:10px;border:0" onclick="removePayment('${p.id}');closeModal()">Delete</button></div>`:""}`);
 };
 
 window.openPaymentEditor=(id=null,presetMemberId="")=>{
  if(!isAdmin())return;
  const meta=getMonthMeta(activeMonthKey),nowTime=new Date().toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit"});
- const p=id?payments.find(x=>x.id===id):{memberId:presetMemberId,monthKey:activeMonthKey,amount:1500,status:"Paid",date:`${activeMonthKey}-05`,time:nowTime,method:"Cash"};
+ const p=id?payments.find(x=>x.id===id):{memberId:presetMemberId,monthKey:activeMonthKey,amount:1500,status:"Paid",date:`${activeMonthKey}-05`,time:nowTime,method:"Cash",collectedBy:"Hamza Khan",receivedBy:"Committee Pool",witness:"",refNo:"",note:""};
  const paidMemberIds=new Set(getMonthPayments(activeMonthKey).filter(x=>x.status!=="Pending"&&x.id!==id).map(x=>x.memberId));
  const availableMembers=members.filter(m=>!paidMemberIds.has(m.id)||m.id===p.memberId);
  if(!id&&!availableMembers.length){alert(`All members have already paid for ${meta.label}.`);return}
- openModal(id?`Edit Payment (${meta.shortLabel})`:`Add Payment (${meta.shortLabel})`,`<form id="paymentFormEl"><div class="field"><label>Member</label><select name="memberId" required>${availableMembers.map(m=>`<option value="${m.id}" ${m.id===p.memberId?"selected":""}>${safe(m.name)}</option>`).join("")}</select></div><div class="field"><label>Amount (Rs.)</label><input name="amount" type="number" value="${safe(p.amount??1500)}" required></div><div class="field"><label>Method</label><select name="method"><option ${p.method==="Cash"?"selected":""}>Cash</option><option ${p.method==="JazzCash"?"selected":""}>JazzCash</option><option ${p.method==="EasyPaisa"?"selected":""}>EasyPaisa</option><option ${p.method==="Bank Transfer"?"selected":""}>Bank Transfer</option></select></div><div class="field"><label>Date</label><input name="date" type="date" value="${safe(p.date||`${activeMonthKey}-05`)}" required></div><div class="field"><label>Time</label><input name="time" value="${safe(p.time||nowTime)}"></div><div class="field"><label>Status</label><select name="status"><option ${p.status==="Paid"?"selected":""}>Paid</option><option ${p.status==="Pending"?"selected":""}>Pending</option></select></div><div class="field"><label>Receipt Photo</label><input name="receiptFile" type="file" accept="image/*"></div><div class="modal-actions"><button class="primary" type="submit">Save</button><button class="secondary" type="button" onclick="closeModal()">Cancel</button></div></form>`);
+ openModal(id?`Edit Payment (${meta.shortLabel})`:`Add Payment (${meta.shortLabel})`,`<form id="paymentFormEl"><div class="field"><label>Member</label><select name="memberId" required>${availableMembers.map(m=>`<option value="${m.id}" ${m.id===p.memberId?"selected":""}>${safe(m.name)}</option>`).join("")}</select></div><div class="field"><label>Amount (Rs.)</label><input name="amount" type="number" value="${safe(p.amount??1500)}" required></div><div class="field"><label>Payment Method</label><select name="method"><option ${p.method==="Cash"?"selected":""}>Cash</option><option ${p.method==="JazzCash"?"selected":""}>JazzCash</option><option ${p.method==="EasyPaisa"?"selected":""}>EasyPaisa</option><option ${p.method==="Bank Transfer"?"selected":""}>Bank Transfer</option></select></div><div class="field"><label>Date</label><input name="date" type="date" value="${safe(p.date||`${activeMonthKey}-05`)}" required></div><div class="field"><label>Time</label><input name="time" value="${safe(p.time||nowTime)}"></div><div class="field"><label>Collected By (Who Arranged)</label><input name="collectedBy" value="${safe(p.collectedBy||"Hamza Khan")}"></div><div class="field"><label>Received By</label><input name="receivedBy" value="${safe(p.receivedBy||"Committee Pool")}"></div><div class="field"><label>Witnesses (In Front Of)</label><input name="witness" value="${safe(p.witness||"")}"></div><div class="field"><label>Transaction / Receipt Ref</label><input name="refNo" value="${safe(p.refNo||"")}"></div><div class="field"><label>Status</label><select name="status"><option ${p.status==="Paid"?"selected":""}>Paid</option><option ${p.status==="Pending"?"selected":""}>Pending</option></select></div><div class="field"><label>Note</label><textarea name="note" rows="2">${safe(p.note||"")}</textarea></div><div class="field"><label>Receipt Photo</label><input name="receiptFile" type="file" accept="image/*"></div><div class="modal-actions"><button class="primary" type="submit">Save Payment</button><button class="secondary" type="button" onclick="closeModal()">Cancel</button></div></form>`);
  $("paymentFormEl").onsubmit=async e=>{
   e.preventDefault();const fd=new FormData(e.target),dateVal=String(fd.get("date")||"");
   if(!dateVal.startsWith(activeMonthKey)){alert(`Date must belong to ${activeMonthKey}.`);return}
@@ -816,7 +812,7 @@ window.openPaymentEditor=(id=null,presetMemberId="")=>{
   if(dup){alert("Duplicate payment blocked for this month.");return}
   const member=members.find(m=>m.id===memberId),file=fd.get("receiptFile");
   const receiptUrl=file&&file.size?await compressImage(file,800,0.72):(p.receiptUrl||"");
-  const data={monthKey:activeMonthKey,month:meta.label,memberId:member?.id||"",memberName:member?.name||"",amount:Number(fd.get("amount")||1500),method:fd.get("method")||"Cash",date:dateVal,time:fd.get("time"),status:fd.get("status"),receiptUrl,updatedAt:serverTimestamp()};
+  const data={monthKey:activeMonthKey,month:meta.label,memberId:member?.id||"",memberName:member?.name||"",amount:Number(fd.get("amount")||1500),method:fd.get("method")||"Cash",date:dateVal,time:fd.get("time"),collectedBy:fd.get("collectedBy").trim()||"Hamza Khan",receivedBy:fd.get("receivedBy").trim()||"Committee Pool",witness:fd.get("witness").trim(),refNo:fd.get("refNo").trim(),note:fd.get("note").trim(),status:fd.get("status"),receiptUrl,updatedAt:serverTimestamp()};
   try{if(id)await updateDoc(doc(db,"payments",id),data);else{data.createdAt=serverTimestamp();await addDoc(collection(db,"payments"),data)}closeModal()}catch(err){alert(err.message)}
  };
 };
@@ -827,7 +823,7 @@ window.collectAllUnpaidForMonth=async()=>{
  const unpaid=members.filter(m=>!paidIds.has(m.id));if(!unpaid.length){alert("All paid.");return}
  if(!confirm(`Collect Rs. 1,500 for ${unpaid.length} unpaid members in ${meta.label}?`))return;
  const timeVal=new Date().toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit"});
- for(const m of unpaid)await addDoc(collection(db,"payments"),{monthKey:activeMonthKey,month:meta.label,memberId:m.id,memberName:m.name,amount:1500,method:"Bulk Cash",date:`${activeMonthKey}-05`,time:timeVal,status:"Paid",receiptUrl:"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+ for(const m of unpaid)await addDoc(collection(db,"payments"),{monthKey:activeMonthKey,month:meta.label,memberId:m.id,memberName:m.name,amount:1500,method:"Bulk Cash",date:`${activeMonthKey}-05`,time:timeVal,collectedBy:"Hamza Khan",receivedBy:"Committee Pool",witness:"Admin",refNo:"BULK",note:"",status:"Paid",receiptUrl:"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
 };
 window.removePayment=async id=>{if(!isAdmin()||!confirm("Delete this payment?"))return;await deleteDoc(doc(db,"payments",id))};
 
@@ -836,35 +832,58 @@ function renderWinners(){
  $("winnerList").innerHTML=MONTHS.filter(m=>m.label.toLowerCase().includes(q)||(getMonthWinner(m.key)?.memberName||"").toLowerCase().includes(q)).map(m=>{
   const w=getMonthWinner(m.key),mem=w?members.find(x=>x.id===w.memberId):null;
   const paidCount=new Set(getMonthPayments(m.key).filter(p=>p.status!=="Pending").map(p=>p.memberId)).size;
-  return `<div class="record" style="cursor:pointer" onclick="viewWinner('${m.key}')"><div class="section-head" style="margin-bottom:6px"><div class="member-cell"><img class="avatar" src="${safe(w?.proofPhotoUrl||mem?.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)"><div><h4>${safe(m.label)}</h4><small style="color:var(--muted)">${w?safe(w.memberName)+" • "+money(w.amount||28500):"Open"}</small></div></div><span class="pill ${w?"ok":"warn"}">${w?"Successful":"Open"}</span></div><p style="font-size:12px;color:var(--muted)">Collection: <b>${paidCount}/${members.length||19}</b></p><div class="record-actions" onclick="event.stopPropagation()"><button class="edit" onclick="viewWinner('${m.key}')">View</button>${isAdmin()?`<button class="edit" onclick="openWinnerEditor('${m.key}')">Edit</button>`:""}<button class="edit" onclick="printMonthWinnerPdf('${m.key}')">PDF / Print</button>${isAdmin()&&w?`<button class="del" onclick="unlockWinner('${m.key}')">Delete</button>`:""}</div></div>`;
+  return `<div class="record" style="cursor:pointer" onclick="viewWinner('${m.key}')"><div class="section-head" style="margin-bottom:6px"><div class="member-cell"><img class="avatar" src="${safe(w?.proofPhotoUrl||mem?.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)"><div><h4>${safe(m.label)}</h4><small style="color:var(--muted)">${w?safe(w.memberName)+" • "+money(w.amount||28500)+" • "+(w.fullReceived===false?"Partial":"Full Paid"):"Open"}</small></div></div><span class="pill ${w?"ok":"warn"}">${w?"Successful":"Open"}</span></div><p style="font-size:12px;color:var(--muted)">Collection: <b>${paidCount}/${members.length||19}</b>${w?.arrangedBy?` · Arranged by: <b>${safe(w.arrangedBy)}</b>`:""}</p><div class="record-actions" onclick="event.stopPropagation()"><button class="edit" onclick="viewWinner('${m.key}')">View</button>${isAdmin()?`<button class="edit" onclick="openWinnerEditor('${m.key}')">Edit</button>`:""}<button class="edit" onclick="printMonthWinnerPdf('${m.key}')">PDF / Print Sheet</button>${isAdmin()&&w?`<button class="del" onclick="unlockWinner('${m.key}')">Delete</button>`:""}</div></div>`;
  }).join("");
 }
 
 window.viewWinner=monthKey=>{
  const meta=getMonthMeta(monthKey),w=getMonthWinner(monthKey);
  if(!w){if(isAdmin())openWinnerEditor(monthKey);return}
- openModal(`${meta.label} — Winner View`,`<div class="kv"><span>Winner</span><b>${safe(w.memberName)}</b></div><div class="kv"><span>Amount</span><b>${money(w.amount||28500)}</b></div><div class="kv"><span>Date</span><b>${safe(w.date||"-")}</b></div><div class="kv"><span>Witness</span><b>${safe(w.witness||"Admin")}</b></div>${w.note?`<div class="kv"><span>Note</span><b>${safe(w.note)}</b></div>`:""}${w.proofPhotoUrl?`<div style="margin-top:12px;text-align:center"><img src="${safe(w.proofPhotoUrl)}" style="max-width:100%;max-height:220px;border-radius:12px" onclick="openLightbox(this.src)"></div>`:""}<div class="modal-actions"><button class="secondary" onclick="printMonthWinnerPdf('${monthKey}')">PDF / Print</button>${isAdmin()?`<button class="action" onclick="closeModal();openWinnerEditor('${monthKey}')">Edit</button>`:""}</div>`);
+ openModal(`${meta.label} — Winner Handover Details`,`<div class="kv"><span>Winner</span><b>${safe(w.memberName)}</b></div><div class="kv"><span>Payout Amount</span><b>${money(w.amount||28500)}</b></div><div class="kv"><span>Full Amount Received?</span><b>${w.fullReceived===false?"No (Partial)":"Yes (Complete)"}</b></div><div class="kv"><span>Handover Method</span><b>${safe(w.method||"Cash")}</b></div><div class="kv"><span>Handover Date &amp; Time</span><b>${safe(w.date||"-")} • ${safe(w.time||"-")}</b></div><div class="kv"><span>Arranged / Handed By</span><b>${safe(w.arrangedBy||"Hamza Khan (Admin)")}</b></div><div class="kv"><span>In Front Of (Witnesses)</span><b>${safe(w.witness||"-")}</b></div><div class="kv"><span>Receipt / Ref</span><b>${safe(w.refNo||"-")}</b></div>${w.note?`<div class="kv"><span>Note</span><b>${safe(w.note)}</b></div>`:""}${w.proofPhotoUrl?`<div style="margin-top:12px;text-align:center"><img src="${safe(w.proofPhotoUrl)}" style="max-width:100%;max-height:220px;border-radius:12px" onclick="openLightbox(this.src)"></div>`:""}<div class="modal-actions"><button class="secondary" onclick="printMonthWinnerPdf('${monthKey}')">PDF / Print Sheet</button>${isAdmin()?`<button class="action" onclick="closeModal();openWinnerEditor('${monthKey}')">Edit</button>`:""}</div>`);
 };
 
 window.openWinnerEditor=(monthKey=activeMonthKey)=>{
  if(!isAdmin())return;
  const meta=getMonthMeta(monthKey),existing=getMonthWinner(monthKey),nowTime=new Date().toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit"});
- openModal(`Winner Lock • ${meta.shortLabel}`,`<form id="winnerFormEl"><div class="field"><label>Winner</label><select name="memberId" required>${members.map(m=>`<option value="${m.id}" ${existing?.memberId===m.id?"selected":""}>${safe(m.name)}</option>`).join("")}</select></div><div class="field"><label>Amount</label><input name="amount" type="number" value="${safe(existing?.amount??28500)}" required></div><div class="field"><label>Date</label><input name="date" type="date" value="${safe(existing?.date||`${monthKey}-06`)}" required></div><div class="field"><label>Time</label><input name="time" value="${safe(existing?.time||nowTime)}"></div><div class="field"><label>Witnesses</label><input name="witness" value="${safe(existing?.witness||"Hamza Khan (Admin)")}"></div><div class="field"><label>Note</label><textarea name="note" rows="2">${safe(existing?.note||"")}</textarea></div><div class="field"><label>Proof Photo</label><input name="proofFile" type="file" accept="image/*"></div><div class="modal-actions"><button class="primary" type="submit">Save &amp; Lock</button></div></form>`);
+ openModal(`Winner Lock &amp; Handover • ${meta.shortLabel}`,`<form id="winnerFormEl"><div class="field"><label>Winner</label><select name="memberId" required>${members.map(m=>`<option value="${m.id}" ${existing?.memberId===m.id?"selected":""}>${safe(m.name)}</option>`).join("")}</select></div><div class="field"><label>Payout Amount (Rs.)</label><input name="amount" type="number" value="${safe(existing?.amount??28500)}" required></div><div class="field"><label>Full Amount Received?</label><select name="fullReceived"><option value="yes" ${existing?.fullReceived!==false?"selected":""}>Yes (Complete)</option><option value="no" ${existing?.fullReceived===false?"selected":""}>No (Partial)</option></select></div><div class="field"><label>Handover Method</label><select name="method"><option ${existing?.method==="Cash"?"selected":""}>Cash</option><option ${existing?.method==="JazzCash"?"selected":""}>JazzCash</option><option ${existing?.method==="EasyPaisa"?"selected":""}>EasyPaisa</option><option ${existing?.method==="Bank Transfer"?"selected":""}>Bank Transfer</option></select></div><div class="field"><label>Handover Date</label><input name="date" type="date" value="${safe(existing?.date||`${monthKey}-06`)}" required></div><div class="field"><label>Handover Time</label><input name="time" value="${safe(existing?.time||nowTime)}"></div><div class="field"><label>Arranged / Handed By (Who Conducted)</label><input name="arrangedBy" value="${safe(existing?.arrangedBy||"Hamza Khan & Siraj Khan")}"></div><div class="field"><label>In Front Of (Witnesses)</label><input name="witness" value="${safe(existing?.witness||"Hamza Khan (Admin)")}"></div><div class="field"><label>Transaction / Ref No.</label><input name="refNo" value="${safe(existing?.refNo||"")}"></div><div class="field"><label>Note / Confirmation</label><textarea name="note" rows="2">${safe(existing?.note||"")}</textarea></div><div class="field"><label>Proof Photo</label><input name="proofFile" type="file" accept="image/*"></div><div class="modal-actions"><button class="primary" type="submit">Save &amp; Lock Winner</button></div></form>`);
  $("winnerFormEl").onsubmit=async e=>{
   e.preventDefault();const fd=new FormData(e.target),member=members.find(m=>m.id===fd.get("memberId")),file=fd.get("proofFile");
   const proofPhotoUrl=file&&file.size?await compressImage(file,800,0.72):(existing?.proofPhotoUrl||"");
-  await setDoc(doc(db,"winners",`month_${monthKey}`),{monthKey,month:meta.label,memberId:member?.id||"",memberName:member?.name||"Winner",amount:Number(fd.get("amount")||28500),date:fd.get("date"),time:fd.get("time"),witness:fd.get("witness"),note:fd.get("note"),proofPhotoUrl,status:"Successful",updatedAt:serverTimestamp()},{merge:true});
+  await setDoc(doc(db,"winners",`month_${monthKey}`),{monthKey,month:meta.label,memberId:member?.id||"",memberName:member?.name||"Winner",amount:Number(fd.get("amount")||28500),fullReceived:fd.get("fullReceived")!=="no",method:fd.get("method")||"Cash",date:fd.get("date"),time:fd.get("time"),arrangedBy:fd.get("arrangedBy").trim(),witness:fd.get("witness").trim(),refNo:fd.get("refNo").trim(),note:fd.get("note").trim(),proofPhotoUrl,status:"Successful",updatedAt:serverTimestamp()},{merge:true});
   closeModal();
  };
 };
 window.unlockWinner=async monthKey=>{if(!isAdmin()||!confirm("Delete / unlock winner?"))return;await deleteDoc(doc(db,"winners",`month_${monthKey}`))};
 
 window.printMonthWinnerPdf=monthKey=>{
- const meta=getMonthMeta(monthKey),w=getMonthWinner(monthKey),mPayments=getMonthPayments(monthKey).filter(p=>p.status!=="Pending");
- const paidIds=new Set(mPayments.map(p=>p.memberId)),paidTotal=mPayments.reduce((s,p)=>s+Number(p.amount||0),0);
- const winTab=window.open("","_blank");if(!winTab)return;
- winTab.document.write(`<!DOCTYPE html><html><head><title>${safe(meta.label)}</title></head><body style="font-family:Arial;padding:20px"><h1>HK Committee — ${safe(meta.label)}</h1><p>Winner: <b>${safe(w?.memberName||"Pending")}</b> | Collected: <b>${money(paidTotal)}</b> (${paidIds.size}/${members.length})</p><button onclick="window.print()">Print / Save PDF</button></body></html>`);
- winTab.document.close();
+ const meta=getMonthMeta(monthKey),w=getMonthWinner(monthKey),mPayments=getMonthPayments(monthKey);
+ const paidList=mPayments.filter(p=>p.status!=="Pending"),paidIds=new Set(paidList.map(p=>p.memberId));
+ const paidTotal=paidList.reduce((s,p)=>s+Number(p.amount||0),0),remainingTotal=Math.max(0,members.length*1500-paidTotal);
+
+ const rowsHtml=members.map((m,i)=>{
+  const pay=paidList.find(p=>p.memberId===m.id);
+  const status=pay?`Paid (${safe(pay.method||"Cash")})`:"Pending";
+  const dateTime=pay?`${safe(pay.date||"-")} • ${safe(pay.time||"-")}`:"Not Paid Yet";
+  const extra=pay?`By: ${safe(pay.collectedBy||"Admin")}${pay.refNo?` | Ref: ${safe(pay.refNo)}`:""}`:"-";
+  return `<tr><td>${safe(m.memberNumber||String(i+1).padStart(2,"0"))}</td><td><b>${safe(m.name)}</b></td><td>${pay?money(pay.amount):"Rs. 0"}</td><td><span class="${pay?"ok":"warn"}">${status}</span></td><td>${dateTime}</td><td>${extra}</td></tr>`;
+ }).join("");
+
+ const winHtml=w?`<div class="box"><div class="win-head"><div><div><b>Winner:</b> ${safe(w.memberName)} — <span class="ok">${safe(w.status||"Successful")}</span></div><div><b>Payout Received:</b> ${money(w.amount||28500)} | <b>Full Amount:</b> ${w.fullReceived===false?"No (Partial)":"Yes (Complete)"} | <b>Method:</b> ${safe(w.method||"Cash")}</div><div><b>Handed Over Date &amp; Time:</b> ${safe(w.date||"-")} • ${safe(w.time||"-")}</div><div><b>Arranged / Handed By:</b> ${safe(w.arrangedBy||"Hamza Khan & Siraj Khan")}</div><div><b>In Front Of (Witnesses):</b> ${safe(w.witness||"Admin & Members")}</div><div><b>Note:</b> ${safe(w.note||"Alhamdulillah committee received.")}</div></div>${w.proofPhotoUrl?`<img class="proof" src="${safe(w.proofPhotoUrl)}" alt="Proof">`:""}</div></div>`:`<div class="box"><b>Winner:</b> Not Locked Yet</div>`;
+
+ const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${safe(meta.label)} Complete Sheet</title>
+ <style>body{font-family:Arial,sans-serif;padding:20px;color:#102448}h1{color:#061b3d;margin-bottom:4px;font-size:21px}.sub{color:#687790;margin-bottom:12px;font-size:12px}.box{border:2px solid #f5bd36;background:#fffdf5;padding:12px;border-radius:10px;margin-bottom:12px;line-height:1.65;font-size:12px}.win-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.proof{width:92px;height:74px;object-fit:cover;border-radius:8px;border:1px solid #dce4f1}.ok{color:#079653;font-weight:bold}.warn{color:#946200;font-weight:bold}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border:1px solid #dce4f1;padding:6px 8px;font-size:11px;text-align:left}th{background:#061b3d;color:#fff}.summary{margin:8px 0;font-size:12px;font-weight:bold;background:#eef3fb;padding:8px 10px;border-radius:8px}.footer-box{margin-top:14px;border-top:2px solid #061b3d;padding-top:10px;font-size:12px;display:flex;justify-content:space-between}.actions{margin-bottom:12px;display:flex;gap:8px}button{background:#061b3d;color:#fff;border:0;padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer}@media print{.actions{display:none}}</style></head><body>
+ <div class="actions"><button onclick="window.print()">Print / Save PDF</button><button onclick="window.close()">Close</button></div>
+ <h1>HK Committee — ${safe(meta.label)} Complete Sheet</h1>
+ <div class="sub">Owners: Hamza Khan &amp; Siraj Khan | Monthly Pool: Rs. 28,500 | Printed: ${new Date().toLocaleString("en-PK")}</div>
+ ${winHtml}
+ <div class="summary">Paid Members: ${paidIds.size} / ${members.length} | Collected: ${money(paidTotal)} | Remaining: ${money(remainingTotal)}</div>
+ <table><thead><tr><th>No.</th><th>Member Name</th><th>Amount</th><th>Status &amp; Method</th><th>Date &amp; Time Paid</th><th>Details</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+ <div class="footer-box"><div><b>Final Status:</b> ${w?`${safe(w.memberName)} received ${money(w.amount||28500)} (${w.fullReceived===false?"Partial":"Full"})`:"Pending Handover"}</div><div><b>Admin Sign:</b> Hamza Khan</div></div>
+ </body></html>`;
+
+ const winTab=window.open("","_blank");
+ if(!winTab){alert("Popup blocked — allow popups to print / save PDF.");return}
+ winTab.document.open();winTab.document.write(html);winTab.document.close();
 };
 
 window.openMessagesModal=()=>{
