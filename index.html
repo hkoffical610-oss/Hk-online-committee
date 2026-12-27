@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HK Committee | Online Admin Portal</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#061b3d">
 <style>
 :root{
  --navy:#061b3d;--blue:#0b3972;--gold:#f5bd36;--gold-soft:rgba(245,189,54,.18);
@@ -1126,6 +1128,13 @@ function renderAll(){
 }
 
 window.logout=async()=>{stopListeners();await signOut(auth)};
+</script>
+<script>
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js").catch(()=>{});
+ });
+}
 </script>
 </body>
 </html>
