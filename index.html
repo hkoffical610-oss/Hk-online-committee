@@ -95,7 +95,7 @@ main{padding:0 14px}
 .quick span{font-size:22px}
 
 .panel,.record{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 3px 10px rgba(16,36,72,.05)}
-.activity{padding:10px 2px;border-top:1px solid #edf0f5;font-size:13px}
+.activity{padding:10px 2px;border-top:1px solid #edf0f5;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .activity:first-child{border-top:0}
 .activity small{display:block;color:var(--muted);margin-top:3px}
 
@@ -106,7 +106,7 @@ main{padding:0 14px}
 .search{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;margin:6px 0 12px;background:#fff}
 
 .table-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:540px}
+table{width:100%;border-collapse:collapse;min-width:580px}
 th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #eef2f8;font-size:13px;vertical-align:middle}
 th{background:#f5f8fe;color:var(--navy);font-weight:700}
 tr.clickable{cursor:pointer}
@@ -240,7 +240,7 @@ tr.clickable:hover{background:#f9fbff}
 
    <div class="panel">
     <div class="section-head"><h3>〰 Active Month Activity</h3><button class="action" onclick="showPage('payments')">View All →</button></div>
-    <div id="recentActivity"><div class="activity">No payments in selected month yet.</div></div>
+    <div id="recentActivity"><div class="activity"><div>No payments in selected month yet.</div></div></div>
    </div>
   </section>
 
@@ -255,7 +255,7 @@ tr.clickable:hover{background:#f9fbff}
    <input class="search" id="memberSearch" placeholder="Search member by name or phone..." oninput="renderMembers()">
    <div class="table-wrap">
     <table>
-     <thead><tr><th>No.</th><th>Member & Photo</th><th>Phone</th><th>Month Status</th></tr></thead>
+     <thead><tr><th>No.</th><th>Member & Photo</th><th>Winner Status</th><th>Month Status</th></tr></thead>
      <tbody id="memberTableBody"></tbody>
     </table>
    </div>
@@ -285,26 +285,31 @@ tr.clickable:hover{background:#f9fbff}
   </section>
 
   <section id="reports" class="page">
-   <div class="page-title"><h2>Monthly Report</h2><div style="display:flex;gap:8px"><button class="secondary" onclick="shareMonthReport()">WhatsApp</button><button class="action" onclick="window.print()">Print</button></div></div>
+   <div class="page-title"><h2>Monthly Report</h2><div style="display:flex;gap:8px"><button class="secondary" onclick="printMonthWinnerPdf(activeMonthKey)">PDF / Print</button><button class="action" onclick="shareMonthReport()">WhatsApp</button></div></div>
    <div class="panel">
     <h3 id="reportMonthHeading">Summary</h3>
-    <div class="activity">Total Members: <b id="rMembers">0</b></div>
-    <div class="activity">Month Contributions: <b id="rPaid">Rs. 0</b></div>
-    <div class="activity">Month Pending: <b id="rPending">Rs. 0</b></div>
-    <div class="activity">Total Locked Winners (19M): <b id="rWinners">0 / 19</b></div>
+    <div class="activity"><div>Total Members: <b id="rMembers">0</b></div></div>
+    <div class="activity"><div>Month Contributions: <b id="rPaid">Rs. 0</b></div></div>
+    <div class="activity"><div>Month Pending: <b id="rPending">Rs. 0</b></div></div>
+    <div class="activity"><div>Total Locked Winners (19M): <b id="rWinners">0 / 19</b></div></div>
    </div>
   </section>
 
   <section id="settings" class="page">
-   <div class="page-title"><h2>Settings</h2></div>
+   <div class="page-title"><h2>Settings & Committee Details</h2></div>
    <div class="panel">
     <h3>Committee Information</h3>
     <div class="kv"><span>Committee Name</span><b>HK Committee</b></div>
-    <div class="kv"><span>Cycle</span><b>Feb 2026 – Aug 2027 (19M)</b></div>
+    <div class="kv"><span>Admin</span><b>Hamza Khan</b></div>
+    <div class="kv"><span>Created / Started</span><b>01 February 2026</b></div>
+    <div class="kv"><span>Completes / Ends</span><b>August 2027 (19 Months)</b></div>
     <div class="kv"><span>Payment Window</span><b>1st – 6th (Cutoff 20th)</b></div>
     <div class="kv"><span>Monthly Installment</span><b>Rs. 1,500</b></div>
     <div class="kv"><span>Monthly Pool</span><b>Rs. 28,500</b></div>
-    <div class="kv"><span>Admin</span><b>Hamza Khan</b></div>
+    <div class="kv"><span>Winners Locked</span><b id="sWinners">0 / 19</b></div>
+    <div class="kv"><span>Winners Remaining</span><b id="sWinnersLeft">19</b></div>
+    <div class="kv"><span>Active Month Paid</span><b id="sPaidCount">0 / 19</b></div>
+    <div class="kv"><span>Active Month Remaining</span><b id="sRemainingAmt">Rs. 0</b></div>
    </div>
    <button class="primary" style="width:100%" onclick="logout()">Logout</button>
   </section>
@@ -568,14 +573,17 @@ function renderDashboard(){
  const winMember=win?members.find(m=>m.id===win.memberId):null;
 
  $("activeWinnerBanner").innerHTML=`
-  <div class="member-cell">
-   <img class="avatar" src="${safe(win?.proofPhotoUrl||winMember?.photoUrl||FALLBACK_AVATAR)}" onclick="openLightbox(this.src)">
+  <div class="member-cell" style="cursor:pointer" onclick="viewWinner('${activeMonthKey}')">
+   <img class="avatar" src="${safe(win?.proofPhotoUrl||winMember?.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)">
    <div>
     <small style="color:#ffd45c;font-weight:bold">${safe(meta.label.toUpperCase())} WINNER</small>
     <div style="font-size:16px;font-weight:bold">${win?safe(win.memberName)+" (Successful)":"Not Locked Yet"}</div>
    </div>
   </div>
-  <button class="action" onclick="openWinnerEditor('${activeMonthKey}')">${win?"Update / Proof":"Lock Winner"}</button>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+   ${win?`<button class="secondary" onclick="viewWinner('${activeMonthKey}')">View</button>`:""}
+   <button class="action" onclick="openWinnerEditor('${activeMonthKey}')">${win?"Edit / Proof":"Lock Winner"}</button>
+  </div>
  `;
 
  $("totalMembers").textContent=total;
@@ -589,25 +597,28 @@ function renderDashboard(){
  $("winnerCounter").textContent=`${winners.length} / 19 Won`;
  $("donut").style.background=`conic-gradient(#f5bd36 0 ${percent}%,#dce5f5 ${percent}% 100%)`;
 
+ $("sWinners").textContent=`${winners.length} / 19`;
+ $("sWinnersLeft").textContent=Math.max(0,19-winners.length);
+ $("sPaidCount").textContent=`${paidIds.size} / ${total}`;
+ $("sRemainingAmt").textContent=money(remaining);
+
  const recent=[...mPayments].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).slice(0,5);
  $("recentActivity").innerHTML=recent.length
-  ?recent.map(p=>`<div class="activity" style="cursor:pointer" onclick="viewPayment('${p.id}')">📢 <b>${safe(p.memberName||"Member")}</b> — ${safe(p.status||"Paid")} <small>${safe(meta.shortLabel)} · ${safe(p.date||"")} · ${safe(p.time||"")} · ${safe(p.method||"Cash")} · ${money(p.amount)}</small></div>`).join("")
-  :`<div class="activity">No payments in ${safe(meta.shortLabel)} yet.</div>`;
+  ?recent.map(p=>`<div class="activity" style="cursor:pointer" onclick="viewPayment('${p.id}')"><div>📢 <b>${safe(p.memberName||"Member")}</b> — ${safe(p.status||"Paid")} <small>${safe(meta.shortLabel)} · ${safe(p.date||"")} · ${safe(p.time||"")} · ${safe(p.method||"Cash")} · ${money(p.amount)}</small></div><button class="edit" style="border:0;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:bold" onclick="event.stopPropagation();viewPayment('${p.id}')">View</button></div>`).join("")
+  :`<div class="activity"><div>No payments in ${safe(meta.shortLabel)} yet.</div></div>`;
 }
 
 function renderMembers(){
  const q=($("memberSearch")?.value||"").toLowerCase();
  const mPayments=getMonthPayments(activeMonthKey);
- const meta=getMonthMeta(activeMonthKey);
  const list=members.filter(m=>(m.name||"").toLowerCase().includes(q)||(m.phone||"").includes(q));
  $("memberTableBody").innerHTML=list.map((m,i)=>{
   const paid=mPayments.some(p=>p.memberId===m.id&&p.status!=="Pending");
-  const cleanPhone=String(m.phone||"").replace(/[^\d]/g,"");
-  const waMsg=encodeURIComponent(`Assalam-o-Alaikum ${m.name}, ap ne ${meta.label} ki committee qist (Rs. 1,500) 5–6 tarikh tak jama karwani hai.`);
+  const won=winners.find(w=>w.memberId===m.id);
   return `<tr class="clickable" onclick="viewMember('${m.id}')">
    <td>${safe(m.memberNumber||String(i+1).padStart(2,"0"))}</td>
    <td><div class="member-cell"><img class="avatar" src="${safe(m.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)"><b>${safe(m.name||"Unnamed")}</b></div></td>
-   <td>${cleanPhone?`<a class="wa" style="padding:4px 8px;border-radius:8px;text-decoration:none;font-size:11px;font-weight:bold" target="_blank" onclick="event.stopPropagation()" href="https://wa.me/${cleanPhone}?text=${waMsg}">WhatsApp</a>`:`<span style="color:var(--muted)">-</span>`}</td>
+   <td>${won?`<span class="pill ok">Won ${safe(getMonthMeta(won.monthKey).shortLabel)}</span>`:`<span class="pill warn">Pending</span>`}</td>
    <td><span class="pill ${paid?"ok":"warn"}">${paid?"Paid":"Pending"}</span></td>
   </tr>`;
  }).join("")||'<tr><td colspan="4">No members found.</td></tr>';
@@ -615,16 +626,16 @@ function renderMembers(){
 
 window.viewMember=id=>{
  const m=members.find(x=>x.id===id);if(!m)return;
- const wonMonths=winners.filter(w=>w.memberId===m.id).map(w=>getMonthMeta(w.monthKey).shortLabel);
+ const wonList=winners.filter(w=>w.memberId===m.id);
  openModal(`Member #${safe(m.memberNumber||"-")}`,`
   <div style="text-align:center;margin-bottom:12px"><img class="avatar" style="width:74px;height:74px" src="${safe(m.photoUrl||FALLBACK_AVATAR)}" onclick="openLightbox(this.src)"></div>
   <div class="kv"><span>Name</span><b>${safe(m.name)}</b></div>
   <div class="kv"><span>Relation</span><b>${safe(m.relationType||"Father")}: ${safe(m.fatherName||"-")}</b></div>
   <div class="kv"><span>Phone</span><b>${safe(m.phone||"-")}</b></div>
-  <div class="kv"><span>Won Months</span><b>${wonMonths.length?wonMonths.join(", "):"None Yet"}</b></div>
+  <div class="kv"><span>Committee Won</span><b>${wonList.length?wonList.map(w=>`${getMonthMeta(w.monthKey).shortLabel} (${money(w.amount||28500)})`).join(", "):"Not Won Yet"}</b></div>
   <div class="modal-actions">
    <button class="action" onclick="closeModal();openMemberEditor('${m.id}')">Edit Profile & Photo</button>
-   <button class="del" style="padding:10px 14px;border-radius:10px;border:0" onclick="removeMember('${m.id}')">Delete</button>
+   <button class="del" style="padding:10px 14px;border-radius:10px;border:0" onclick="removeMember('${m.id}');closeModal()">Delete</button>
   </div>
  `);
 };
@@ -668,7 +679,7 @@ window.openMemberEditor=(id=null)=>{
 
 window.removeMember=async id=>{
  if(!confirm("Delete this member?"))return;
- try{await deleteDoc(doc(db,"members",id));closeModal()}
+ try{await deleteDoc(doc(db,"members",id))}
  catch(err){alert(err.message)}
 };
 
@@ -684,6 +695,9 @@ function renderCalendar(){
     <span class="pill ${win?"ok":"warn"}">${win?"Locked":"Open"}</span>
    </div>
    <p>Winner: <b>${safe(win?.memberName||"Pending")}</b> · Collected: <b>${money(collected)}</b> / Rs. 28,500</p>
+   <div class="record-actions" onclick="event.stopPropagation()">
+    <button class="edit" onclick="printMonthWinnerPdf('${m.key}')">PDF / Print</button>
+   </div>
   </div>`;
  }).join("");
 }
@@ -702,7 +716,7 @@ function renderPayments(){
    <p style="margin-top:8px">Amount: <b>${money(p.amount)}</b> · Status: <span class="pill ${p.status==="Pending"?"warn":"ok"}">${safe(p.status||"Paid")}</span></p>
    ${p.receiptUrl?`<div style="margin-top:8px"><img class="thumb" src="${safe(p.receiptUrl)}" onclick="event.stopPropagation();openLightbox(this.src)"></div>`:""}
    <div class="record-actions" onclick="event.stopPropagation()">
-    <button class="edit" onclick="viewPayment('${p.id}')">Details</button>
+    <button class="edit" onclick="viewPayment('${p.id}')">View</button>
     <button class="edit" onclick="openPaymentEditor('${p.id}')">Edit</button>
     <button class="del" onclick="removePayment('${p.id}')">Delete</button>
    </div>
@@ -713,8 +727,8 @@ function renderPayments(){
 window.viewPayment=id=>{
  const p=payments.find(x=>x.id===id);if(!p)return;
  const m=members.find(x=>x.id===p.memberId);
- openModal("Payment Receipt Details",`
-  <div style="text-align:center;margin-bottom:12px"><img class="avatar" style="width:70px;height:70px" src="${safe(m?.photoUrl||FALLBACK_AVATAR)}" onclick="openLightbox(this.src)"></div>
+ openModal("Payment Receipt View",`
+  <div style="text-align:center;margin-bottom:12px"><img class="avatar" style="width:72px;height:72px" src="${safe(m?.photoUrl||FALLBACK_AVATAR)}" onclick="openLightbox(this.src)"></div>
   <div class="kv"><span>Member</span><b>${safe(p.memberName||"-")}</b></div>
   <div class="kv"><span>Month</span><b>${safe(p.month||getMonthMeta(p.monthKey).label)}</b></div>
   <div class="kv"><span>Amount</span><b>${money(p.amount)}</b></div>
@@ -843,17 +857,19 @@ function renderWinners(){
      <img class="avatar" src="${safe(w?.proofPhotoUrl||mem?.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)">
      <div>
       <h4>${safe(m.label)}</h4>
-      <small style="color:var(--muted)">${w?safe(w.memberName)+" • Successful • "+money(w.amount||28500):"Tap to lock winner"}</small>
+      <small style="color:var(--muted)">${w?safe(w.memberName)+" • "+safe(w.status||"Successful")+" • "+money(w.amount||28500):"Tap to lock winner"}</small>
      </div>
     </div>
     <span class="pill ${w?"ok":"warn"}">${w?"Successful":"Open"}</span>
    </div>
-   <p style="font-size:12px;color:var(--muted)">Collection: <b>${paidCount}/${members.length||19}</b> ${isComplete?"(Complete)":"(Pending)"}</p>
+   ${w?`<p style="font-size:12px;color:var(--muted)">Date: <b>${safe(w.date||"-")}</b> · Time: <b>${safe(w.time||"-")}</b> · Witness: <b>${safe(w.witness||"Admin")}</b></p>`:""}
+   <p style="font-size:12px;color:var(--muted);margin-top:3px">Collection: <b>${paidCount}/${members.length||19}</b> ${isComplete?"(Complete)":"(Pending)"}</p>
    ${w?.note?`<p style="margin-top:6px;font-size:12px">📝 <b>Note:</b> ${safe(w.note)}</p>`:""}
    ${w?.proofPhotoUrl?`<div style="margin-top:8px"><img class="thumb" src="${safe(w.proofPhotoUrl)}" onclick="event.stopPropagation();openLightbox(this.src)"></div>`:""}
    <div class="record-actions" onclick="event.stopPropagation()">
     <button class="edit" onclick="viewWinner('${m.key}')">View</button>
     <button class="edit" onclick="openWinnerEditor('${m.key}')">Edit</button>
+    <button class="edit" onclick="printMonthWinnerPdf('${m.key}')">PDF / Print</button>
     ${w?`<button class="del" onclick="unlockWinner('${m.key}')">Delete</button>`:""}
    </div>
   </div>`;
@@ -864,16 +880,23 @@ window.viewWinner=monthKey=>{
  const meta=getMonthMeta(monthKey);
  const w=getMonthWinner(monthKey);
  if(!w){openWinnerEditor(monthKey);return;}
+ const mem=members.find(x=>x.id===w.memberId);
  const paidCount=new Set(getMonthPayments(monthKey).filter(p=>p.status!=="Pending").map(p=>p.memberId)).size;
  const isComplete=members.length>0&&paidCount>=members.length;
- openModal(`${meta.label} — Winner Details`,`
+ openModal(`${meta.label} — Winner View`,`
+  <div style="text-align:center;margin-bottom:12px"><img class="avatar" style="width:74px;height:74px" src="${safe(w.proofPhotoUrl||mem?.photoUrl||FALLBACK_AVATAR)}" onclick="openLightbox(this.src)"></div>
   <div class="kv"><span>Winner</span><b>${safe(w.memberName)}</b></div>
-  <div class="kv"><span>Committee Status</span><b>${safe(w.status||"Successful")} (Received)</b></div>
+  <div class="kv"><span>Committee Status</span><b>${safe(w.status||"Successful")}</b></div>
+  <div class="kv"><span>Full Amount Received</span><b>${w.fullReceived===false?"Partial":"Yes — Full Pool"}</b></div>
   <div class="kv"><span>Payout Amount</span><b>${money(w.amount||28500)}</b></div>
+  <div class="kv"><span>Date</span><b>${safe(w.date||"-")}</b></div>
+  <div class="kv"><span>Time</span><b>${safe(w.time||"-")}</b></div>
+  <div class="kv"><span>Handed Over In Front Of</span><b>${safe(w.witness||"Admin & Members")}</b></div>
   <div class="kv"><span>Collection Status</span><b>${paidCount} / ${members.length||19} ${isComplete?"Complete":"Pending"}</b></div>
-  <div class="kv"><span>Note / Message</span><b>${safe(w.note||"Excited & grateful for receiving the committee.")}</b></div>
+  <div class="kv"><span>Note / Excited Message</span><b>${safe(w.note||"Excited & grateful for receiving the committee.")}</b></div>
   ${w.proofPhotoUrl?`<div style="margin-top:12px;text-align:center"><img src="${safe(w.proofPhotoUrl)}" style="max-width:100%;max-height:220px;border-radius:12px;border:1px solid var(--line)" onclick="openLightbox(this.src)"></div>`:""}
   <div class="modal-actions">
+   <button class="secondary" onclick="printMonthWinnerPdf('${monthKey}')">PDF / Print</button>
    <button class="action" onclick="closeModal();openWinnerEditor('${monthKey}')">Edit Winner</button>
    <button class="del" style="padding:10px 14px;border-radius:10px;border:0" onclick="unlockWinner('${monthKey}');closeModal()">Delete / Unlock</button>
   </div>
@@ -883,6 +906,7 @@ window.viewWinner=monthKey=>{
 window.openWinnerEditor=(monthKey=activeMonthKey)=>{
  const meta=getMonthMeta(monthKey);
  const existing=getMonthWinner(monthKey);
+ const nowTime=new Date().toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit"});
  const wonMap=new Map();
  winners.forEach(w=>{if(w.monthKey!==monthKey&&w.memberId)wonMap.set(w.memberId,getMonthMeta(w.monthKey).shortLabel)});
 
@@ -897,6 +921,15 @@ window.openWinnerEditor=(monthKey=activeMonthKey)=>{
     </select>
    </div>
    <div class="field"><label>Payout Amount (Rs.)</label><input name="amount" type="number" value="${safe(existing?.amount??28500)}" required></div>
+   <div class="field"><label>Full Money Received?</label>
+    <select name="fullReceived">
+     <option value="true" ${existing?.fullReceived!==false?"selected":""}>Yes — Full Amount Received</option>
+     <option value="false" ${existing?.fullReceived===false?"selected":""}>Partial</option>
+    </select>
+   </div>
+   <div class="field"><label>Date</label><input name="date" type="date" value="${safe(existing?.date||`${monthKey}-06`)}" required></div>
+   <div class="field"><label>Time</label><input name="time" value="${safe(existing?.time||nowTime)}"></div>
+   <div class="field"><label>Handed Over In Front Of (Witnesses)</label><input name="witness" value="${safe(existing?.witness||"Hamza Khan (Admin)")}" placeholder="e.g. Hamza Khan, Sadiq Wife"></div>
    <div class="field"><label>Winner Note / Excited Message</label><textarea name="note" rows="2" placeholder="Alhamdulillah committee mil gayi, bohot excited hain!">${safe(existing?.note||"")}</textarea></div>
    <div class="field"><label>Proof / Payout Photo</label><input name="proofFile" type="file" accept="image/*"></div>
    <div class="modal-actions">
@@ -916,7 +949,12 @@ window.openWinnerEditor=(monthKey=activeMonthKey)=>{
   const docId=`month_${monthKey}`;
   const payload={
    monthKey,month:meta.label,memberId,memberName:member?.name||"Winner",
-   amount:Number(fd.get("amount")||28500),note:String(fd.get("note")||"").trim(),
+   amount:Number(fd.get("amount")||28500),
+   fullReceived:fd.get("fullReceived")==="true",
+   date:String(fd.get("date")||""),
+   time:String(fd.get("time")||"").trim(),
+   witness:String(fd.get("witness")||"").trim(),
+   note:String(fd.get("note")||"").trim(),
    proofPhotoUrl,status:"Successful",updatedAt:serverTimestamp()
   };
   try{
@@ -932,6 +970,86 @@ window.unlockWinner=async monthKey=>{
  catch(err){alert(err.message)}
 };
 
+window.printMonthWinnerPdf=monthKey=>{
+ const meta=getMonthMeta(monthKey);
+ const w=getMonthWinner(monthKey);
+ const mPayments=getMonthPayments(monthKey);
+ const paidList=mPayments.filter(p=>p.status!=="Pending");
+ const paidIds=new Set(paidList.map(p=>p.memberId));
+ const paidTotal=paidList.reduce((s,p)=>s+Number(p.amount||0),0);
+ const remainingTotal=Math.max(0,members.length*1500-paidTotal);
+
+ const rowsHtml=members.map((m,i)=>{
+  const pay=paidList.find(p=>p.memberId===m.id);
+  const status=pay?`Paid (${safe(pay.method||"Cash")})`:"Pending";
+  const dateTime=pay?`${safe(pay.date||"-")} • ${safe(pay.time||"-")}`:"Not Paid Yet";
+  return `<tr>
+   <td>${safe(m.memberNumber||String(i+1).padStart(2,"0"))}</td>
+   <td><b>${safe(m.name)}</b></td>
+   <td>${pay?money(pay.amount):"Rs. 0"}</td>
+   <td><span class="${pay?"ok":"warn"}">${status}</span></td>
+   <td>${dateTime}</td>
+  </tr>`;
+ }).join("");
+
+ const winHtml=w?`
+  <div class="box">
+   <div class="win-head">
+    <div>
+     <div><b>Winner:</b> ${safe(w.memberName)} — <span class="ok">${safe(w.status||"Successful")}</span></div>
+     <div><b>Payout Received:</b> ${money(w.amount||28500)} | <b>Full Amount:</b> ${w.fullReceived===false?"Partial":"Yes (Complete)"}</div>
+     <div><b>Handed Over Date & Time:</b> ${safe(w.date||"-")} • ${safe(w.time||"-")}</div>
+     <div><b>Handed Over In Front Of:</b> ${safe(w.witness||"Admin & Members")}</div>
+     <div><b>Note:</b> ${safe(w.note||"Alhamdulillah committee received.")}</div>
+    </div>
+    ${w.proofPhotoUrl?`<img class="proof" src="${safe(w.proofPhotoUrl)}" alt="Proof">`:""}
+   </div>
+  </div>
+ `:`<div class="box"><b>Winner:</b> Not Locked Yet</div>`;
+
+ const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${safe(meta.label)} Committee Print</title>
+ <style>
+  body{font-family:Arial,sans-serif;padding:22px;color:#102448}
+  h1{color:#061b3d;margin-bottom:4px;font-size:22px}
+  .sub{color:#687790;margin-bottom:14px;font-size:12px}
+  .box{border:2px solid #f5bd36;background:#fffdf5;padding:14px;border-radius:12px;margin-bottom:14px;line-height:1.75;font-size:13px}
+  .win-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+  .proof{width:96px;height:76px;object-fit:cover;border-radius:8px;border:1px solid #dce4f1}
+  .ok{color:#079653;font-weight:bold}
+  .warn{color:#946200;font-weight:bold}
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  th,td{border:1px solid #dce4f1;padding:8px 10px;font-size:12px;text-align:left}
+  th{background:#061b3d;color:#fff}
+  .summary{margin:10px 0 6px;font-size:13px;font-weight:bold;background:#eef3fb;padding:10px 12px;border-radius:8px}
+  .actions{margin-bottom:14px;display:flex;gap:8px}
+  button{background:#061b3d;color:#fff;border:0;padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
+  @media print{.actions{display:none}}
+ </style></head><body>
+  <div class="actions">
+   <button onclick="window.print()">Print / Save PDF</button>
+   <button onclick="window.close()">Close</button>
+  </div>
+  <h1>HK Committee — ${safe(meta.label)} Complete Sheet</h1>
+  <div class="sub">Admin: Hamza Khan | Monthly Pool: Rs. 28,500 | Printed: ${new Date().toLocaleString("en-PK")}</div>
+  ${winHtml}
+  <div class="summary">
+   Paid Members: ${paidIds.size} / ${members.length} | Collected: ${money(paidTotal)} | Remaining: ${money(remainingTotal)}
+  </div>
+  <table>
+   <thead>
+    <tr><th>No.</th><th>Member Name</th><th>Amount</th><th>Status & Method</th><th>Date & Time Paid</th></tr>
+   </thead>
+   <tbody>${rowsHtml}</tbody>
+  </table>
+ </body></html>`;
+
+ const winTab=window.open("","_blank");
+ if(!winTab){alert("Popup blocked — allow popups to print / save PDF.");return}
+ winTab.document.open();
+ winTab.document.write(html);
+ winTab.document.close();
+};
+
 window.openMessagesModal=()=>{
  const meta=getMonthMeta(activeMonthKey);
  const defaultNotice=`Ap ne ${meta.label} ki committee qist (Rs. 1,500) 5–6 tarikh tak jama karwani hai.`;
@@ -945,7 +1063,7 @@ window.openMessagesModal=()=>{
    </div>
   </form>
   <div style="margin-top:14px">
-   ${list.map(n=>`<div class="activity">📢 <b>${safe(n.text||"")}</b><small>${safe(n.month||"")} · ${safe(n.stamp||"")}</small></div>`).join("")||`<div class="activity">${safe(defaultNotice)}</div>`}
+   ${list.map(n=>`<div class="activity"><div>📢 <b>${safe(n.text||"")}</b><small>${safe(n.month||"")} · ${safe(n.stamp||"")}</small></div><button class="del" style="border:0;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:bold" onclick="removeNotice('${n.id}')">Delete</button></div>`).join("")||`<div class="activity"><div>${safe(defaultNotice)}</div></div>`}
   </div>
  `);
  $("waNoticeBtn").onclick=()=>{
@@ -963,14 +1081,20 @@ window.openMessagesModal=()=>{
  };
 };
 
+window.removeNotice=async id=>{
+ if(!confirm("Delete this notice?"))return;
+ try{await deleteDoc(doc(db,"notices",id));openMessagesModal()}
+ catch(err){alert(err.message)}
+};
+
 window.openNotificationsModal=()=>{
  const meta=getMonthMeta(activeMonthKey);
  const paidCount=new Set(getMonthPayments(activeMonthKey).filter(p=>p.status!=="Pending").map(p=>p.memberId)).size;
  const remainingCount=Math.max(0,members.length-paidCount);
  openModal("Notifications",`
-  <div class="activity">⏰ <b>Reminder:</b> Ap ne ${safe(meta.label)} ki committee qist <b>5–6 tarikh tak</b> jama karwani hai. <small>Due Window: 1st – 6th</small></div>
-  <div class="activity">✅ <b>Paid Status:</b> ${paidCount} / ${members.length} members paid. <small>${safe(meta.shortLabel)}</small></div>
-  <div class="activity">⏳ <b>Pending:</b> ${remainingCount} members remaining (${money(remainingCount*1500)}). <small>Cutoff: 20th</small></div>
+  <div class="activity"><div>⏰ <b>Reminder:</b> Ap ne ${safe(meta.label)} ki committee qist <b>5–6 tarikh tak</b> jama karwani hai. <small>Due Window: 1st – 6th</small></div></div>
+  <div class="activity"><div>✅ <b>Paid Status:</b> ${paidCount} / ${members.length} members paid. <small>${safe(meta.shortLabel)}</small></div></div>
+  <div class="activity"><div>⏳ <b>Pending:</b> ${remainingCount} members remaining (${money(remainingCount*1500)}). <small>Cutoff: 20th</small></div></div>
  `);
 };
 
