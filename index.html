@@ -18,14 +18,6 @@ button,input,select,textarea{font:inherit;touch-action:manipulation}
 button{cursor:pointer}
 .hidden{display:none!important}
 
-/* Slow smooth emoji rotation */
-@keyframes slowSpinEmoji{
- 0%{transform:rotate(0deg) scale(1)}
- 50%{transform:rotate(180deg) scale(1.06)}
- 100%{transform:rotate(360deg) scale(1)}
-}
-.slow-emoji{display:inline-block;animation:slowSpinEmoji 14s linear infinite;transform-origin:center}
-
 /* Keep screen upright even when device is tilted/landscape (no rotation) */
 .no-rotate-shell{width:100%;min-height:100dvh;display:flex;justify-content:center;background:var(--bg)}
 @media(orientation:landscape) and (max-width:1024px){
@@ -39,14 +31,14 @@ button{cursor:pointer}
  align-items:center;justify-content:center;
  background:radial-gradient(circle at 50% 25%,#261d06,#041229 74%);
  color:#fff;padding:24px;text-align:center;
- transition:opacity .75s ease,transform .75s ease;
+ transition:opacity .95s ease,transform .95s ease;
 }
-#splashScreen.fade-out{opacity:0;transform:scale(1.03);pointer-events:none}
+#splashScreen.fade-out{opacity:0;transform:scale(1.02);pointer-events:none}
 .ring-wrap{
  width:176px;height:176px;border-radius:50%;padding:8px;
  background:conic-gradient(var(--gold-bright) 0deg,#f5bd36 0deg,rgba(255,255,255,.14) 0deg);
  display:grid;place-items:center;box-shadow:0 0 42px rgba(245,189,54,.48);
- transition:background .08s linear;
+ transition:background .16s linear;
 }
 .ring-inner{
  width:100%;height:100%;border-radius:50%;
@@ -54,21 +46,21 @@ button{cursor:pointer}
  display:flex;flex-direction:column;align-items:center;justify-content:center;
  border:2px solid rgba(245,189,54,.45);position:relative;
 }
-.ring-crown{width:54px;height:28px;margin-bottom:2px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));animation:slowSpinEmoji 16s linear infinite}
+.ring-crown{width:54px;height:28px;margin-bottom:2px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
 .ring-hk{font-family:Georgia,serif;font-size:34px;font-weight:900;background:linear-gradient(180deg,#fff2b2,#f5bd36 55%,#b87d0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
 .ring-pct{margin-top:6px;font-size:14px;font-weight:800;color:var(--gold-bright);letter-spacing:.6px}
 #splashScreen h1{margin-top:22px;font-family:Georgia,serif;font-size:24px;color:var(--gold-bright)}
 #splashScreen p{margin-top:6px;color:#ffd86b;font-size:13px;min-height:18px}
 .splash-steps{display:flex;gap:8px;margin-top:16px;justify-content:center;flex-wrap:wrap}
-.splash-step{font-size:10px;padding:4px 9px;border-radius:999px;border:1px solid rgba(245,189,54,.35);color:#cbd5e1;transition:all .25s ease}
+.splash-step{font-size:10px;padding:4px 9px;border-radius:999px;border:1px solid rgba(245,189,54,.35);color:#cbd5e1;transition:all .35s ease}
 .splash-step.active{background:rgba(245,189,54,.2);color:#ffd86b;border-color:var(--gold)}
 
 /* Welcome */
-#welcomeScreen{width:100%;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 50% 18%,#3a2804,#070709 70%);color:#fff;text-align:center;opacity:0;transform:translateY(14px);transition:opacity .65s ease,transform .65s ease}
+#welcomeScreen{width:100%;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 50% 18%,#3a2804,#070709 70%);color:#fff;text-align:center;opacity:0;transform:translateY(14px);transition:opacity .85s ease,transform .85s ease}
 #welcomeScreen.ready{opacity:1;transform:translateY(0)}
 .welcome-card{width:100%;max-width:410px;padding:26px 20px;border-radius:26px;background:linear-gradient(180deg,rgba(16,18,26,.92),rgba(6,8,14,.96));border:2px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.65)}
 .hk-crest{width:118px;height:118px;border-radius:50%;position:relative;margin:0 auto;background:radial-gradient(circle at 30% 25%,#253654,#061124 72%);border:4px solid var(--gold);box-shadow:0 0 28px rgba(245,189,54,.55);display:grid;place-items:center}
-.hk-crest svg.crown{position:absolute;top:-24px;width:68px;height:38px;animation:slowSpinEmoji 16s linear infinite}
+.hk-crest svg.crown{position:absolute;top:-24px;width:68px;height:38px}
 .hk-crest .hk-txt{font-family:Georgia,serif;font-size:38px;font-weight:900;background:linear-gradient(180deg,#fff2b2,#f5bd36 55%,#b87d0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
 .hk-crest .hk-sub{position:absolute;bottom:13px;font-size:10px;font-weight:800;letter-spacing:.6px;color:var(--gold-bright);background:#051022;padding:2px 8px;border-radius:999px;border:1px solid rgba(245,189,54,.5)}
 .welcome-card h2{font-family:Georgia,serif;font-size:30px;color:var(--gold-bright);letter-spacing:1.2px;margin-top:18px}
@@ -80,7 +72,7 @@ button{cursor:pointer}
 .start-btn:active{transform:scale(.98)}
 
 /* Login */
-#loginScreen{width:100%;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#082d63 0%,#dce9fc 45%,#07295b 100%);opacity:0;transition:opacity .5s ease}
+#loginScreen{width:100%;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#082d63 0%,#dce9fc 45%,#07295b 100%);opacity:0;transition:opacity .65s ease}
 #loginScreen.ready{opacity:1}
 .login-card{background:#fff;padding:26px;border-radius:22px;width:100%;max-width:395px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35);border:2px solid var(--gold)}
 .login-banner{background:linear-gradient(90deg,#061b3d,#0d4388,#061b3d);color:#fff;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;display:inline-block;margin:12px 0 14px}
@@ -95,7 +87,7 @@ button{cursor:pointer}
 .trust-note{margin-top:12px;font-size:12px;color:var(--navy);font-weight:700}
 
 /* App */
-#app{width:100%;max-width:880px;margin:0 auto;min-height:100dvh;padding-bottom:98px;opacity:0;transition:opacity .4s ease}
+#app{width:100%;max-width:880px;margin:0 auto;min-height:100dvh;padding-bottom:98px;opacity:0;transition:opacity .65s ease}
 #app.ready{opacity:1}
 .topbar{background:linear-gradient(120deg,#041630,#092d60);color:#fff;padding:13px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30;border-bottom:2px solid var(--gold);box-shadow:0 6px 20px rgba(4,22,48,.18)}
 .dots-btn{font-size:24px;background:none;color:var(--gold);border:1px solid rgba(245,189,54,.45);border-radius:10px;padding:4px 10px;line-height:1}
@@ -111,7 +103,7 @@ button{cursor:pointer}
 .dots-menu button:hover{background:#f4f8fe}
 
 .welcome{margin:0 0 12px;background:linear-gradient(110deg,#061a38,#0b3972);color:#fff;padding:18px;border-radius:0 0 22px 22px;border-bottom:4px solid var(--gold);position:relative;overflow:hidden}
-.welcome:after{content:"♛";position:absolute;right:18px;top:4px;font-size:80px;color:rgba(245,189,54,.18);animation:slowSpinEmoji 18s linear infinite}
+.welcome:after{content:"♛";position:absolute;right:18px;top:4px;font-size:80px;color:rgba(245,189,54,.18)}
 .welcome h2{font-size:21px;margin-bottom:4px}
 .welcome p{color:#f5cf66;font-weight:bold;font-size:13px}
 .date{margin-top:8px;display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:5px 12px;font-size:12px}
@@ -125,7 +117,7 @@ button{cursor:pointer}
 .guard-note{margin:0 0 12px;background:#fff9e6;border:1px solid #f0cf75;color:#6c4b00;padding:9px 12px;border-radius:12px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 
 main{padding:0 14px}
-.page{display:none;opacity:0;transform:translateX(8px);transition:opacity .18s ease,transform .18s ease}
+.page{display:none;opacity:0;transform:translateX(8px);transition:opacity .25s ease,transform .25s ease}
 .page.active{display:block}
 .page.show{opacity:1;transform:translateX(0)}
 
@@ -259,8 +251,8 @@ tr.clickable:hover,tr.clickable:active{background:#f2f6ff}
  </svg>
 </template>
 
-<!-- 1. Circular 1-100 Professional Step Loader (Fresh Install Only) -->
-<div id="splashScreen" class="hidden" data-nosnippet>
+<!-- 1. Circular 1-100 Slow Step Loader -->
+<div id="splashScreen">
  <div class="ring-wrap" id="splashRing">
   <div class="ring-inner">
    <svg class="ring-crown" viewBox="0 0 120 60" aria-hidden="true">
@@ -281,8 +273,8 @@ tr.clickable:hover,tr.clickable:active{background:#f2f6ff}
 </div>
 
 <div class="no-rotate-shell">
-<!-- 2. Welcome -->
-<section id="welcomeScreen" class="hidden" data-nosnippet>
+<!-- 2. Welcome (Always shown on every app open before login/app) -->
+<section id="welcomeScreen" class="hidden">
  <div class="welcome-card">
   <div class="hk-crest" id="welcomeCrest">
    <span class="hk-txt">HK</span>
@@ -291,13 +283,13 @@ tr.clickable:hover,tr.clickable:active{background:#f2f6ff}
   <h2>WELCOME</h2>
   <div class="tag">TO HK ONLINE COMMITTEE</div>
   <div class="motto">Together We Grow Stronger</div>
-  <div class="owner-pill"><span class="slow-emoji">👥</span> <b>Owners:</b> Hamza Khan &amp; Siraj Khan</div>
+  <div class="owner-pill">👥 <b>Owners:</b> Hamza Khan &amp; Siraj Khan</div>
   <button class="start-btn" type="button" id="getStartedBtn">GET STARTED →</button>
  </div>
 </section>
 
 <!-- 3. Login -->
-<section id="loginScreen" class="hidden" data-nosnippet>
+<section id="loginScreen" class="hidden">
  <div class="login-card">
   <div class="hk-crest" id="loginCrest" style="width:96px;height:96px">
    <span class="hk-txt" style="font-size:32px">HK</span>
@@ -318,7 +310,7 @@ tr.clickable:hover,tr.clickable:active{background:#f2f6ff}
    <button class="primary" type="submit">Secure Login</button>
   </form>
   <p id="loginError" style="color:#c51d32;margin-top:12px;font-size:13px"></p>
-  <div class="trust-note"><span class="slow-emoji">🛡️</span> Persistent Login • Secure &amp; Trusted</div>
+  <div class="trust-note">🛡️ Persistent Login • Secure &amp; Trusted</div>
  </div>
 </section>
 
@@ -340,7 +332,7 @@ tr.clickable:hover,tr.clickable:active{background:#f2f6ff}
  </header>
 
  <section class="welcome">
-  <h2>Welcome Back! <span class="slow-emoji">👋</span></h2>
+  <h2>Welcome Back! 👋</h2>
   <p id="welcomeRoleText">♛ Hamza Khan (Admin)</p>
   <div class="date" id="today"></div>
   <div class="mini-month-picker">
@@ -477,7 +469,7 @@ tr.clickable:hover,tr.clickable:active{background:#f2f6ff}
     <div class="kv"><span>Active Cycle Paid</span><b id="sPaidCount">0 / 19</b></div>
     <div class="kv"><span>Active Cycle Remaining</span><b id="sRemainingAmt">Rs. 0</b></div>
    </div>
-   <button class="primary" style="width:100%" onclick="logout()">Logout (Keep Device Enrolled)</button>
+   <button class="primary" style="width:100%" onclick="logout()">Logout</button>
   </section>
  </main>
 
@@ -526,10 +518,6 @@ const db=getFirestore(appFirebase);
 
 const FALLBACK_MEMBER_CODE="HK-2026-19";
 const PERSIST_KEY="hk_persistent_session_v1";
-const ENROLLED_KEY="hk_enrolled_once_v1";
-const BACKUP_SAFE_KEY="hk_backup_safe_v1";
-const DB_NAME="hk_install_guard_db";
-const STORE_NAME="guard_kv";
 
 try{screen.orientation?.lock?.("portrait").catch(()=>{})}catch{}
 
@@ -540,64 +528,6 @@ const crownTpl=$("crownSvgTpl");
 });
 
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
-
-/* IndexedDB + localStorage guard:
-   - Once registered/logged in, stays enrolled until app is deleted/reinstalled.
-   - Logout clears only active session role, NOT enrollment.
-   - Backup restore skips splash/intro/login images. */
-function openGuardDB(){
- return new Promise(resolve=>{
-  if(!("indexedDB" in window))return resolve(null);
-  try{
-   const req=indexedDB.open(DB_NAME,1);
-   req.onupgradeneeded=()=>req.result.createObjectStore(STORE_NAME);
-   req.onsuccess=()=>resolve(req.result);
-   req.onerror=()=>resolve(null);
-  }catch{resolve(null)}
- });
-}
-async function idbGet(key){
- const d=await openGuardDB();if(!d)return null;
- return new Promise(resolve=>{
-  try{
-   const tx=d.transaction(STORE_NAME,"readonly");
-   const req=tx.objectStore(STORE_NAME).get(key);
-   req.onsuccess=()=>resolve(req.result??null);
-   req.onerror=()=>resolve(null);
-  }catch{resolve(null)}
- });
-}
-async function idbSet(key,val){
- const d=await openGuardDB();if(!d)return;
- return new Promise(resolve=>{
-  try{
-   const tx=d.transaction(STORE_NAME,"readwrite");
-   tx.objectStore(STORE_NAME).put(val,key);
-   tx.oncomplete=()=>resolve(true);
-   tx.onerror=()=>resolve(false);
-  }catch{resolve(false)}
- });
-}
-async function markEnrolledDevice(role){
- localStorage.setItem(ENROLLED_KEY,"1");
- localStorage.setItem(BACKUP_SAFE_KEY,"1");
- localStorage.setItem(PERSIST_KEY,role);
- await idbSet(ENROLLED_KEY,"1");
- await idbSet(BACKUP_SAFE_KEY,"1");
- await idbSet(PERSIST_KEY,role);
-}
-async function readDeviceGuard(){
- const lsEnrolled=localStorage.getItem(ENROLLED_KEY)==="1";
- const lsBackupSafe=localStorage.getItem(BACKUP_SAFE_KEY)==="1";
- const lsRole=localStorage.getItem(PERSIST_KEY)||"";
- const idbEnrolled=(await idbGet(ENROLLED_KEY))==="1";
- const idbBackupSafe=(await idbGet(BACKUP_SAFE_KEY))==="1";
- const idbRole=(await idbGet(PERSIST_KEY))||"";
- const enrolled=lsEnrolled||idbEnrolled;
- const backupSafe=lsBackupSafe||idbBackupSafe;
- const role=lsRole||idbRole;
- return {enrolled,backupSafe,role};
-}
 
 function build19Months(){
  const list=[];
@@ -637,6 +567,7 @@ const FALLBACK_AVATAR="data:image/svg+xml;utf8,"+encodeURIComponent(
 );
 
 let members=[],payments=[],winners=[],notices=[],currentUser=null,userRole="guest",unsubs=[];
+let pendingRole="guest",authReady=false,splashDone=false;
 const money=n=>"Rs. "+Number(n||0).toLocaleString("en-PK");
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const getMonthMeta=key=>MONTHS.find(m=>m.key===key)||MONTHS[0];
@@ -650,8 +581,6 @@ function setSplashStep(num){
 }
 
 async function runCircularLoader100(){
- const splash=$("splashScreen");
- splash.classList.remove("hidden");
  const ring=$("splashRing"),pct=$("splashPct"),status=$("splashStatus");
  for(let i=1;i<=100;i++){
   const deg=i*3.6;
@@ -661,14 +590,17 @@ async function runCircularLoader100(){
   else if(i<=50){setSplashStep(2);status.textContent="Verifying luxury crest & security..."}
   else if(i<=75){setSplashStep(3);status.textContent="Syncing 20th-to-20th cycle & records..."}
   else if(i<100){setSplashStep(4);status.textContent="Preparing live dashboard & search..."}
-  else{setSplashStep(4);status.textContent="Ready! Opening HK Committee..."}
-  const delay=(i===25||i===50||i===75)?220:(i===100?300:36);
+  else{setSplashStep(4);status.textContent="Ready! Opening Welcome..."}
+  const delay=(i===25||i===50||i===75)?650:(i===100?950:115);
   await wait(delay);
  }
- splash.classList.add("fade-out");
- await wait(550);
- splash.classList.add("hidden");
+ $("splashScreen").classList.add("fade-out");
+ await wait(900);
+ $("splashScreen").classList.add("hidden");
+ splashDone=true;
+ showWelcome();
 }
+const loaderPromise=runCircularLoader100();
 
 function applyRoleUI(){
  const admin=isAdmin();
@@ -678,7 +610,6 @@ function applyRoleUI(){
 
 function showWelcome(){
  stopListeners();
- $("splashScreen").classList.add("hidden");
  $("app").classList.add("hidden");$("app").classList.remove("ready");
  $("loginScreen").classList.add("hidden");$("loginScreen").classList.remove("ready");
  $("welcomeScreen").classList.remove("hidden");
@@ -688,7 +619,6 @@ function showWelcome(){
 function showLogin(){
  stopListeners();
  userRole="guest";
- $("splashScreen").classList.add("hidden");
  $("app").classList.add("hidden");$("app").classList.remove("ready");
  $("welcomeScreen").classList.add("hidden");$("welcomeScreen").classList.remove("ready");
  $("loginScreen").classList.remove("hidden");
@@ -697,8 +627,8 @@ function showLogin(){
 
 function showApp(role){
  userRole=role;
+ localStorage.setItem(PERSIST_KEY,role);
  applyRoleUI();
- $("splashScreen").classList.add("hidden");
  $("welcomeScreen").classList.add("hidden");$("welcomeScreen").classList.remove("ready");
  $("loginScreen").classList.add("hidden");$("loginScreen").classList.remove("ready");
  $("app").classList.remove("hidden");
@@ -706,7 +636,15 @@ function showApp(role){
  startLiveSync();
 }
 
-$("getStartedBtn").addEventListener("click",showLogin);
+// Always show Welcome screen first on every open; GET STARTED enters saved session or login
+$("getStartedBtn").addEventListener("click",()=>{
+ if(pendingRole==="admin"||pendingRole==="member"){
+  showApp(pendingRole);
+ }else{
+  showLogin();
+ }
+});
+
 $("tabReg").addEventListener("click",()=>{
  $("tabReg").classList.add("active");$("tabAdmin").classList.remove("active");
  $("regPanel").classList.remove("hidden");$("loginForm").classList.add("hidden");
@@ -934,27 +872,19 @@ $("memberEnterBtn").addEventListener("click",async()=>{
   const snap=await getDoc(doc(db,"access_codes","member_code"));
   const savedCode=snap.exists()?String(snap.data().code||"").trim():FALLBACK_MEMBER_CODE;
   const isActive=snap.exists()?snap.data().active!==false:true;
-  if(isActive&&enteredCode===savedCode){
-   $("loginError").textContent="";
-   await markEnrolledDevice("member");
-   showApp("member");
-  }else{$("loginError").textContent="Invalid or inactive registration number."}
+  if(isActive&&enteredCode===savedCode){$("loginError").textContent="";showApp("member")}
+  else{$("loginError").textContent="Invalid or inactive registration number."}
  }catch(err){
-  if(enteredCode===FALLBACK_MEMBER_CODE){
-   $("loginError").textContent="";
-   await markEnrolledDevice("member");
-   showApp("member");
-  }else{$("loginError").textContent="Verification failed: "+err.message}
+  if(enteredCode===FALLBACK_MEMBER_CODE){$("loginError").textContent="";showApp("member")}
+  else{$("loginError").textContent="Verification failed: "+err.message}
  }
 });
 
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();
  $("loginError").textContent="Signing in...";
- try{
-  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
-  await markEnrolledDevice("admin");
- }catch(err){$("loginError").textContent="Login failed: "+err.message}
+ try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}
+ catch(err){$("loginError").textContent="Login failed: "+err.message}
 });
 
 function stopListeners(){unsubs.forEach(fn=>{try{fn()}catch{}});unsubs=[]}
@@ -973,35 +903,22 @@ function startLiveSync(){
  },()=>{}));
 }
 
-let authBooted=false;
 onAuthStateChanged(auth,async user=>{
- if(authBooted)return;
- authBooted=true;
- const guard=await readDeviceGuard();
-
  if(user){
   try{
    const snap=await getDoc(doc(db,"members",user.uid));
    if(!snap.exists()||snap.data().role!=="admin"||snap.data().active!==true){
-    await signOut(auth);
-    localStorage.removeItem(PERSIST_KEY);
-    await idbSet(PERSIST_KEY,"");
-    showLogin();return;
+    await signOut(auth);localStorage.removeItem(PERSIST_KEY);pendingRole="guest";authReady=true;return;
    }
-   currentUser=user;
-   await markEnrolledDevice("admin");
-   showApp("admin");return;
+   currentUser=user;pendingRole="admin";authReady=true;
+   if(splashDone&&!$("app").classList.contains("hidden"))showApp("admin");
+   return;
   }catch{await signOut(auth)}
  }
-
  currentUser=null;
- if(guard.enrolled&&guard.backupSafe){
-  if(guard.role==="member"||guard.role==="admin"){showApp(guard.role);return;}
-  showLogin();return;
- }
-
- await runCircularLoader100();
- showWelcome();
+ const savedRole=localStorage.getItem(PERSIST_KEY);
+ pendingRole=(savedRole==="member"||savedRole==="admin")?savedRole:"guest";
+ authReady=true;
 });
 
 function showPage(id){
@@ -1089,7 +1006,7 @@ window.openMemberEditor=(id=null)=>{
  const m=id?members.find(x=>x.id===id):{};
  openModal(id?"Edit Member":"Add Member",`<form id="memberFormEl">
   <div class="field"><label>Full Name</label><input name="name" value="${safe(m.name||"")}" required></div>
-  <div class="field"><label>Need / Desired Month (Optional)</label><input name="desiredNeed" value="${safe(m.desiredNeed||"")}" placeholder="e.g. Medical / Jan 2027"></div>
+  <div class="field"><label>Need / Desired Month (Optional)</label><input name="desiredNeed" value="${safe(m.desiredNeed||"")}" placeholder="e.g. Jan 2027"></div>
   <div class="field"><label>Phone Number (Optional)</label><input name="phone" value="${safe(m.phone||"")}" placeholder="03xx-xxxxxxx"></div>
   <div class="field"><label>Address (Optional)</label><input name="address" value="${safe(m.address||"")}"></div>
   <div class="field"><label>Muslim? (Optional)</label><select name="isMuslim"><option ${!m.isMuslim||m.isMuslim==="Not Specified"?"selected":""}>Not Specified</option><option ${m.isMuslim==="Yes (Muslim)"?"selected":""}>Yes (Muslim)</option><option ${m.isMuslim==="No"?"selected":""}>No</option></select></div>
@@ -1352,15 +1269,7 @@ function renderReports(){
  $("rWinners").textContent=`${winners.length} / 19`;
 }
 function renderAll(){renderCycleFilters();renderBracketDrawer();renderDashboard();renderMembers();renderCalendar();renderPayments();renderWinners();renderReports()}
-
-/* Logout signs out of active session only; device enrollment stays intact until app reinstall */
-window.logout=async()=>{
- localStorage.removeItem(PERSIST_KEY);
- await idbSet(PERSIST_KEY,"");
- stopListeners();
- if(auth.currentUser)await signOut(auth);
- showLogin();
-};
+window.logout=async()=>{localStorage.removeItem(PERSIST_KEY);pendingRole="guest";stopListeners();if(auth.currentUser)await signOut(auth);showWelcome()};
 </script>
 <script>
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
