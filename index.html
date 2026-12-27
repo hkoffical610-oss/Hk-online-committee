@@ -82,96 +82,106 @@ button{cursor:pointer}
 /* App */
 #app{max-width:880px;margin:0 auto;min-height:100dvh;padding-bottom:98px;opacity:0;transition:opacity .4s ease}
 #app.ready{opacity:1}
-.topbar{background:linear-gradient(120deg,#041630,#092d60);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30;border-bottom:2px solid var(--gold);box-shadow:0 6px 20px rgba(4,22,48,.18)}
-.dots-btn{font-size:22px;background:none;color:var(--gold);border:1px solid rgba(245,189,54,.45);border-radius:10px;padding:4px 9px;line-height:1}
+.topbar{background:linear-gradient(120deg,#041630,#092d60);color:#fff;padding:13px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30;border-bottom:2px solid var(--gold);box-shadow:0 6px 20px rgba(4,22,48,.18)}
+.dots-btn{font-size:24px;background:none;color:var(--gold);border:1px solid rgba(245,189,54,.45);border-radius:10px;padding:4px 10px;line-height:1}
 .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
-.brand-logo{height:44px;width:44px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:17px;font-weight:bold;flex-shrink:0;background:radial-gradient(circle,#163c73,#051226)}
-.brand h2{font-family:Georgia,serif;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand small{color:#ffd45c;font-size:10px;display:block}
-.status-group{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
-.admin-badge{background:var(--gold-soft);border:1px solid var(--gold);color:#ffe082;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:bold}
-.net-badge{font-size:10px;font-weight:bold;padding:2px 7px;border-radius:999px;background:#e3f7ed;color:var(--green)}
+.brand-logo{height:48px;width:48px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:18px;font-weight:bold;flex-shrink:0;background:radial-gradient(circle,#163c73,#051226)}
+.brand h2{font-family:Georgia,serif;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{color:#ffd45c;font-size:11px;display:block}
+.status-group{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.admin-badge{background:var(--gold-soft);border:1px solid var(--gold);color:#ffe082;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:bold}
+.net-badge{font-size:10px;font-weight:bold;padding:3px 8px;border-radius:999px;background:#e3f7ed;color:var(--green)}
 .net-badge.offline{background:#ffe5e8;color:var(--red)}
 
-.dots-menu{position:absolute;top:64px;right:14px;width:235px;background:#fff;border:2px solid var(--gold);border-radius:16px;box-shadow:0 18px 40px rgba(4,22,48,.32);z-index:60;overflow:hidden}
+.dots-menu{position:absolute;top:68px;right:14px;width:235px;background:#fff;border:2px solid var(--gold);border-radius:16px;box-shadow:0 18px 40px rgba(4,22,48,.32);z-index:60;overflow:hidden}
 .dots-menu button{width:100%;border:0;background:#fff;color:var(--navy);padding:12px 14px;text-align:left;font-size:13px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eef2f8}
 .dots-menu button:last-child{border-bottom:0}
 .dots-menu button:hover{background:#f4f8fe}
 
-.welcome{margin:0 0 8px;background:linear-gradient(110deg,#061a38,#0b3972);color:#fff;padding:10px 14px;border-radius:0 0 16px 16px;border-bottom:3px solid var(--gold);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.welcome h2{font-size:16px;margin:0}
-.welcome p{color:#f5cf66;font-weight:bold;font-size:11px;margin:0}
-.date{border:1px solid var(--gold);border-radius:999px;padding:4px 10px;font-size:10px;white-space:nowrap}
+.welcome{margin:0 0 12px;background:linear-gradient(110deg,#061a38,#0b3972);color:#fff;padding:18px;border-radius:0 0 22px 22px;border-bottom:4px solid var(--gold);position:relative;overflow:hidden}
+.welcome:after{content:"♛";position:absolute;right:18px;top:4px;font-size:80px;color:rgba(245,189,54,.18)}
+.welcome h2{font-size:21px;margin-bottom:4px}
+.welcome p{color:#f5cf66;font-weight:bold;font-size:13px}
+.date{margin-top:8px;display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:5px 12px;font-size:12px}
 
-.home-controls{background:#fff;border:1px solid var(--line);border-radius:16px;padding:9px 11px;margin-bottom:8px;box-shadow:0 3px 12px rgba(16,36,72,.05)}
-.cycle-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.cycle-pill{background:#f3f7fd;border:1px solid var(--line);color:var(--navy);padding:5px 10px;border-radius:999px;font-size:11px;font-weight:bold}
-.cycle-select{padding:5px 10px;border-radius:999px;border:1px solid var(--gold);background:#fff;color:var(--navy);font-size:11px;font-weight:bold;max-width:155px}
-.search-toggle-btn{border:1.5px solid var(--gold);background:#fff9e6;color:var(--navy);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:bold;margin-left:auto}
-.smart-search-wrap{display:flex;gap:6px;align-items:center;margin-top:8px}
-.smart-search{flex:1;min-width:0;padding:8px 11px;border:1.5px solid var(--gold);border-radius:11px;background:#fff;font-size:13px;color:var(--navy)}
+.home-controls{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 12px;margin-bottom:12px;box-shadow:0 4px 14px rgba(16,36,72,.06)}
+.cycle-bar{display:flex;gap:6px;align-items:center;flex-wrap:nowrap;overflow:hidden}
+.cycle-pill{background:#f3f7fd;border:1px solid var(--line);color:var(--navy);padding:5px 8px;border-radius:999px;font-size:10px;font-weight:bold;white-space:nowrap}
+.cycle-select{padding:5px 8px;border-radius:999px;border:1px solid var(--gold);background:#fff;color:var(--navy);font-size:11px;font-weight:bold;max-width:132px}
+.search-mini-btn{margin-left:auto;border:1.5px solid var(--gold);background:#fff9e6;color:var(--navy);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;white-space:nowrap;flex-shrink:0}
+.search-drawer-panel{margin-top:8px;padding:10px;border-radius:14px;background:#f8faff;border:1.5px solid var(--gold)}
+.smart-search-wrap{display:flex;gap:8px;align-items:center}
+.smart-search{flex:1;padding:10px 12px;border:2px solid var(--gold);border-radius:12px;background:#fff;font-size:13px;color:var(--navy)}
 
 .chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.chip{border:1px solid var(--line);background:#f5f8fe;color:var(--navy);padding:5px 10px;border-radius:999px;font-size:11px;font-weight:bold}
+.chip{border:1px solid var(--line);background:#f5f8fe;color:var(--navy);padding:6px 11px;border-radius:999px;font-size:12px;font-weight:bold}
 .chip.active{background:var(--navy);color:var(--gold-bright);border-color:var(--navy)}
 
-.guard-note{margin:0 0 8px;background:#fff9e6;border:1px solid #f0cf75;color:#6c4b00;padding:7px 11px;border-radius:11px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* Single Summary Bracket (3 Clickable Boxes) */
-.summary-bracket{background:#fff;border:1.5px solid var(--gold);border-radius:18px;padding:12px;margin:8px 0 12px;box-shadow:0 4px 14px rgba(16,36,72,.07)}
-.summary-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.sum-box{background:#f7faff;border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;transition:all .15s ease}
-.sum-box.active{background:var(--navy);border-color:var(--gold);color:#fff}
-.sum-box small{display:block;font-size:10px;font-weight:bold;color:var(--muted)}
-.sum-box.active small{color:#ffd86b}
-.sum-box strong{display:block;font-size:18px;margin:3px 0;color:var(--navy)}
-.sum-box.active strong{color:#fff}
-.sum-box span{font-size:10px;font-weight:bold;color:var(--green)}
-.sum-box.active span{color:var(--gold-bright)}
-.sum-drawer{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
-.sum-item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:9px 4px;border-bottom:1px solid #eef2f8;font-size:12px}
-.sum-item:last-child{border-bottom:0}
-.sum-meta{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.45}
-.sum-note{font-size:11px;color:var(--navy);background:#fff9e6;border-left:3px solid var(--gold);padding:4px 8px;border-radius:6px;margin-top:4px}
+.guard-note{margin:0 0 12px;background:#fff9e6;border:1px solid #f0cf75;color:#6c4b00;padding:9px 12px;border-radius:12px;font-size:12px}
 
 main{padding:0 14px}
 .page{display:none;opacity:0;transform:translateX(8px);transition:opacity .18s ease,transform .18s ease}
 .page.active{display:block}
 .page.show{opacity:1;transform:translateX(0)}
 
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 12px}
-.stat{background:#fff;border-radius:16px;padding:13px;box-shadow:0 4px 14px rgba(12,40,85,.07);border:1px solid var(--line);cursor:pointer}
-.stat-icon{width:38px;height:38px;background:var(--navy);color:var(--gold);border-radius:50%;display:grid;place-items:center;font-size:18px;margin-bottom:6px}
-.stat h3{font-size:11px;color:var(--muted);font-weight:600}
-.stat strong{display:block;font-size:20px;margin:3px 0;color:var(--navy)}
-.stat small{color:var(--green);font-weight:bold;font-size:10px}
+/* Professional 3-Box Bracket (Total / Taken / Remaining) */
+.bracket-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.bracket-box{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 8px;text-align:center;box-shadow:0 4px 12px rgba(12,40,85,.06)}
+.bracket-box.active{border-color:var(--gold);background:#fffdf4;box-shadow:0 6px 18px rgba(245,189,54,.22)}
+.bracket-box small{display:block;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase}
+.bracket-box strong{display:block;font-size:18px;color:var(--navy);margin:3px 0}
+.bracket-box span{font-size:10px;font-weight:700;color:var(--green)}
+.bracket-box.left span{color:#946200}
+
+.pro-summary-card{background:#fff;border:1.5px solid var(--gold);border-radius:18px;padding:12px;margin:8px 0 12px;box-shadow:0 6px 18px rgba(6,27,61,.08)}
+.pro-summary-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.pro-summary-top h4{font-size:14px;color:var(--navy)}
+.pro-card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:10px;margin-top:8px;box-shadow:0 3px 10px rgba(6,27,61,.05)}
+.pro-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.pro-row-title{font-size:13px;font-weight:700;color:var(--navy)}
+.pro-line{font-size:12px;color:var(--navy);margin-top:3px;line-height:1.45}
+.pro-row-reason{font-size:11px;color:var(--navy);background:#fff9e6;border-left:3px solid var(--gold);padding:5px 8px;border-radius:7px;margin-top:5px}
+.pro-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.pro-actions button,.pro-btn-group button{border:0;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700}
+.btn-view{background:#eef3fb;color:var(--navy)}
+.btn-edit{background:#e6efff;color:#123e79}
+.btn-del{background:#ffe9eb;color:#b51d32}
+.btn-pdf{background:#fff3d6;color:#7a4f00}
+.pro-btn-group{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:10px 0 14px}
+.stat{background:#fff;border-radius:18px;padding:15px 13px;box-shadow:0 4px 14px rgba(12,40,85,.08);border:1px solid var(--line);cursor:pointer}
+.stat-icon{width:42px;height:42px;background:var(--navy);color:var(--gold);border-radius:50%;display:grid;place-items:center;font-size:20px;margin-bottom:8px}
+.stat h3{font-size:12px;color:var(--muted);font-weight:600}
+.stat strong{display:block;font-size:22px;margin:4px 0;color:var(--navy)}
+.stat small{color:var(--green);font-weight:bold;font-size:11px}
 .stat.due strong{color:var(--red)}
 
-.progress-card{background:linear-gradient(130deg,#061a38,#0b3972);color:#fff;border-radius:20px;padding:16px;margin:12px 0;border:1px solid rgba(245,189,54,.45)}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
-.section-head h3{font-size:16px}
+.progress-card{background:linear-gradient(130deg,#061a38,#0b3972);color:#fff;border-radius:20px;padding:18px;margin:14px 0;border:1px solid rgba(245,189,54,.45)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.section-head h3{font-size:17px}
 .progress-body{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.donut{width:114px;height:114px;border-radius:50%;background:conic-gradient(var(--gold) 0 0%,#dce5f5 0 100%);display:grid;place-items:center;flex-shrink:0}
-.donut-inner{width:88px;height:88px;background:#09264e;border-radius:50%;display:grid;place-content:center;text-align:center}
-.donut-inner strong{font-size:19px}
+.donut{width:122px;height:122px;border-radius:50%;background:conic-gradient(var(--gold) 0 0%,#dce5f5 0 100%);display:grid;place-items:center;flex-shrink:0}
+.donut-inner{width:94px;height:94px;background:#09264e;border-radius:50%;display:grid;place-content:center;text-align:center}
+.donut-inner strong{font-size:20px}
 .donut-inner small{font-size:10px;color:#d6e4ff}
-.progress-info{font-size:13px;line-height:1.95}
-.progress-info b{font-size:13px;color:#ffe082}
+.progress-info{font-size:13px;line-height:2}
+.progress-info b{font-size:14px;color:#ffe082}
 
-.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 14px}
-.quick{background:#fff;border:1px solid var(--line);border-radius:15px;min-height:80px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;color:var(--navy);padding:8px 4px;font-size:11px;font-weight:bold}
-.quick span{font-size:20px}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 16px}
+.quick{background:#fff;border:1px solid var(--line);border-radius:16px;min-height:88px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;color:var(--navy);padding:8px 4px;font-size:12px;font-weight:bold}
+.quick span{font-size:22px}
 
-.panel,.record,.bracket{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 4px 14px rgba(16,36,72,.06)}
+.panel,.record,.bracket{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 4px 14px rgba(16,36,72,.06)}
 .bracket{border-left:5px solid var(--gold)}
-.activity{padding:9px 2px;border-top:1px solid #edf0f5;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.activity{padding:10px 2px;border-top:1px solid #edf0f5;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .activity:first-child{border-top:0}
 .activity small{display:block;color:var(--muted);margin-top:3px}
 
 .page-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}
 .page-title h2{font-size:20px;color:var(--navy)}
-.action{background:var(--gold);border:0;color:var(--navy);border-radius:10px;padding:8px 12px;font-weight:bold;font-size:12px}
-.secondary{background:#eef3fb;color:var(--navy);border:0;padding:8px 12px;border-radius:10px;font-weight:bold;font-size:12px}
+.action{background:var(--gold);border:0;color:var(--navy);border-radius:10px;padding:9px 13px;font-weight:bold;font-size:13px}
+.secondary{background:#eef3fb;color:var(--navy);border:0;padding:9px 13px;border-radius:10px;font-weight:bold;font-size:13px}
 .search{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;margin:6px 0 12px;background:#fff}
 
 .table-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:auto}
@@ -181,27 +191,27 @@ th{background:#f5f8fe;color:var(--navy);font-weight:700}
 tr.clickable{cursor:pointer}
 tr.clickable:hover,tr.clickable:active{background:#f2f6ff}
 
-.avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#e7eefb;flex-shrink:0}
-.thumb{width:56px;height:42px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:pointer}
-.member-cell{display:flex;align-items:center;gap:9px}
+.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#e7eefb;flex-shrink:0}
+.thumb{width:58px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:pointer}
+.member-cell{display:flex;align-items:center;gap:10px}
 .photo-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 
 .pill{display:inline-block;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:bold}
 .pill.ok{background:#e3f7ed;color:var(--green)}
 .pill.warn{background:#fff3d6;color:#946200}
 .pill.bad{background:#ffe5e8;color:var(--red)}
-.pill.gift{background:linear-gradient(90deg,#ffe07d,#f5bd36);color:#061b3d;border:1px solid #fff0a8;font-size:12px;padding:5px 11px;box-shadow:0 4px 14px rgba(245,189,54,.35)}
+.pill.gift{background:linear-gradient(90deg,#ffe07d,#f5bd36);color:#061b3d;border:1px solid #fff0a8;font-size:13px;padding:6px 12px;box-shadow:0 4px 14px rgba(245,189,54,.35)}
 
-.gift-showcase{margin-top:10px;padding:11px;border-radius:14px;background:linear-gradient(120deg,#fff9e3,#ffefc2);border:2px solid var(--gold);color:#061b3d}
-.gift-showcase b{font-size:15px}
+.gift-showcase{margin-top:10px;padding:12px;border-radius:14px;background:linear-gradient(120deg,#fff9e3,#ffefc2);border:2px solid var(--gold);color:#061b3d}
+.gift-showcase b{font-size:16px}
 
-.record-actions{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;align-items:center}
-.record-actions button,.mini-btn{padding:5px 9px;border:0;border-radius:8px;font-size:11px;font-weight:bold}
+.record-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.record-actions button,.mini-btn{padding:6px 10px;border:0;border-radius:8px;font-size:11px;font-weight:bold}
 .edit{background:#e6efff;color:#123e79}
 .del{background:#ffe9eb;color:#b51d32}
 .save-quick{background:#dff7ec;color:#067a43}
 
-.winner-banner{background:linear-gradient(120deg,#061a38,#0d3d78);color:#fff;border:2px solid var(--gold);border-radius:18px;padding:13px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.winner-banner{background:linear-gradient(120deg,#061a38,#0d3d78);color:#fff;border:2px solid var(--gold);border-radius:18px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 
 .bottom-nav{position:fixed;z-index:35;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:880px;background:#041832;color:#fff;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;border-top:2px solid var(--gold)}
 .bottom-nav button{border:0;background:none;color:#dce5f5;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 8px}
@@ -230,7 +240,7 @@ tr.clickable:hover,tr.clickable:active{background:#f2f6ff}
 @media(min-width:650px){
  #app{padding:14px 20px 104px}
  .topbar{border-radius:18px}
- .welcome{border-radius:18px;margin-top:10px}
+ .welcome{border-radius:18px;margin-top:12px}
  .stats{grid-template-columns:repeat(4,1fr)}
 }
 </style>
@@ -247,7 +257,7 @@ tr.clickable:hover,tr.clickable:active{background:#f2f6ff}
  </svg>
 </template>
 
-<!-- 1. Circular 1-100 Loader Splash -->
+<!-- 1. Circular 1-100 Professional Step Loader -->
 <div id="splashScreen">
  <div class="ring-wrap" id="splashRing">
   <div class="ring-inner">
@@ -330,10 +340,8 @@ tr.clickable:hover,tr.clickable:active{background:#f2f6ff}
  </header>
 
  <section class="welcome">
-  <div>
-   <h2>Welcome</h2>
-   <p id="welcomeRoleText">♛ Hamza Khan (Admin)</p>
-  </div>
+  <h2>Welcome Back! 👋</h2>
+  <p id="welcomeRoleText">♛ Hamza Khan (Admin)</p>
   <div class="date" id="today"></div>
  </section>
 
@@ -341,54 +349,55 @@ tr.clickable:hover,tr.clickable:active{background:#f2f6ff}
   <section id="dashboard" class="page active show">
    <div class="home-controls">
     <div class="cycle-bar">
-     <span class="cycle-pill" id="cycleBadge">20th→20th</span>
+     <span class="cycle-pill" id="cycleBadge">Cycle: 20th → 20th</span>
      <select class="cycle-select" id="monthFilterSelect" onchange="selectMonth(this.value)"></select>
-     <button class="secondary" type="button" onclick="showPage('calendar')">Archive</button>
-     <button class="search-toggle-btn" type="button" id="searchToggleBtn" onclick="toggleSearchBox()">🔍 Search</button>
+     <button class="secondary" style="padding:5px 9px;font-size:11px;white-space:nowrap" type="button" onclick="showPage('calendar')">📅 Archive</button>
+     <button class="search-mini-btn" type="button" onclick="toggleTopSearch()">🔍 Search</button>
     </div>
-    <div class="smart-search-wrap hidden" id="searchBoxWrap">
-     <input class="smart-search" id="mainSmartSearch" type="search" placeholder="Month or Name (e.g. February, Hamza)..." oninput="handleSmartSearch(this.value)">
-     <button class="action" type="button" onclick="handleSmartSearch($('mainSmartSearch').value)">Go</button>
-     <button class="secondary" type="button" onclick="clearSmartSearch(true)">✕</button>
+
+    <div class="search-drawer-panel hidden" id="searchBoxWrap">
+     <div class="smart-search-wrap">
+      <input class="smart-search" id="mainSmartSearch" type="search" placeholder="Search Month or Name (e.g. February, Hamza)..." oninput="handleSmartSearch(this.value)">
+      <button class="action" type="button" onclick="handleSmartSearch($('mainSmartSearch').value)">Go</button>
+      <button class="secondary" type="button" onclick="clearSmartSearch()">✕</button>
+     </div>
+     <div class="chip-row hidden" id="searchSelectChips"></div>
     </div>
-    <div class="chip-row hidden" id="searchSelectChips"></div>
    </div>
 
    <div class="guard-note" id="guardNote">20th-to-20th Cycle Active</div>
 
-   <!-- Single Compact Summary Bracket (Click to Expand) -->
-   <div class="summary-bracket" id="summaryBracket">
-    <div class="summary-cards">
-     <button type="button" class="sum-box" id="sumBoxAll" onclick="toggleSummaryDrawer('all')">
-      <small>TOTAL</small>
-      <strong id="sumAllCount">19</strong>
-      <span>Tap for List</span>
-     </button>
-     <button type="button" class="sum-box" id="sumBoxTaken" onclick="toggleSummaryDrawer('taken')">
-      <small>TAKEN</small>
-      <strong id="sumTakenCount">0 / 19</strong>
-      <span>Won &amp; Locked</span>
-     </button>
-     <button type="button" class="sum-box" id="sumBoxLeft" onclick="toggleSummaryDrawer('left')">
-      <small>REMAINING</small>
-      <strong id="sumLeftCount">19</strong>
-      <span id="sumNextMonthLabel">Next</span>
-     </button>
-    </div>
-    <div class="sum-drawer hidden" id="summaryDrawer"></div>
-   </div>
-
    <div class="panel hidden" id="smartSearchResultsPanel">
     <div class="section-head">
-     <h3>🔎 Quick Select &amp; Payment Actions</h3>
+     <h3>🔎 Search Results</h3>
      <div style="display:flex;gap:6px;flex-wrap:wrap">
-      <button class="action" type="button" onclick="saveSearchAsPdf()">PDF / Print</button>
+      <button class="action" type="button" onclick="saveSearchAsPdf()">PDF</button>
       <button class="secondary" type="button" onclick="saveSearchAsImage()">PNG</button>
-      <button class="secondary" type="button" onclick="clearSmartSearch(true)">Close</button>
+      <button class="secondary" type="button" onclick="clearSmartSearch()">Close</button>
      </div>
     </div>
     <div id="smartSearchResultsBody"></div>
    </div>
+
+   <!-- 3-Box Bracket: Total / Taken / Remaining -->
+   <div class="bracket-grid">
+    <button type="button" class="bracket-box" id="sumBoxAll" onclick="toggleBracket('all')">
+     <small>Total Members</small>
+     <strong id="sumAllCount">19</strong>
+     <span>All Directory</span>
+    </button>
+    <button type="button" class="bracket-box" id="sumBoxTaken" onclick="toggleBracket('taken')">
+     <small>Taken / Won</small>
+     <strong id="sumTakenCount">0/19</strong>
+     <span>Paid &amp; Locked</span>
+    </button>
+    <button type="button" class="bracket-box left" id="sumBoxLeft" onclick="toggleBracket('left')">
+     <small>Remaining</small>
+     <strong id="sumLeftCount">19</strong>
+     <span id="sumNextMonthLabel">Next</span>
+    </button>
+   </div>
+   <div class="pro-summary-card hidden" id="summaryDrawer"></div>
 
    <div class="winner-banner" id="activeWinnerBanner"></div>
    <div class="stats">
@@ -573,9 +582,10 @@ function getAuto20thCycleKey(){
 }
 const AUTO_CYCLE_KEY=getAuto20thCycleKey();
 let activeMonthKey=AUTO_CYCLE_KEY;
-let summaryTab=""; // "", "all", "taken", "left"
 let selectedSearchMemberId="";
 let smartQuery="";
+let searchOpen=false;
+let activeBracket=""; // "", "all", "taken", "left"
 let lastSearchSnapshot={query:"",matchedMonths:[],mHits:[],wHits:[],pHits:[]};
 
 const SEED_MEMBERS=[
@@ -613,11 +623,11 @@ async function runCircularLoader100(){
   else if(i<=75){setSplashStep(3);status.textContent="Syncing 20th-to-20th cycle & records..."}
   else if(i<100){setSplashStep(4);status.textContent="Preparing live dashboard & smart search..."}
   else{setSplashStep(4);status.textContent="Ready! Opening HK Committee..."}
-  const delay=(i===25||i===50||i===75)?220:(i===100?320:38);
+  const delay=(i===25||i===50||i===75)?260:(i===100?380:46);
   await wait(delay);
  }
  $("splashScreen").classList.add("fade-out");
- await wait(600);
+ await wait(650);
  $("splashScreen").classList.add("hidden");
 }
 const loaderPromise=runCircularLoader100();
@@ -625,7 +635,7 @@ const loaderPromise=runCircularLoader100();
 function applyRoleUI(){
  const admin=isAdmin();
  $("roleBadge").textContent=admin?"Admin Mode":"Read-Only Member";
- $("welcomeRoleText").textContent=admin?"♛ Hamza Khan (Admin)":"👥 Member View";
+ $("welcomeRoleText").textContent=admin?"♛ Hamza Khan (Admin)":"👥 Member View (View & Messages Only)";
  document.querySelectorAll(".admin-only").forEach(el=>el.classList.toggle("hidden",!admin));
 }
 
@@ -671,11 +681,11 @@ $("tabAdmin").addEventListener("click",()=>{
 
 function updateClock(){
  const now=new Date();
- const d=now.toLocaleDateString("en-PK",{weekday:"short",day:"numeric",month:"short"});
- const t=now.toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit"});
+ const d=now.toLocaleDateString("en-PK",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+ const t=now.toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
  $("today").textContent=`${d} • ${t}`;
 }
-updateClock();setInterval(updateClock,10000);
+updateClock();setInterval(updateClock,1000);
 
 window.toggleDotsMenu=e=>{e.stopPropagation();$("dotsMenu").classList.toggle("hidden")};
 window.closeDotsMenu=()=>$("dotsMenu").classList.add("hidden");
@@ -713,130 +723,189 @@ async function compressImage(file,maxDim=720,quality=0.72){
  });
 }
 
-window.toggleSearchBox=(forceOpen=null)=>{
- const wrap=$("searchBoxWrap");if(!wrap)return;
- const open=forceOpen!==null?forceOpen:wrap.classList.contains("hidden");
- wrap.classList.toggle("hidden",!open);
- if(open)setTimeout(()=>$("mainSmartSearch")?.focus(),40);
-};
-
 function renderCycleFilters(){
  const meta=getMonthMeta(activeMonthKey);
- $("cycleBadge").textContent=`${getMonthMeta(AUTO_CYCLE_KEY).shortLabel} (20th→20th)`;
+ $("cycleBadge").textContent=`Cycle: ${getMonthMeta(AUTO_CYCLE_KEY).shortLabel}`;
  $("monthFilterSelect").innerHTML=MONTHS.map(m=>
   `<option value="${m.key}" ${m.key===activeMonthKey?"selected":""}>${m.shortLabel}${m.key===AUTO_CYCLE_KEY?" (Current)":""}</option>`
  ).join("");
- $("guardNote").textContent=`Active: ${meta.label} • ${isAdmin()?"Admin Edit":"Read-Only"} • Duplicate Lock ON`;
+ $("guardNote").textContent=`Active Cycle: ${meta.label} (${activeMonthKey===AUTO_CYCLE_KEY?"Auto 20th Rule":"Archive View"}). ${isAdmin()?"Admin Edit Mode":"Read-Only Member Mode"}.`;
  $("activeMonthLabel1").textContent=meta.shortLabel;
  $("reportMonthHeading").textContent=`${meta.label} Summary`;
 }
 window.selectMonth=key=>{activeMonthKey=key;renderAll()};
 
-/* Single Summary Bracket Logic */
+window.toggleTopSearch=()=>{
+ searchOpen=!searchOpen;
+ $("searchBoxWrap")?.classList.toggle("hidden",!searchOpen);
+ if(!searchOpen){
+  $("smartSearchResultsPanel")?.classList.add("hidden");
+  $("searchSelectChips")?.classList.add("hidden");
+ }else{
+  setTimeout(()=>$("mainSmartSearch")?.focus(),40);
+ }
+};
+
+window.toggleBracket=tab=>{
+ activeBracket=activeBracket===tab?"":tab;
+ renderBracketDrawer();
+};
+
+function getMonthPayments(monthKey=activeMonthKey){
+ const meta=getMonthMeta(monthKey);
+ return payments.filter(p=>p.monthKey===monthKey||(!p.monthKey&&p.month===meta.label));
+}
+function getMonthWinner(monthKey=activeMonthKey){
+ const meta=getMonthMeta(monthKey);
+ return winners.find(w=>w.monthKey===monthKey||(!w.monthKey&&w.month===meta.label));
+}
+
 function getTakenAndRemaining(){
  const takenMap=new Map();
- winners.forEach(w=>{
-  const mem=members.find(m=>m.id===w.memberId);
-  const key=w.memberId||(w.memberName||"").toLowerCase();
-  if(!key)return;
-  takenMap.set(key,{
-   ...w,
-   photoUrl:w.proofPhotoUrl||mem?.photoUrl||FALLBACK_AVATAR,
-   reason:w.takeReason||w.note||"Reason not added yet"
-  });
+ MONTHS.forEach(m=>{
+  const w=getMonthWinner(m.key);
+  if(w){
+   const mem=members.find(x=>x.id===w.memberId);
+   const key=w.memberId||w.memberName||m.key;
+   if(!takenMap.has(key)){
+    takenMap.set(key,{...w,monthKey:m.key,photoUrl:w.proofPhotoUrl||mem?.photoUrl||FALLBACK_AVATAR});
+   }
+  }
  });
- const takenList=[...takenMap.values()].sort((a,b)=>String(a.monthKey||"").localeCompare(String(b.monthKey||"")));
- const takenIds=new Set(takenList.map(w=>w.memberId).filter(Boolean));
- const takenNames=new Set(takenList.map(w=>(w.memberName||"").toLowerCase()));
+ const takenList=[...takenMap.values()];
+ const takenIds=new Set(takenList.map(x=>x.memberId).filter(Boolean));
+ const takenNames=new Set(takenList.map(x=>(x.memberName||"").toLowerCase()).filter(Boolean));
  const remainingList=members.filter(m=>!takenIds.has(m.id)&&!takenNames.has((m.name||"").toLowerCase()));
  return {takenList,remainingList};
 }
 
-window.toggleSummaryDrawer=tab=>{
- summaryTab=summaryTab===tab?"":tab;
- renderSummaryBracket();
-};
+function getInstallmentDueInfo(memberId,monthKey=activeMonthKey){
+ const meta=getMonthMeta(monthKey);
+ const paid=getMonthPayments(monthKey).find(p=>p.memberId===memberId&&p.status!=="Pending");
+ if(paid)return `قسط جمع: ${meta.shortLabel} (${money(paid.amount||1500)})`;
+ return `قسط آتی ہے: ${meta.shortLabel} (${money(1500)})`;
+}
 
-function renderSummaryBracket(){
+function actionBar(monthKey,hasWinner,extraHtml=""){
+ const k=safe(monthKey);
+ return `
+  <div class="pro-actions">
+   <button type="button" class="btn-view" onclick="event.stopPropagation();viewWinner('${k}')">👁 View</button>
+   ${isAdmin()?`<button type="button" class="btn-edit" onclick="event.stopPropagation();openWinnerEditor('${k}')">✏️ Edit</button>`:""}
+   ${isAdmin()&&hasWinner?`<button type="button" class="btn-del" onclick="event.stopPropagation();unlockWinner('${k}')">🗑️ Delete</button>`:""}
+   <button type="button" class="btn-pdf" onclick="event.stopPropagation();printMonthWinnerPdf('${k}')">📄 PDF</button>
+   ${extraHtml}
+  </div>`;
+}
+
+function renderBracketDrawer(){
+ const drawer=$("summaryDrawer");
+ if(!drawer)return;
  const {takenList,remainingList}=getTakenAndRemaining();
  const total=members.length||19;
- const takenCount=takenList.length;
- const leftCount=Math.max(0,total-takenCount);
  const nextMonth=MONTHS.find(m=>!getMonthWinner(m.key))||getMonthMeta(activeMonthKey);
 
  $("sumAllCount").textContent=String(total);
- $("sumTakenCount").textContent=`${takenCount}/${total}`;
- $("sumLeftCount").textContent=String(leftCount);
- $("sumNextMonthLabel").textContent=nextMonth.shortLabel;
+ $("sumTakenCount").textContent=`${takenList.length}/${total}`;
+ $("sumLeftCount").textContent=String(Math.max(0,total-takenList.length));
+ $("sumNextMonthLabel").textContent=`Next: ${nextMonth.shortLabel}`;
 
- $("sumBoxAll").classList.toggle("active",summaryTab==="all");
- $("sumBoxTaken").classList.toggle("active",summaryTab==="taken");
- $("sumBoxLeft").classList.toggle("active",summaryTab==="left");
+ $("sumBoxAll")?.classList.toggle("active",activeBracket==="all");
+ $("sumBoxTaken")?.classList.toggle("active",activeBracket==="taken");
+ $("sumBoxLeft")?.classList.toggle("active",activeBracket==="left");
 
- const drawer=$("summaryDrawer");
- if(!summaryTab){drawer.classList.add("hidden");drawer.innerHTML="";return}
+ if(!activeBracket){
+  drawer.classList.add("hidden");drawer.innerHTML="";return;
+ }
 
  let html="";
- if(summaryTab==="all"){
-  html=`<div class="section-head" style="margin-bottom:6px"><h4>All Committee Members (${members.length})</h4><button class="secondary" onclick="toggleSummaryDrawer('all')">Hide</button></div>`+
-   (members.map((m,i)=>{
-    const isWon=winners.some(w=>w.memberId===m.id||(w.memberName||"").toLowerCase()===(m.name||"").toLowerCase());
-    return `<div class="sum-item"><div class="member-cell"><img class="avatar" src="${safe(m.photoUrl||FALLBACK_AVATAR)}" onclick="openLightbox(this.src)"><div><b>#${safe(m.memberNumber||String(i+1).padStart(2,"0"))} ${safe(m.name)}</b><div class="sum-meta">${safe(m.desiredNeed||"No special request")}</div></div></div><span class="pill ${isWon?"ok":"warn"}">${isWon?"Locked":"Open"}</span></div>`;
-   }).join("")||`<div class="sum-item">No members seeded yet.</div>`);
- }else if(summaryTab==="taken"){
-  html=`<div class="section-head" style="margin-bottom:6px"><h4>Taken / Won (${takenCount}) — Duplicate Locked</h4><button class="secondary" onclick="toggleSummaryDrawer('taken')">Hide</button></div>`+
-   (takenList.map(w=>`
-    <div class="sum-item">
-     <div class="member-cell">
-      <img class="avatar" src="${safe(w.photoUrl)}" onclick="openLightbox(this.src)">
-      <div>
-       <b>${safe(w.memberName||"Winner")}</b>
-       <div class="sum-meta">${safe(getMonthMeta(w.monthKey).shortLabel)} • ${money(w.amount||28500)}</div>
-       <div class="sum-note"><b>Reason:</b> ${safe(w.reason)}</div>
+ if(activeBracket==="all"){
+  html=`<div class="pro-summary-top"><h4>👥 Total (${members.length})</h4><div class="pro-btn-group">${isAdmin()?`<button type="button" class="action" onclick="openMemberEditor()">+ Add</button>`:""}<button type="button" class="secondary" onclick="toggleBracket('all')">Close</button></div></div>`+
+   members.map((m,i)=>{
+    const won=winners.find(w=>w.memberId===m.id);
+    return `<div class="pro-card">
+     <div class="pro-card-top">
+      <div class="member-cell">
+       <img class="avatar" src="${safe(m.photoUrl||FALLBACK_AVATAR)}" onclick="openLightbox(this.src)">
+       <div>
+        <div class="pro-row-title">#${i+1} ${safe(m.name)}</div>
+        <div class="pro-line">${won?`ملی: <b>${safe(getMonthMeta(won.monthKey).shortLabel)}</b> • Agreed ✅`:`Pending • ${safe(getInstallmentDueInfo(m.id,activeMonthKey))}`}</div>
+       </div>
       </div>
+      <span class="pill ${won?"ok":"warn"}">${won?"Taken":"Left"}</span>
      </div>
-     <div class="record-actions" style="margin:0">
-      ${isAdmin()?`<button class="edit" onclick="editTakenReason('${safe(w.monthKey)}')">Reason</button><button class="edit" onclick="openWinnerEditor('${safe(w.monthKey)}')">Edit</button>`:""}
+     <div class="pro-actions">
+      <button type="button" class="btn-view" onclick="viewMember('${m.id}')">👁 View</button>
+      ${isAdmin()?`<button type="button" class="btn-edit" onclick="openMemberEditor('${m.id}')">✏️ Edit</button>`:""}
+      ${isAdmin()?`<button type="button" class="btn-del" onclick="removeMember('${m.id}')">🗑️ Delete</button>`:""}
+      ${won?`<button type="button" class="btn-pdf" onclick="printMonthWinnerPdf('${won.monthKey}')">📄 PDF</button>`:""}
      </div>
-    </div>`).join("")||`<div class="sum-item">No committee taken yet.</div>`);
- }else if(summaryTab==="left"){
-  html=`<div class="section-head" style="margin-bottom:6px"><h4>Remaining (${leftCount}) • Next: ${safe(nextMonth.shortLabel)}</h4><button class="secondary" onclick="toggleSummaryDrawer('left')">Hide</button></div>`+
-   (remainingList.map(m=>`
-    <div class="sum-item">
+    </div>`;
+   }).join("");
+ }
+
+ if(activeBracket==="taken"){
+  html=`<div class="pro-summary-top"><h4>🏆 Taken (${takenList.length}/${total})</h4><div class="pro-btn-group">${isAdmin()?`<button type="button" class="action" onclick="openWinnerEditor('${nextMonth.key}')">+ Lock</button>`:""}<button type="button" class="secondary" onclick="toggleBracket('taken')">Close</button></div></div>`+
+   (takenList.map((w,i)=>{
+    const meta=getMonthMeta(w.monthKey);
+    const agreedTxt=w.agreed===false?"Not Agreed ❌":"Agreed ✅";
+    const wit=[w.witness1,w.witness2,w.witness3].filter(Boolean).join(", ");
+    return `<div class="pro-card">
+     <div class="pro-card-top">
+      <div class="member-cell">
+       <img class="avatar" src="${safe(w.photoUrl)}" onclick="openLightbox(this.src)">
+       <div>
+        <div class="pro-row-title">#${i+1} ${safe(w.memberName)} — <span class="pill ok">Paid / Received</span></div>
+        <div class="pro-line">Month: <b>${safe(meta.shortLabel)}</b> • Date: <b>${safe(w.date||"-")}</b> ${safe(w.time||"")} • <b>${agreedTxt}</b></div>
+        <div class="pro-line">Pool: <b>${money(w.amount||28500)}</b> • 🎁 Gift: <b>${money(w.giftAmount||0)}</b> • ${safe(getInstallmentDueInfo(w.memberId,activeMonthKey))}</div>
+        <div class="pro-row-reason"><b>Reason:</b> ${safe(w.takeReason||w.note||"Not set")} ${wit?`• <b>Witnesses:</b> ${safe(wit)}`:""}</div>
+       </div>
+      </div>
+      ${w.proofPhotoUrl?`<img class="thumb" src="${safe(w.proofPhotoUrl)}" onclick="openLightbox(this.src)">`:""}
+     </div>
+     ${actionBar(w.monthKey,true)}
+    </div>`;
+   }).join("")||`<div class="pro-card"><div class="pro-line">ابھی کوئی کمیٹی TAKEN میں نہیں ہے۔</div></div>`);
+ }
+
+ if(activeBracket==="left"){
+  html=`<div class="pro-summary-top"><h4>⏳ Remaining (${remainingList.length})</h4><button type="button" class="secondary" onclick="toggleBracket('left')">Close</button></div>`+
+   (remainingList.map((m,i)=>`<div class="pro-card">
+    <div class="pro-card-top">
      <div class="member-cell">
       <img class="avatar" src="${safe(m.photoUrl||FALLBACK_AVATAR)}" onclick="openLightbox(this.src)">
       <div>
-       <b>${safe(m.name)}</b>
-       <div class="sum-note"><b>Want / Need:</b> ${safe(m.desiredNeed||"Not set yet")}</div>
+       <div class="pro-row-title">#${i+1} ${safe(m.name)}</div>
+       <div class="pro-line">${safe(getInstallmentDueInfo(m.id,activeMonthKey))}</div>
+       <div class="pro-row-reason"><b>Need / Month:</b> ${safe(m.desiredNeed||"Not set")}</div>
       </div>
      </div>
-     <div class="record-actions" style="margin:0">
-      ${isAdmin()?`<button class="edit" onclick="editMemberNeed('${m.id}')">Need</button><button class="save-quick" onclick="openWinnerEditor('${nextMonth.key}','${m.id}')">Lock</button>`:""}
-     </div>
-    </div>`).join("")||`<div class="sum-item">All 19 committees completed.</div>`);
+     <span class="pill warn">Pending</span>
+    </div>
+    <div class="pro-actions">
+     <button type="button" class="btn-view" onclick="viewMember('${m.id}')">👁 View</button>
+     ${isAdmin()?`<button type="button" class="btn-edit" onclick="editMemberNeed('${m.id}')">✏️ Need</button>`:""}
+     ${isAdmin()?`<button type="button" class="save-quick" onclick="openWinnerEditor('${nextMonth.key}','${m.id}')">🔒 Lock</button>`:""}
+     ${isAdmin()?`<button type="button" class="btn-del" onclick="removeMember('${m.id}')">🗑️ Delete</button>`:""}
+    </div>
+   </div>`).join("")||`<div class="pro-card"><div class="pro-line">سب 19 کمیٹیاں مکمل ہو چکی ہیں۔</div></div>`);
  }
+
  drawer.innerHTML=html;
  drawer.classList.remove("hidden");
 }
 
-window.editMemberNeed=async memberId=>{
+window.editMemberNeed=async id=>{
  if(!isAdmin())return;
- const m=members.find(x=>x.id===memberId);if(!m)return;
- const val=prompt(`${m.name} — kaunsi committee chahiye / kya zaroorat hai?`,m.desiredNeed||"");
- if(val===null)return;
- await updateDoc(doc(db,"members",memberId),{desiredNeed:val.trim(),updatedAt:serverTimestamp()});
-};
-
-window.editTakenReason=async monthKey=>{
- if(!isAdmin())return;
- const w=getMonthWinner(monthKey);if(!w)return;
- const val=prompt(`${w.memberName} — yeh committee kis zaroorat/baat par li?`,w.takeReason||w.note||"");
- if(val===null)return;
- await setDoc(doc(db,"winners",`month_${monthKey}`),{takeReason:val.trim(),updatedAt:serverTimestamp()},{merge:true});
+ const m=members.find(x=>x.id===id);if(!m)return;
+ const need=prompt(`${m.name} کے لیے ضرورت / کون سی کمیٹی چاہیے؟`,m.desiredNeed||"");
+ if(need===null)return;
+ await updateDoc(doc(db,"members",id),{desiredNeed:need.trim(),updatedAt:serverTimestamp()});
 };
 
 function parseMonthTokens(tokens){
- const monthKeys=[],remaining=[];
+ const monthKeys=[];
+ const remaining=[];
  for(const t of tokens){
   const matched=MONTHS.filter(m=>m.label.toLowerCase().includes(t)||m.shortLabel.toLowerCase().includes(t)||m.key.includes(t));
   if(matched.length&&(t.length>=3||/^\d{4}$/.test(t)||/^\d{4}-\d{2}$/.test(t))){
@@ -845,6 +914,7 @@ function parseMonthTokens(tokens){
  }
  return {monthKeys,remaining};
 }
+
 window.pickSearchMonth=key=>{activeMonthKey=key;renderAll()};
 window.pickSearchMember=id=>{selectedSearchMemberId=selectedSearchMemberId===id?"":id;renderSmartSearch()};
 
@@ -866,9 +936,10 @@ window.quickSavePaidPayment=async(memberId,monthKey=activeMonthKey)=>{
 function renderSmartSearch(){
  const panel=$("smartSearchResultsPanel"),body=$("smartSearchResultsBody"),chips=$("searchSelectChips");
  const q=smartQuery.trim().toLowerCase();
- if(!q){
+ if(!searchOpen||!q){
   panel.classList.add("hidden");chips.classList.add("hidden");
-  body.innerHTML="";chips.innerHTML="";selectedSearchMemberId="";
+  body.innerHTML="";chips.innerHTML="";
+  selectedSearchMemberId="";
   lastSearchSnapshot={query:"",matchedMonths:[],mHits:[],wHits:[],pHits:[]};
   return;
  }
@@ -876,17 +947,23 @@ function renderSmartSearch(){
  const {monthKeys,remaining}=parseMonthTokens(tokens);
  const targetMonthKey=monthKeys[0]||activeMonthKey;
  const matchRemaining=text=>remaining.every(t=>String(text||"").toLowerCase().includes(t));
- const mHits=remaining.length?members.filter(m=>matchRemaining(`${m.name} ${m.phone} ${m.address} ${m.desiredNeed||""}`)):members;
+
+ const mHits=remaining.length
+  ?members.filter(m=>matchRemaining(`${m.name} ${m.phone} ${m.address} ${m.cnic} ${m.isMuslim} ${m.legalStatus} ${m.desiredNeed||""}`))
+  :members;
+
  const wHits=winners.filter(w=>{
   const meta=getMonthMeta(w.monthKey);
   if(monthKeys.length&&!monthKeys.includes(w.monthKey))return false;
-  return matchRemaining(`${w.memberName} ${w.month} ${meta.label} ${w.takeReason||""} ${w.giftNote||""}`);
+  return matchRemaining(`${w.memberName} ${w.month} ${meta.label} ${meta.shortLabel} ${w.giftNote} ${w.takeReason||""} ${w.note}`);
  });
+
  const pHits=payments.filter(p=>{
   const meta=getMonthMeta(p.monthKey);
   if(monthKeys.length&&!monthKeys.includes(p.monthKey))return false;
-  return matchRemaining(`${p.memberName} ${p.month} ${meta.label} ${p.method} ${p.collectedBy}`);
+  return matchRemaining(`${p.memberName} ${p.month} ${meta.label} ${meta.shortLabel} ${p.method} ${p.collectedBy} ${p.refNo} ${p.note}`);
  });
+
  lastSearchSnapshot={query:smartQuery.trim(),matchedMonths:monthKeys,mHits,wHits,pHits};
 
  const chipHtml=[];
@@ -902,53 +979,81 @@ function renderSmartSearch(){
 
  const filteredMembers=selectedSearchMemberId?mHits.filter(m=>m.id===selectedSearchMemberId):mHits.slice(0,8);
  const html=[];
+
  if(monthKeys.length){
   const mLabels=monthKeys.map(k=>getMonthMeta(k).label).join(", ");
   const monthPaidTotal=pHits.filter(p=>p.status!=="Pending").reduce((s,p)=>s+Number(p.amount||0),0);
-  html.push(`<div class="gift-showcase">📅 <b>${safe(mLabels)}</b> · Paid: <b>${pHits.length}</b> · Total: <b>${money(monthPaidTotal)}</b></div>`);
+  html.push(`<div class="gift-showcase">📅 <b>Selected Month: ${safe(mLabels)}</b> · Paid: <b>${pHits.length}</b> · Total: <b>${money(monthPaidTotal)}</b></div>`);
  }
+
  if(wHits.length){
-  html.push(wHits.map(w=>`<div class="activity"><div>🏆 <b>${safe(w.memberName)}</b> — ${safe(getMonthMeta(w.monthKey).label)} <small>🎁 Gift: <b>${money(w.giftAmount||0)}</b> · ${safe(w.takeReason||w.note||"")}</small></div><button class="mini-btn edit" onclick="viewWinner('${w.monthKey}')">View</button></div>`).join(""));
+  html.push(wHits.map(w=>{
+   const gAmt=Number(w.giftAmount||0);
+   return `<div class="activity"><div>🏆 <b>${safe(w.memberName)}</b> — ${safe(getMonthMeta(w.monthKey).label)} <small>Pool: ${money(w.amount||28500)} · 🎁 Gift: <b>${money(gAmt)}</b></small></div>${actionBar(w.monthKey,true)}</div>`;
+  }).join(""));
  }
+
  if(filteredMembers.length){
   html.push(filteredMembers.map(m=>{
    const pay=getMonthPayments(targetMonthKey).find(p=>p.memberId===m.id&&p.status!=="Pending");
-   return `<div class="activity"><div>👤 <b>${safe(m.name)}</b> — <span class="pill ${pay?"ok":"warn"}">${pay?"Paid "+money(pay.amount):"Unpaid"}</span><small>${safe(m.desiredNeed||"")}</small></div><div class="record-actions" style="margin:0">${isAdmin()?(pay?`<button class="edit" onclick="activeMonthKey='${targetMonthKey}';openPaymentEditor('${pay.id}')">Edit</button>`:`<button class="save-quick" onclick="quickSavePaidPayment('${m.id}','${targetMonthKey}')">+ Paid</button>`):""}</div></div>`;
+   return `<div class="activity">
+    <div>👤 <b>${safe(m.name)}</b> — <span class="pill ${pay?"ok":"warn"}">${pay?"Paid "+money(pay.amount):"Unpaid ("+safe(getMonthMeta(targetMonthKey).shortLabel)+")"}</span><small>${safe(getMonthMeta(targetMonthKey).label)}${pay?` · ${safe(pay.method||"Cash")} · ${safe(pay.date||"")}`:""}</small></div>
+    <div class="record-actions" style="margin:0">
+     ${isAdmin()?(pay
+      ?`<button class="edit" onclick="activeMonthKey='${targetMonthKey}';openPaymentEditor('${pay.id}')">Edit</button><button class="del" onclick="removePayment('${pay.id}')">Delete</button>`
+      :`<button class="save-quick" onclick="quickSavePaidPayment('${m.id}','${targetMonthKey}')">+ Save Paid</button>`
+     ):""}
+    </div>
+   </div>`;
   }).join(""));
  }
- if(!html.length)html.push(`<div class="activity"><div>No match for "<b>${safe(smartQuery)}</b>".</div></div>`);
+
+ if(!html.length){
+  html.push(`<div class="activity"><div>No exact matching record found for "<b>${safe(smartQuery)}</b>".</div></div>`);
+ }
  body.innerHTML=html.join("");
  panel.classList.remove("hidden");
 }
 window.handleSmartSearch=val=>{smartQuery=val||"";renderSmartSearch()};
-window.clearSmartSearch=(collapse=false)=>{smartQuery="";selectedSearchMemberId="";if($("mainSmartSearch"))$("mainSmartSearch").value="";renderSmartSearch();if(collapse)toggleSearchBox(false)};
+window.clearSmartSearch=()=>{smartQuery="";selectedSearchMemberId="";$("mainSmartSearch").value="";renderSmartSearch()};
 
 window.saveSearchAsPdf=()=>{
  const {query,matchedMonths,mHits,wHits,pHits}=lastSearchSnapshot;
- if(!query){alert("Type a name or month first.");return}
+ if(!query){alert("Type a name or month in the search box first.");return}
+ const mHeader=matchedMonths.length?` | Month Filter: ${matchedMonths.map(k=>getMonthMeta(k).label).join(", ")}`:"";
  const rows=[
-  ...wHits.map(w=>`<tr><td>Winner</td><td><b>${safe(w.memberName)}</b></td><td>${safe(getMonthMeta(w.monthKey).label)}</td><td>${safe(w.takeReason||w.note||"-")}</td></tr>`),
-  ...mHits.map(m=>`<tr><td>Member</td><td><b>${safe(m.name)}</b></td><td>${safe(m.phone||"-")}</td><td>${safe(m.desiredNeed||"-")}</td></tr>`),
-  ...pHits.map(p=>`<tr><td>Payment</td><td><b>${safe(p.memberName)}</b></td><td>${safe(getMonthMeta(p.monthKey).label)}</td><td>${money(p.amount)} (${safe(p.method||"Cash")})</td></tr>`)
+  ...wHits.map(w=>`<tr><td>Winner</td><td><b>${safe(w.memberName)}</b></td><td>${safe(getMonthMeta(w.monthKey).label)}</td><td>${money(w.amount||28500)} | Gift: ${money(w.giftAmount||0)}</td></tr>`),
+  ...mHits.map(m=>`<tr><td>Member</td><td><b>${safe(m.name)}</b></td><td>${safe(m.isMuslim||"Not Specified")} / ${safe(m.legalStatus||"Standard")}</td><td>${safe(m.phone||"-")}</td></tr>`),
+  ...pHits.map(p=>`<tr><td>Payment</td><td><b>${safe(p.memberName)}</b></td><td>${safe(getMonthMeta(p.monthKey).label)}</td><td>${money(p.amount)} (${safe(p.method||"Cash")} · ${safe(p.date||"")})</td></tr>`)
  ].join("");
- const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Search Report</title><style>body{font-family:Arial;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #dce4f1;padding:7px;font-size:12px}th{background:#061b3d;color:#fff}@media print{.actions{display:none}}</style></head><body><div class="actions"><button onclick="window.print()">Print / Save PDF</button></div><h2>HK Committee — ${safe(query)}</h2><table><thead><tr><th>Type</th><th>Name</th><th>Month/Info</th><th>Details</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
- const t=window.open("","_blank");if(!t)return;t.document.write(html);t.document.close();
+ const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>HK Committee Search - ${safe(query)}</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#102448}h1{color:#061b3d;font-size:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #dce4f1;padding:7px 9px;font-size:12px;text-align:left}th{background:#061b3d;color:#fff}@media print{.actions{display:none}}</style></head><body><div class="actions"><button onclick="window.print()">Print / Save PDF</button> <button onclick="window.close()">Close</button></div><h1>HK Committee — Search Report: ${safe(query)}</h1><table><thead><tr><th>Type</th><th>Name</th><th>Month / Status</th><th>Details</th></tr></thead><tbody>${rows||'<tr><td colspan="4">No records found.</td></tr>'}</tbody></table></body></html>`;
+ const winTab=window.open("","_blank");if(!winTab){alert("Allow popups to save PDF.");return}
+ winTab.document.open();winTab.document.write(html);winTab.document.close();
 };
 
 window.saveSearchAsImage=()=>{
- const {query,wHits,mHits,pHits}=lastSearchSnapshot;
- if(!query){alert("Type a name or month first.");return}
- const lines=[`HK COMMITTEE — ${query}`,`Winners: ${wHits.length} | Members: ${mHits.length} | Payments: ${pHits.length}`,...wHits.map(w=>`W: ${w.memberName} (${getMonthMeta(w.monthKey).shortLabel})`),...mHits.map(m=>`M: ${m.name} - ${m.desiredNeed||""}`)];
- const c=document.createElement("canvas");c.width=900;c.height=Math.max(260,80+lines.length*32);
- const ctx=c.getContext("2d");ctx.fillStyle="#061b3d";ctx.fillRect(0,0,c.width,c.height);
- ctx.fillStyle="#ffd86b";ctx.font="bold 22px Arial";lines.forEach((l,i)=>ctx.fillText(l,30,50+i*32));
- const a=document.createElement("a");a.download=`HK_${query}.png`;a.href=c.toDataURL("image/png");a.click();
+ const {query,matchedMonths,mHits,wHits,pHits}=lastSearchSnapshot;
+ if(!query){alert("Type a name or month in the search box first.");return}
+ const lines=[`HK COMMITTEE — SEARCH: ${query}`,`--------------------------------------------------`];
+ wHits.forEach(w=>lines.push(`WINNER: ${w.memberName} | ${getMonthMeta(w.monthKey).label} | ${money(w.amount||28500)} | Gift: ${money(w.giftAmount||0)}`));
+ mHits.forEach(m=>lines.push(`MEMBER: ${m.name} | ${m.phone||"-"}`));
+ pHits.forEach(p=>lines.push(`PAID: ${p.memberName} | ${getMonthMeta(p.monthKey).shortLabel} | ${money(p.amount)}`));
+ const canvas=document.createElement("canvas");
+ canvas.width=1100;canvas.height=Math.max(260,110+lines.length*34);
+ const ctx=canvas.getContext("2d");
+ ctx.fillStyle="#061b3d";ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle="#ffd86b";ctx.font="bold 24px Arial";
+ lines.forEach((ln,i)=>ctx.fillText(ln,36,56+i*34));
+ const a=document.createElement("a");
+ a.download=`HK_Committee_${query.replace(/\s+/g,"_")}.png`;
+ a.href=canvas.toDataURL("image/png");
+ a.click();
 };
 
 $("memberEnterBtn").addEventListener("click",async()=>{
  const enteredCode=$("memberCode").value.trim();
  if(!enteredCode){$("loginError").textContent="Please enter a registration number.";return}
- $("loginError").textContent="Verifying...";
+ $("loginError").textContent="Verifying registration number...";
  try{
   const snap=await getDoc(doc(db,"access_codes","member_code"));
   const savedCode=snap.exists()?String(snap.data().code||"").trim():FALLBACK_MEMBER_CODE;
@@ -1019,15 +1124,6 @@ window.seedDefaultMembers=async()=>{
  alert("19 members seeded online.");
 };
 
-function getMonthPayments(monthKey=activeMonthKey){
- const meta=getMonthMeta(monthKey);
- return payments.filter(p=>p.monthKey===monthKey||(!p.monthKey&&p.month===meta.label));
-}
-function getMonthWinner(monthKey=activeMonthKey){
- const meta=getMonthMeta(monthKey);
- return winners.find(w=>w.monthKey===monthKey||(!w.monthKey&&w.month===meta.label));
-}
-
 function renderDashboard(){
  const meta=getMonthMeta(activeMonthKey),total=members.length;
  const mPayments=getMonthPayments(activeMonthKey),paidPayments=mPayments.filter(p=>p.status!=="Pending");
@@ -1044,14 +1140,11 @@ function renderDashboard(){
    <img class="avatar" src="${safe(win?.proofPhotoUrl||winMember?.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)">
    <div>
     <small style="color:#ffd45c;font-weight:bold">${safe(meta.label.toUpperCase())} WINNER</small>
-    <div style="font-size:15px;font-weight:bold">${win?safe(win.memberName)+" ("+safe(win.status||"Successful")+")":"Not Locked Yet"}</div>
+    <div style="font-size:16px;font-weight:bold">${win?safe(win.memberName)+" ("+safe(win.status||"Successful")+")":"Not Locked Yet"}</div>
     ${win?`<div style="margin-top:4px"><span class="pill gift">🎁 Gift to Hamza: ${money(giftAmt)}</span></div>`:""}
    </div>
   </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-   ${win?`<button class="secondary" onclick="viewWinner('${activeMonthKey}')">Details</button>`:""}
-   ${isAdmin()?`<button class="action" onclick="openWinnerEditor('${activeMonthKey}')">${win?"Edit / Gift":"Lock Winner"}</button>`:""}
-  </div>`;
+  <div class="pro-btn-group">${actionBar(activeMonthKey,Boolean(win))}</div>`;
 
  $("totalMembers").textContent=total;$("totalCollection").textContent=money(collectionTotal);
  $("paidMembers").textContent=paidIds.size;$("paidPercent").textContent=(total?paidIds.size/total*100:0).toFixed(1)+"%";
@@ -1066,16 +1159,16 @@ function renderDashboard(){
 
  const recent=[...mPayments].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).slice(0,5);
  $("recentActivity").innerHTML=recent.length
-  ?recent.map(p=>`<div class="activity" style="cursor:pointer" onclick="viewPayment('${p.id}')"><div>📢 <b>${safe(p.memberName||"Member")}</b> — ${safe(p.status||"Paid")} <small>${safe(meta.shortLabel)} · ${safe(p.date||"")} · ${safe(p.method||"Cash")} · ${money(p.amount)}</small></div><div class="record-actions" style="margin:0">${isAdmin()?`<button class="edit" onclick="event.stopPropagation();openPaymentEditor('${p.id}')">Edit</button><button class="del" onclick="event.stopPropagation();removePayment('${p.id}')">Delete</button>`:""}</div></div>`).join("")
+  ?recent.map(p=>`<div class="activity" style="cursor:pointer" onclick="viewPayment('${p.id}')"><div>📢 <b>${safe(p.memberName||"Member")}</b> — ${safe(p.status||"Paid")} <small>${safe(meta.shortLabel)} · ${safe(p.date||"")} · ${safe(p.time||"")} · ${safe(p.method||"Cash")} · ${money(p.amount)}</small></div><div class="record-actions" style="margin:0">${isAdmin()?`<button class="edit" onclick="event.stopPropagation();openPaymentEditor('${p.id}')">Edit</button><button class="del" onclick="event.stopPropagation();removePayment('${p.id}')">Delete</button>`:""}</div></div>`).join("")
   :`<div class="activity"><div>No payments in ${safe(meta.shortLabel)} yet.</div></div>`;
 }
 
 function renderMembers(){
  const q=($("memberSearch")?.value||"").toLowerCase(),mPayments=getMonthPayments(activeMonthKey);
- const list=members.filter(m=>`${m.name||""} ${m.phone||""} ${m.address||""} ${m.cnic||""} ${m.desiredNeed||""}`.toLowerCase().includes(q));
+ const list=members.filter(m=>`${m.name||""} ${m.phone||""} ${m.address||""} ${m.cnic||""} ${m.isMuslim||""} ${m.legalStatus||""}`.toLowerCase().includes(q));
  $("memberTableBody").innerHTML=list.map((m,i)=>{
   const paid=mPayments.some(p=>p.memberId===m.id&&p.status!=="Pending"),won=winners.find(w=>w.memberId===m.id);
-  return `<tr class="clickable" onclick="viewMember('${m.id}')"><td>${safe(m.memberNumber||String(i+1).padStart(2,"0"))}</td><td><div class="member-cell"><img class="avatar" src="${safe(m.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)"><div><b>${safe(m.name||"Unnamed")}</b><small style="display:block;color:var(--muted)">${safe(m.desiredNeed||m.phone||"No note")}</small></div></div></td><td>${won?`<span class="pill ok">Won ${safe(getMonthMeta(won.monthKey).shortLabel)}</span>`:`<span class="pill warn">Pending</span>`}</td><td><span class="pill ${paid?"ok":"warn"}">${paid?"Paid":"Pending"}</span></td></tr>`;
+  return `<tr class="clickable" onclick="viewMember('${m.id}')"><td>${safe(m.memberNumber||String(i+1).padStart(2,"0"))}</td><td><div class="member-cell"><img class="avatar" src="${safe(m.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)"><div><b>${safe(m.name||"Unnamed")}</b><small style="display:block;color:var(--muted)">${safe(m.phone||"No phone")} · ${safe(getInstallmentDueInfo(m.id,activeMonthKey))}</small></div></div></td><td>${won?`<span class="pill ok">Won ${safe(getMonthMeta(won.monthKey).shortLabel)}</span>`:`<span class="pill warn">Pending</span>`}</td><td><span class="pill ${paid?"ok":"warn"}">${paid?"Paid":"Pending"}</span></td></tr>`;
  }).join("")||'<tr><td colspan="4">No members found.</td></tr>';
 }
 
@@ -1086,12 +1179,12 @@ window.viewMember=id=>{
  openModal(`Member #${safe(m.memberNumber||"-")}`,`
   <div style="text-align:center;margin-bottom:12px"><img class="avatar" style="width:74px;height:74px" src="${safe(m.photoUrl||FALLBACK_AVATAR)}" onclick="openLightbox(this.src)"></div>
   <div class="kv"><span>Name</span><b>${safe(m.name)}</b></div>
-  <div class="kv"><span>Desired Committee / Need</span><b>${safe(m.desiredNeed||"-")}</b></div>
+  <div class="kv"><span>Installment</span><b>${safe(getInstallmentDueInfo(m.id,activeMonthKey))}</b></div>
+  <div class="kv"><span>Need / Desired Month</span><b>${safe(m.desiredNeed||"-")}</b></div>
   <div class="kv"><span>Phone</span><b>${safe(m.phone||"-")}</b></div>
-  <div class="kv"><span>Address</span><b>${safe(m.address||"-")}</b></div>
   <div class="kv"><span>Paid Months</span><b>${mPayList.length} / 19</b></div>
-  <div class="kv"><span>Committee Won</span><b>${wonList.length?wonList.map(w=>getMonthMeta(w.monthKey).shortLabel).join(", "):"Not Won Yet"}</b></div>
-  ${isAdmin()?`<div class="modal-actions"><button class="action" onclick="closeModal();openMemberEditor('${m.id}')">Edit Profile &amp; Photo</button><button class="del" style="padding:10px 14px;border-radius:10px;border:0" onclick="removeMember('${m.id}');closeModal()">Delete</button></div>`:""}`);
+  <div class="kv"><span>Committee Won</span><b>${wonList.length?wonList.map(w=>`${getMonthMeta(w.monthKey).shortLabel} (${money(w.amount||28500)})`).join(", "):"Not Won Yet"}</b></div>
+  ${isAdmin()?`<div class="modal-actions"><button class="action" onclick="closeModal();openMemberEditor('${m.id}')">Edit</button><button class="btn-del" onclick="removeMember('${m.id}');closeModal()">Delete</button></div>`:""}`);
 };
 
 window.openMemberEditor=(id=null)=>{
@@ -1099,9 +1192,12 @@ window.openMemberEditor=(id=null)=>{
  const m=id?members.find(x=>x.id===id):{};
  openModal(id?"Edit Member":"Add Member",`<form id="memberFormEl">
   <div class="field"><label>Full Name</label><input name="name" value="${safe(m.name||"")}" required></div>
-  <div class="field"><label>Desired Committee / Need (Optional)</label><input name="desiredNeed" value="${safe(m.desiredNeed||"")}" placeholder="e.g. Wants April / School Fee"></div>
+  <div class="field"><label>Need / Desired Month (Optional)</label><input name="desiredNeed" value="${safe(m.desiredNeed||"")}" placeholder="e.g. Medical / Jan 2027"></div>
   <div class="field"><label>Phone Number (Optional)</label><input name="phone" value="${safe(m.phone||"")}" placeholder="03xx-xxxxxxx"></div>
   <div class="field"><label>Address (Optional)</label><input name="address" value="${safe(m.address||"")}"></div>
+  <div class="field"><label>Muslim? (Optional)</label><select name="isMuslim"><option ${!m.isMuslim||m.isMuslim==="Not Specified"?"selected":""}>Not Specified</option><option ${m.isMuslim==="Yes (Muslim)"?"selected":""}>Yes (Muslim)</option><option ${m.isMuslim==="No"?"selected":""}>No</option></select></div>
+  <div class="field"><label>Legal Status (Optional)</label><select name="legalStatus"><option ${!m.legalStatus||m.legalStatus==="Verified / Standard"?"selected":""}>Verified / Standard</option><option ${m.legalStatus==="Agreed & Signed"?"selected":""}>Agreed &amp; Signed</option></select></div>
+  <div class="field"><label>CNIC (Optional)</label><input name="cnic" value="${safe(m.cnic||"")}"></div>
   <div class="field"><label>Committee Number (Optional)</label><input name="memberNumber" value="${safe(m.memberNumber||"")}"></div>
   <div class="field"><label>Profile Photo (Optional)</label><input name="photoFile" type="file" accept="image/*"></div>
   <div class="modal-actions"><button class="primary" type="submit" id="memberSaveBtn">Save Member</button><button class="secondary" type="button" onclick="closeModal()">Cancel</button></div>
@@ -1111,7 +1207,7 @@ window.openMemberEditor=(id=null)=>{
   const btn=$("memberSaveBtn");if(btn){btn.disabled=true;btn.textContent="Saving..."}
   const fd=new FormData(e.target),file=fd.get("photoFile");
   const photoUrl=file&&file.size?await compressImage(file,320,0.75):(m.photoUrl||"");
-  const data={name:fd.get("name").trim(),desiredNeed:fd.get("desiredNeed").trim(),phone:fd.get("phone").trim(),address:fd.get("address").trim(),memberNumber:fd.get("memberNumber").trim(),photoUrl,active:true,role:"member",updatedAt:serverTimestamp()};
+  const data={name:fd.get("name").trim(),desiredNeed:fd.get("desiredNeed").trim(),phone:fd.get("phone").trim(),address:fd.get("address").trim(),isMuslim:fd.get("isMuslim"),legalStatus:fd.get("legalStatus"),cnic:fd.get("cnic").trim(),memberNumber:fd.get("memberNumber").trim(),photoUrl,active:true,role:"member",updatedAt:serverTimestamp()};
   try{if(id)await updateDoc(doc(db,"members",id),data);else{data.joinDate="01 February 2026";data.createdAt=serverTimestamp();await addDoc(collection(db,"members"),data)}closeModal()}
   catch(err){if(btn){btn.disabled=false;btn.textContent="Save Member"}alert(err.message)}
  };
@@ -1121,7 +1217,8 @@ window.removeMember=async id=>{if(!isAdmin()||!confirm("Delete this member?"))re
 function renderCalendar(){
  $("calendarList").innerHTML=MONTHS.map(m=>{
   const mp=getMonthPayments(m.key).filter(p=>p.status!=="Pending"),collected=mp.reduce((s,p)=>s+Number(p.amount||0),0),win=getMonthWinner(m.key);
-  return `<div class="bracket" onclick="selectMonth('${m.key}');showPage('payments')" style="cursor:pointer"><div class="section-head" style="margin-bottom:4px"><h4>${safe(m.label)}</h4><span class="pill ${win?"ok":"warn"}">${win?"Locked":"Open"}</span></div><p>Winner: <b>${safe(win?.memberName||"Pending")}</b> · Collected: <b>${money(collected)}</b> / Rs. 28,500</p></div>`;
+  const gAmt=Number(win?.giftAmount||0);
+  return `<div class="bracket" onclick="selectMonth('${m.key}');showPage('payments')" style="cursor:pointer"><div class="section-head" style="margin-bottom:4px"><h4>${safe(m.label)}</h4><span class="pill ${win?"ok":"warn"}">${win?"Locked":"Open"}</span></div><p>Winner: <b>${safe(win?.memberName||"Pending")}</b> · Collected: <b>${money(collected)}</b> / Rs. 28,500${gAmt>0?` · 🎁 Gift: <b>${money(gAmt)}</b>`:""}</p>${actionBar(m.key,Boolean(win))}</div>`;
  }).join("");
 }
 
@@ -1132,14 +1229,18 @@ function renderPayments(){
   const mp=getMonthPayments(m.key).filter(p=>(p.memberName||"").toLowerCase().includes(q)||m.label.toLowerCase().includes(q));
   const paidList=mp.filter(p=>p.status!=="Pending");
   const totalAmt=paidList.reduce((s,p)=>s+Number(p.amount||0),0);
+  const gAmt=Number(win?.giftAmount||0);
+  const thumbs=paidList.filter(p=>p.receiptUrl).slice(0,5).map(p=>`<img class="thumb" src="${safe(p.receiptUrl)}" onclick="event.stopPropagation();openLightbox(this.src)">`).join("");
   return `<div class="bracket" style="cursor:pointer" onclick="openMonthHistoryModal('${m.key}')">
    <div class="section-head" style="margin-bottom:6px">
-    <div><h4>${safe(m.label)} Bracket</h4><small style="color:var(--muted)">Winner: <b>${safe(win?.memberName||"Pending")}</b> · Paid: <b>${paidList.length}/${members.length||19}</b> · Total: <b>${money(totalAmt)}</b></small></div>
+    <div><h4>${safe(m.label)} Bracket</h4><small style="color:var(--muted)">Winner: <b>${safe(win?.memberName||"Pending")}</b> · Paid: <b>${paidList.length}/${members.length||19}</b> · Total: <b>${money(totalAmt)}</b>${win?` · 🎁 Gift: <b>${money(gAmt)}</b>`:""}</small></div>
     <span class="pill ${win?"ok":"warn"}">${win?"Completed":"Active"}</span>
    </div>
+   ${thumbs?`<div class="photo-strip">${thumbs}</div>`:""}
    <div class="record-actions" onclick="event.stopPropagation()">
-    ${isAdmin()?`<button class="edit" onclick="selectMonth('${m.key}');openPaymentEditor()">+ Add Receipt</button><button class="edit" onclick="openWinnerEditor('${m.key}')">Edit Winner</button>`:""}
-    <button class="edit" onclick="printMonthWinnerPdf('${m.key}')">PDF / Print</button>
+    <button class="edit" onclick="openMonthHistoryModal('${m.key}')">Open Month</button>
+    ${isAdmin()?`<button class="edit" onclick="selectMonth('${m.key}');openPaymentEditor()">+ Add Receipt</button>`:""}
+    ${actionBar(m.key,Boolean(win))}
    </div>
   </div>`;
  }).join("");
@@ -1148,15 +1249,26 @@ function renderPayments(){
 window.openMonthHistoryModal=monthKey=>{
  const meta=getMonthMeta(monthKey),win=getMonthWinner(monthKey);
  const paidList=getMonthPayments(monthKey).filter(p=>p.status!=="Pending");
+ const gAmt=Number(win?.giftAmount||0);
  const rows=paidList.length
-  ?paidList.map(p=>`<div class="activity"><div><b>${safe(p.memberName)}</b><small>${money(p.amount)} · ${safe(p.method||"Cash")} · ${safe(p.date||"")}</small></div></div>`).join("")
+  ?paidList.map(p=>{
+    const mem=members.find(x=>x.id===p.memberId);
+    return `<div class="activity" onclick="viewPayment('${p.id}')" style="cursor:pointer"><div class="member-cell"><img class="avatar" src="${safe(mem?.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)"><div><b>${safe(p.memberName)}</b><small>${money(p.amount)} · ${safe(p.method||"Cash")} · ${safe(p.date||"")}</small></div></div>${isAdmin()?`<div style="display:flex;gap:6px"><button class="edit" style="border:0;padding:5px 8px;border-radius:7px;font-size:11px;font-weight:bold" onclick="event.stopPropagation();activeMonthKey='${monthKey}';closeModal();openPaymentEditor('${p.id}')">Edit</button><button class="del" style="border:0;padding:5px 8px;border-radius:7px;font-size:11px;font-weight:bold" onclick="event.stopPropagation();removePayment('${p.id}').then(()=>openMonthHistoryModal('${monthKey}'))">Del</button></div>`:""}</div>`;
+   }).join("")
   :`<div class="activity"><div>No payments recorded for ${safe(meta.label)}.</div></div>`;
- openModal(`${meta.label} — Full History`,`<div class="gift-showcase">🏆 Winner: <b>${safe(win?.memberName||"Not Locked Yet")}</b></div><div style="margin-top:10px">${rows}</div>`);
+ openModal(`${meta.label} — Full History`,`
+  <div class="gift-showcase">
+   <div>🏆 Winner: <b>${safe(win?.memberName||"Not Locked Yet")}</b></div>
+   <div>🎁 Gift to Hamza: <b>${money(gAmt)}</b>${win?.giftNote?` — ${safe(win.giftNote)}`:""}</div>
+  </div>
+  <div style="margin-top:10px">${rows}</div>
+  <div class="modal-actions">${actionBar(monthKey,Boolean(win))}</div>
+ `);
 };
 
 window.viewPayment=id=>{
- const p=payments.find(x=>x.id===id);if(!p)return;
- openModal("Payment Receipt Details",`<div class="kv"><span>Member</span><b>${safe(p.memberName||"-")}</b></div><div class="kv"><span>Month</span><b>${safe(p.month||"-")}</b></div><div class="kv"><span>Amount</span><b>${money(p.amount)}</b></div><div class="kv"><span>Method</span><b>${safe(p.method||"Cash")}</b></div>`);
+ const p=payments.find(x=>x.id===id);if(!p)return;const m=members.find(x=>x.id===p.memberId);
+ openModal("Payment Receipt Details",`<div style="text-align:center;margin-bottom:12px"><img class="avatar" style="width:72px;height:72px" src="${safe(m?.photoUrl||FALLBACK_AVATAR)}" onclick="openLightbox(this.src)"></div><div class="kv"><span>Member</span><b>${safe(p.memberName||"-")}</b></div><div class="kv"><span>Month</span><b>${safe(p.month||getMonthMeta(p.monthKey).label)}</b></div><div class="kv"><span>Amount</span><b>${money(p.amount)}</b></div><div class="kv"><span>Date &amp; Time</span><b>${safe(p.date||"-")} • ${safe(p.time||"-")}</b></div><div class="kv"><span>Method</span><b>${safe(p.method||"Cash")}</b></div>${p.receiptUrl?`<div style="margin-top:12px;text-align:center"><img src="${safe(p.receiptUrl)}" style="max-width:100%;max-height:220px;border-radius:12px" onclick="openLightbox(this.src)"></div>`:""}`);
 };
 
 window.openPaymentEditor=(id=null,presetMemberId="")=>{
@@ -1166,24 +1278,16 @@ window.openPaymentEditor=(id=null,presetMemberId="")=>{
  const paidMemberIds=new Set(getMonthPayments(activeMonthKey).filter(x=>x.status!=="Pending"&&x.id!==id).map(x=>x.memberId));
  const availableMembers=members.filter(m=>!paidMemberIds.has(m.id)||m.id===p.memberId);
  if(!id&&!availableMembers.length){alert(`All members have already paid for ${meta.label}.`);return}
- openModal(id?`Edit Payment (${meta.shortLabel})`:`Add Payment (${meta.shortLabel})`,`<form id="paymentFormEl">
-  <div class="field"><label>Member</label><select name="memberId" required>${availableMembers.map(m=>`<option value="${m.id}" ${m.id===p.memberId?"selected":""}>${safe(m.name)}</option>`).join("")}</select></div>
-  <div class="field"><label>Amount (Rs.)</label><input name="amount" type="number" value="${safe(p.amount??1500)}" required></div>
-  <div class="field"><label>Method</label><select name="method"><option ${p.method==="Cash"?"selected":""}>Cash</option><option ${p.method==="JazzCash"?"selected":""}>JazzCash</option><option ${p.method==="EasyPaisa"?"selected":""}>EasyPaisa</option><option ${p.method==="Bank Transfer"?"selected":""}>Bank Transfer</option></select></div>
-  <div class="field"><label>Date</label><input name="date" type="date" value="${safe(p.date||`${activeMonthKey}-05`)}" required></div>
-  <div class="field"><label>Status</label><select name="status"><option ${p.status==="Paid"?"selected":""}>Paid</option><option ${p.status==="Pending"?"selected":""}>Pending</option></select></div>
-  <div class="field"><label>Receipt Photo (Optional)</label><input name="receiptFile" type="file" accept="image/*"></div>
-  <div class="modal-actions"><button class="primary" type="submit" id="paymentSaveBtn">Save Payment</button></div>
- </form>`);
+ openModal(id?`Edit Payment (${meta.shortLabel})`:`Add Payment (${meta.shortLabel})`,`<form id="paymentFormEl"><div class="field"><label>Member</label><select name="memberId" required>${availableMembers.map(m=>`<option value="${m.id}" ${m.id===p.memberId?"selected":""}>${safe(m.name)}</option>`).join("")}</select></div><div class="field"><label>Amount (Rs.)</label><input name="amount" type="number" value="${safe(p.amount??1500)}" required></div><div class="field"><label>Method</label><select name="method"><option ${p.method==="Cash"?"selected":""}>Cash</option><option ${p.method==="JazzCash"?"selected":""}>JazzCash</option><option ${p.method==="EasyPaisa"?"selected":""}>EasyPaisa</option><option ${p.method==="Bank Transfer"?"selected":""}>Bank Transfer</option></select></div><div class="field"><label>Date</label><input name="date" type="date" value="${safe(p.date||`${activeMonthKey}-05`)}" required></div><div class="field"><label>Time</label><input name="time" value="${safe(p.time||nowTime)}"></div><div class="field"><label>Receipt Photo (Optional)</label><input name="receiptFile" type="file" accept="image/*"></div><div class="modal-actions"><button class="primary" type="submit" id="paymentSaveBtn">Save Payment</button><button class="secondary" type="button" onclick="closeModal()">Cancel</button></div></form>`);
  $("paymentFormEl").onsubmit=async e=>{
   e.preventDefault();
   const btn=$("paymentSaveBtn");if(btn){btn.disabled=true;btn.textContent="Saving..."}
-  const fd=new FormData(e.target),memberId=fd.get("memberId");
+  const fd=new FormData(e.target),dateVal=String(fd.get("date")||""),memberId=fd.get("memberId");
   const dup=getMonthPayments(activeMonthKey).find(x=>x.memberId===memberId&&x.id!==id&&x.status!=="Pending");
-  if(dup){if(btn){btn.disabled=false;btn.textContent="Save Payment"}alert("Duplicate payment blocked for this month.");return}
+  if(dup){if(btn){btn.disabled=false;btn.textContent="Save Payment"}alert("Duplicate payment blocked.");return}
   const member=members.find(m=>m.id===memberId),file=fd.get("receiptFile");
   const receiptUrl=file&&file.size?await compressImage(file,800,0.72):(p.receiptUrl||"");
-  const data={monthKey:activeMonthKey,month:meta.label,memberId:member?.id||"",memberName:member?.name||"",amount:Number(fd.get("amount")||1500),method:fd.get("method")||"Cash",date:String(fd.get("date")||""),time:nowTime,collectedBy:"Hamza Khan",receivedBy:"Committee Pool",status:fd.get("status"),receiptUrl,updatedAt:serverTimestamp()};
+  const data={monthKey:activeMonthKey,month:meta.label,memberId:member?.id||"",memberName:member?.name||"",amount:Number(fd.get("amount")||1500),method:fd.get("method")||"Cash",date:dateVal,time:fd.get("time"),collectedBy:"Hamza Khan",receivedBy:"Committee Pool",status:"Paid",receiptUrl,updatedAt:serverTimestamp()};
   try{if(id)await updateDoc(doc(db,"payments",id),data);else{data.createdAt=serverTimestamp();await addDoc(collection(db,"payments"),data)}closeModal()}
   catch(err){if(btn){btn.disabled=false;btn.textContent="Save Payment"}alert(err.message)}
  };
@@ -1203,20 +1307,20 @@ function renderWinners(){
  const q=($("winnerSearch")?.value||"").toLowerCase();
  $("winnerList").innerHTML=MONTHS.filter(m=>{
   const w=getMonthWinner(m.key);
-  return m.label.toLowerCase().includes(q)||(w?.memberName||"").toLowerCase().includes(q)||(w?.takeReason||"").toLowerCase().includes(q);
+  return m.label.toLowerCase().includes(q)||(w?.memberName||"").toLowerCase().includes(q)||(w?.giftNote||"").toLowerCase().includes(q);
  }).map(m=>{
   const w=getMonthWinner(m.key),mem=w?members.find(x=>x.id===w.memberId):null;
+  const paidCount=new Set(getMonthPayments(m.key).filter(p=>p.status!=="Pending").map(p=>p.memberId)).size;
+  const wit=[w?.witness1,w?.witness2,w?.witness3].filter(Boolean).join(", ");
   const gAmt=Number(w?.giftAmount||0);
   return `<div class="bracket" style="cursor:pointer" onclick="viewWinner('${m.key}')">
    <div class="section-head" style="margin-bottom:6px">
-    <div class="member-cell"><img class="avatar" src="${safe(w?.proofPhotoUrl||mem?.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)"><div><h4>${safe(m.label)} Winner Bracket</h4><small style="color:var(--muted)">${w?safe(w.memberName)+" • "+money(w.amount||28500):"Open"}</small></div></div>
+    <div class="member-cell"><img class="avatar" src="${safe(w?.proofPhotoUrl||mem?.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)"><div><h4>${safe(m.label)} Winner Bracket</h4><small style="color:var(--muted)">${w?safe(w.memberName)+" • "+money(w.amount||28500)+" • "+(w.agreed===false?"Not Agreed":"Agreed ✅"):"Open"}</small></div></div>
     <span class="pill ${w?"ok":"warn"}">${w?"Successful":"Open"}</span>
    </div>
-   ${w?`<div class="gift-showcase">🎁 <b>Gift to Hamza: ${money(gAmt)}</b>${w.takeReason?`<div style="font-size:12px;margin-top:3px"><b>Reason:</b> ${safe(w.takeReason)}</div>`:""}</div>`:""}
-   <div class="record-actions" onclick="event.stopPropagation()">
-    ${isAdmin()?`<button class="edit" onclick="openWinnerEditor('${m.key}')">Edit / Gift</button>`:""}
-    ${isAdmin()&&w?`<button class="del" onclick="unlockWinner('${m.key}')">Delete</button>`:""}
-   </div>
+   ${w?`<div class="gift-showcase">🎁 <b>Gift to Hamza: ${money(gAmt)}</b>${w.giftNote?`<div style="font-size:12px;margin-top:3px">${safe(w.giftNote)}</div>`:""}</div>`:""}
+   <p style="font-size:12px;color:var(--muted);margin-top:8px">Collection: <b>${paidCount}/${members.length||19}</b>${w?.takeReason?` · Reason: <b>${safe(w.takeReason)}</b>`:""}${wit?` · Witnesses: <b>${safe(wit)}</b>`:""}</p>
+   ${actionBar(m.key,Boolean(w))}
   </div>`;
  }).join("");
 }
@@ -1224,29 +1328,50 @@ function renderWinners(){
 window.viewWinner=monthKey=>{
  const meta=getMonthMeta(monthKey),w=getMonthWinner(monthKey);
  if(!w){if(isAdmin())openWinnerEditor(monthKey);return}
+ const gAmt=Number(w.giftAmount||0);
  openModal(`${meta.label} — Winner Bracket`,`
-  <div class="gift-showcase">🏆 Winner: <b>${safe(w.memberName)}</b> · 🎁 Gift: <b>${money(w.giftAmount||0)}</b></div>
+  <div class="gift-showcase">
+   <div>🏆 Winner: <b>${safe(w.memberName)}</b></div>
+   <div>🎁 Gift to Hamza: <b>${money(gAmt)}</b>${w.giftNote?`<div style="font-size:12px;margin-top:3px">${safe(w.giftNote)}</div>`:""}</div>
+  </div>
   <div class="kv"><span>Payout</span><b>${money(w.amount||28500)}</b></div>
-  <div class="kv"><span>Reason / Note</span><b>${safe(w.takeReason||w.note||"-")}</b></div>
+  <div class="kv"><span>Reason / Need</span><b>${safe(w.takeReason||"-")}</b></div>
+  <div class="kv"><span>Full Received?</span><b>${w.fullReceived===false?"No (Partial)":"Yes (Complete)"}</b></div>
+  <div class="kv"><span>Agreed?</span><b>${w.agreed===false?"No":"Yes (Agreed)"}</b></div>
+  <div class="kv"><span>Date &amp; Time</span><b>${safe(w.date||"-")} • ${safe(w.time||"-")}</b></div>
+  <div class="kv"><span>With Whom / By</span><b>${safe(w.withPerson||"-")}</b></div>
+  <div class="kv"><span>Witness 1</span><b>${safe(w.witness1||"-")}</b></div>
+  <div class="kv"><span>Witness 2</span><b>${safe(w.witness2||"-")}</b></div>
+  <div class="kv"><span>Witness 3</span><b>${safe(w.witness3||"-")}</b></div>
+  ${w.note?`<div class="kv"><span>Note</span><b>${safe(w.note)}</b></div>`:""}
   ${w.proofPhotoUrl?`<div style="margin-top:12px;text-align:center"><img src="${safe(w.proofPhotoUrl)}" style="max-width:100%;max-height:220px;border-radius:12px" onclick="openLightbox(this.src)"></div>`:""}
-  ${isAdmin()?`<div class="modal-actions"><button class="action" onclick="closeModal();openWinnerEditor('${monthKey}')">Edit / Gift</button></div>`:""}`);
+  <div class="modal-actions">${actionBar(monthKey,true)}</div>
+ `);
 };
 
 window.openWinnerEditor=(monthKey=activeMonthKey,presetMemberId="")=>{
  if(!isAdmin())return;
- const meta=getMonthMeta(monthKey),existing=getMonthWinner(monthKey);
+ const meta=getMonthMeta(monthKey),existing=getMonthWinner(monthKey),nowTime=new Date().toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit"});
  const lockedOtherIds=new Set(winners.filter(w=>w.monthKey!==monthKey).map(w=>w.memberId).filter(Boolean));
  const selectedMemberId=existing?.memberId||presetMemberId||(members.find(m=>!lockedOtherIds.has(m.id))?.id||"");
  openModal(`Winner Lock • ${meta.shortLabel}`,`<form id="winnerFormEl">
-  <div class="field"><label>Winner (Duplicate Lock Active)</label><select name="memberId" required>${members.map(m=>{
-   const alreadyWon=lockedOtherIds.has(m.id);
-   return `<option value="${m.id}" ${m.id===selectedMemberId?"selected":""} ${alreadyWon?"disabled":""}>${safe(m.name)}${alreadyWon?" (Already Taken)":""}</option>`;
+  <div class="field"><label>Winner (Duplicate Lock)</label><select name="memberId" required>${members.map(m=>{
+   const dup=lockedOtherIds.has(m.id);
+   return `<option value="${m.id}" ${m.id===selectedMemberId?"selected":""} ${dup?"disabled":""}>${safe(m.name)}${dup?" (Already Taken)":""}</option>`;
   }).join("")}</select></div>
   <div class="field"><label>Payout Amount (Rs.)</label><input name="amount" type="number" value="${safe(existing?.amount??28500)}" required></div>
-  <div class="field"><label>Reason / Why They Took It</label><input name="takeReason" value="${safe(existing?.takeReason||existing?.note||"")}" placeholder="e.g. Medical / School Fee / Agreed"></div>
-  <div class="field"><label>🎁 Gift to Hamza (Rs., Optional)</label><input name="giftAmount" type="number" min="0" value="${safe(existing?.giftAmount??0)}"></div>
-  <div class="field"><label>Gift Note (Optional)</label><input name="giftNote" value="${safe(existing?.giftNote||"")}"></div>
+  <div class="field"><label>Reason / Why They Took It</label><input name="takeReason" value="${safe(existing?.takeReason||"")}" placeholder="e.g. Medical / School Fee"></div>
+  <div class="field"><label>🎁 Gift to Hamza (Rs.)</label><input name="giftAmount" type="number" min="0" value="${safe(existing?.giftAmount??0)}"></div>
+  <div class="field"><label>Gift Note</label><input name="giftNote" value="${safe(existing?.giftNote||"")}"></div>
+  <div class="field"><label>Full Amount Received?</label><select name="fullReceived"><option value="yes" ${existing?.fullReceived!==false?"selected":""}>Yes</option><option value="no" ${existing?.fullReceived===false?"selected":""}>No (Partial)</option></select></div>
+  <div class="field"><label>Agreed / Confirmed?</label><select name="agreed"><option value="yes" ${existing?.agreed!==false?"selected":""}>Yes</option><option value="no" ${existing?.agreed===false?"selected":""}>No</option></select></div>
   <div class="field"><label>Handover Date</label><input name="date" type="date" value="${safe(existing?.date||`${monthKey}-06`)}" required></div>
+  <div class="field"><label>Handover Time</label><input name="time" value="${safe(existing?.time||nowTime)}"></div>
+  <div class="field"><label>With Whom / Going With</label><input name="withPerson" value="${safe(existing?.withPerson||"Hamza Khan & Siraj Khan")}"></div>
+  <div class="field"><label>Witness 1</label><input name="witness1" value="${safe(existing?.witness1||"")}"></div>
+  <div class="field"><label>Witness 2</label><input name="witness2" value="${safe(existing?.witness2||"")}"></div>
+  <div class="field"><label>Witness 3</label><input name="witness3" value="${safe(existing?.witness3||"")}"></div>
+  <div class="field"><label>Thanks Note</label><textarea name="note" rows="2">${safe(existing?.note||"")}</textarea></div>
   <div class="field"><label>Proof Photo (Optional)</label><input name="proofFile" type="file" accept="image/*"></div>
   <div class="modal-actions"><button class="primary" type="submit" id="winnerSaveBtn">Save &amp; Lock Winner</button></div>
  </form>`);
@@ -1254,15 +1379,19 @@ window.openWinnerEditor=(monthKey=activeMonthKey,presetMemberId="")=>{
   e.preventDefault();
   const btn=$("winnerSaveBtn");if(btn){btn.disabled=true;btn.textContent="Saving..."}
   const fd=new FormData(e.target),memberId=fd.get("memberId");
-  if(lockedOtherIds.has(memberId)){if(btn){btn.disabled=false;btn.textContent="Save & Lock Winner"}alert("Duplicate Lock: Yeh member pehle hi committee le chuka hai. Sirf Edit karein.");return}
+  if(lockedOtherIds.has(memberId)){if(btn){btn.disabled=false;btn.textContent="Save & Lock Winner"}alert("Duplicate Lock: یہ ممبر پہلے ہی کسی اور مہینے میں لاک ہے۔");return}
   const member=members.find(m=>m.id===memberId),file=fd.get("proofFile");
   const proofPhotoUrl=file&&file.size?await compressImage(file,800,0.72):(existing?.proofPhotoUrl||"");
+  const w1=fd.get("witness1").trim(),w2=fd.get("witness2").trim(),w3=fd.get("witness3").trim();
   try{
    await setDoc(doc(db,"winners",`month_${monthKey}`),{
     monthKey,month:meta.label,memberId:member?.id||"",memberName:member?.name||"Winner",
     amount:Number(fd.get("amount")||28500),takeReason:fd.get("takeReason").trim(),
     giftAmount:Number(fd.get("giftAmount")||0),giftNote:fd.get("giftNote").trim(),
-    date:fd.get("date"),proofPhotoUrl,status:"Successful",updatedAt:serverTimestamp()
+    fullReceived:fd.get("fullReceived")!=="no",agreed:fd.get("agreed")!=="no",
+    date:fd.get("date"),time:fd.get("time"),withPerson:fd.get("withPerson").trim(),
+    witness1:w1,witness2:w2,witness3:w3,witness:[w1,w2,w3].filter(Boolean).join(", "),
+    note:fd.get("note").trim(),proofPhotoUrl,status:"Successful",updatedAt:serverTimestamp()
    },{merge:true});
    closeModal();
   }catch(err){if(btn){btn.disabled=false;btn.textContent="Save & Lock Winner"}alert(err.message)}
@@ -1271,41 +1400,55 @@ window.openWinnerEditor=(monthKey=activeMonthKey,presetMemberId="")=>{
 window.unlockWinner=async monthKey=>{if(!isAdmin()||!confirm("Delete / unlock winner?"))return;await deleteDoc(doc(db,"winners",`month_${monthKey}`))};
 
 window.printMonthWinnerPdf=monthKey=>{
- const meta=getMonthMeta(monthKey),w=getMonthWinner(monthKey),mPayments=getMonthPayments(monthKey).filter(p=>p.status!=="Pending");
- const rows=members.map((m,i)=>{const pay=mPayments.find(p=>p.memberId===m.id);return `<tr><td>${i+1}</td><td>${safe(m.name)}</td><td>${pay?money(pay.amount):"Pending"}</td></tr>`}).join("");
- const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><style>body{font-family:Arial;padding:20px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #dce4f1;padding:6px;font-size:12px}th{background:#061b3d;color:#fff}</style></head><body><h2>${safe(meta.label)} — Winner: ${safe(w?.memberName||"Pending")}</h2><table><thead><tr><th>#</th><th>Member</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></body></html>`;
- const t=window.open("","_blank");if(!t)return;t.document.write(html);t.document.close();
+ const meta=getMonthMeta(monthKey),w=getMonthWinner(monthKey),mPayments=getMonthPayments(monthKey);
+ const paidList=mPayments.filter(p=>p.status!=="Pending"),paidIds=new Set(paidList.map(p=>p.memberId));
+ const paidTotal=paidList.reduce((s,p)=>s+Number(p.amount||0),0),remainingTotal=Math.max(0,members.length*1500-paidTotal);
+ const gAmt=Number(w?.giftAmount||0);
+ const wit=[w?.witness1,w?.witness2,w?.witness3].filter(Boolean).join(" | ");
+ const rowsHtml=members.map((m,i)=>{
+  const pay=paidList.find(p=>p.memberId===m.id);
+  return `<tr><td>${i+1}</td><td><b>${safe(m.name)}</b></td><td>${pay?money(pay.amount):"Rs. 0"}</td><td>${pay?"Paid":"Pending"}</td><td>${pay?`${safe(pay.date||"-")} ${safe(pay.time||"")}`:"-"}</td></tr>`;
+ }).join("");
+ const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${safe(meta.label)} Sheet</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#102448}.box{border:2px solid #f5bd36;background:#fffdf5;padding:12px;border-radius:10px;margin-bottom:12px;font-size:12px;line-height:1.6}table{width:100%;border-collapse:collapse}th,td{border:1px solid #dce4f1;padding:6px 8px;font-size:11px;text-align:left}th{background:#061b3d;color:#fff}@media print{.actions{display:none}}</style></head><body><div class="actions"><button onclick="window.print()">Print / Save PDF</button> <button onclick="window.close()">Close</button></div><h2>HK Committee — ${safe(meta.label)} Sheet</h2><div class="box"><b>Winner:</b> ${safe(w?.memberName||"Pending")} | <b>Payout:</b> ${money(w?.amount||28500)} | <b>Gift:</b> ${money(gAmt)} | <b>Agreed:</b> ${w?.agreed===false?"No":"Yes"}<br><b>Reason:</b> ${safe(w?.takeReason||"-")} | <b>Date/Time:</b> ${safe(w?.date||"-")} ${safe(w?.time||"")} | <b>With:</b> ${safe(w?.withPerson||"-")}<br><b>Witnesses:</b> ${safe(wit||"-")}</div><table><thead><tr><th>#</th><th>Member</th><th>Amount</th><th>Status</th><th>Date/Time</th></tr></thead><tbody>${rowsHtml}</tbody></table></body></html>`;
+ const winTab=window.open("","_blank");if(!winTab){alert("Allow popups to print PDF.");return}
+ winTab.document.open();winTab.document.write(html);winTab.document.close();
 };
 
 window.openMessagesModal=()=>{
- const meta=getMonthMeta(activeMonthKey);
+ const meta=getMonthMeta(activeMonthKey),defaultNotice=`Please submit your ${meta.label} committee installment (Rs. 1,500) before the 20th cycle cutoff.`;
  const list=[...notices].sort((a,b)=>String(b.stamp||"").localeCompare(String(a.stamp||"")));
  openModal("Messages & Notices",`
-  ${isAdmin()?`<form id="noticeFormEl"><div class="field"><label>Send Notice (${meta.shortLabel})</label><textarea name="text" rows="2" required></textarea></div><div class="modal-actions"><button class="primary" type="submit" id="noticeSaveBtn">Broadcast</button></div></form>`:""}
-  <div style="margin-top:12px">${list.map(n=>`<div class="activity"><div>📢 <b>${safe(n.text||"")}</b><small>${safe(n.stamp||"")}</small></div></div>`).join("")||`<div class="activity"><div>No notices yet.</div></div>`}</div>`);
+  ${isAdmin()?`<form id="noticeFormEl"><div class="field"><label>Send Notice (${meta.shortLabel})</label><textarea name="text" rows="3" required>${safe(defaultNotice)}</textarea></div><div class="modal-actions"><button class="primary" type="submit" id="noticeSaveBtn">Broadcast Notice</button></div></form>`:`<div class="pill ok" style="margin-bottom:10px">Inbox: Admin notices appear here in real time.</div>`}
+  <div style="margin-top:12px">${list.map(n=>`<div class="activity"><div>📢 <b>${safe(n.text||"")}</b><small>${safe(n.month||"")} · ${safe(n.stamp||"")}</small></div>${isAdmin()?`<button class="del" style="border:0;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:bold" onclick="removeNotice('${n.id}')">Delete</button>`:""}</div>`).join("")||`<div class="activity"><div>${safe(defaultNotice)}</div></div>`}</div>
+ `);
  if(isAdmin()){
   $("noticeFormEl").onsubmit=async e=>{
    e.preventDefault();
+   const btn=$("noticeSaveBtn");if(btn){btn.disabled=true;btn.textContent="Sending..."}
    const text=new FormData(e.target).get("text").trim();
    await addDoc(collection(db,"notices"),{text,monthKey:activeMonthKey,month:meta.label,stamp:new Date().toLocaleString("en-PK"),createdAt:serverTimestamp()});
    openMessagesModal();
   };
  }
 };
+window.removeNotice=async id=>{if(!isAdmin()||!confirm("Delete notice?"))return;await deleteDoc(doc(db,"notices",id));openMessagesModal()};
 
 window.openNotificationsModal=()=>{
  const meta=getMonthMeta(activeMonthKey),paidCount=new Set(getMonthPayments(activeMonthKey).filter(p=>p.status!=="Pending").map(p=>p.memberId)).size;
- openModal("Notifications",`<div class="activity"><div>🔔 Auto Cycle: 20th rollover</div></div><div class="activity"><div>✅ ${safe(meta.label)} Paid: <b>${paidCount}/${members.length}</b></div></div>`);
+ const latest=notices.length?notices[notices.length-1].text:"No new broadcast.";
+ openModal("Notifications",`<div class="activity"><div>🔔 Auto Cycle Rule: Rollover happens on the <b>20th</b> of each month.</div></div><div class="activity"><div>✅ ${safe(meta.label)} Paid: <b>${paidCount} / ${members.length}</b></div></div><div class="activity"><div>📢 Latest Notice: <b>${safe(latest)}</b></div></div>`);
 };
 
 function renderReports(){
  const paid=getMonthPayments(activeMonthKey).filter(p=>p.status!=="Pending").reduce((s,p)=>s+Number(p.amount||0),0);
  const win=getMonthWinner(activeMonthKey);
- $("rMembers").textContent=members.length;$("rPaid").textContent=money(paid);
+ $("rMembers").textContent=members.length;
+ $("rPaid").textContent=money(paid);
  $("rPending").textContent=money(Math.max(0,members.length*1500-paid));
- $("rGift").textContent=money(win?.giftAmount||0);$("rWinners").textContent=`${winners.length} / 19`;
+ $("rGift").textContent=money(win?.giftAmount||0);
+ $("rWinners").textContent=`${winners.length} / 19`;
 }
-function renderAll(){renderCycleFilters();renderSummaryBracket();renderSmartSearch();renderDashboard();renderMembers();renderCalendar();renderPayments();renderWinners();renderReports()}
+function renderAll(){renderCycleFilters();renderBracketDrawer();renderSmartSearch();renderDashboard();renderMembers();renderCalendar();renderPayments();renderWinners();renderReports()}
 window.logout=async()=>{localStorage.removeItem(PERSIST_KEY);stopListeners();if(auth.currentUser)await signOut(auth);showWelcome()};
 </script>
 <script>
