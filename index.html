@@ -1,1278 +1,1117 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>HK Committee | Online Portal</title>
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#061b3d">
-<style>
-:root{
- --navy:#061b3d;--blue:#0b3972;--gold:#f5bd36;--gold-bright:#ffd86b;
- --gold-soft:rgba(245,189,54,.18);--bg:#edf2fc;--white:#fff;
- --text:#102448;--muted:#687790;--green:#079653;--red:#c51d32;--line:#dce4f1;
-}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;overflow-x:hidden;touch-action:manipulation}
-button,input,select,textarea{font:inherit;touch-action:manipulation}
-button{cursor:pointer}
-.hidden{display:none!important}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HK Family Tree — Hamza Khan Lineage Portal</title>
+  <style>
+    :root {
+      --bg: #f3f7f4;
+      --surface: #ffffff;
+      --green-dark: #093522;
+      --green: #0f7648;
+      --green-soft: #e6f4ec;
+      --gold: #c6952b;
+      --gold-soft: #fcf7ea;
+      --text: #132019;
+      --muted: #5a6b62;
+      --border: #dce5df;
+      --danger: #c62828;
+      --shadow: 0 10px 26px rgba(9, 53, 34, 0.08);
+    }
 
-/* Keep screen upright even when device is tilted/landscape (no rotation) */
-.no-rotate-shell{width:100%;min-height:100dvh;display:flex;justify-content:center;background:var(--bg)}
-@media(orientation:landscape) and (max-width:1024px){
- .no-rotate-shell{align-items:flex-start}
- #app,.welcome-card,.login-card{width:100%;max-width:440px!important;margin:0 auto!important}
-}
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+    }
+    .hidden { display: none !important; }
 
-/* Stage 1: Circular 1-100 Loader Splash */
-#splashScreen{
- position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;
- align-items:center;justify-content:center;
- background:radial-gradient(circle at 50% 25%,#261d06,#041229 74%);
- color:#fff;padding:24px;text-align:center;
- transition:opacity .95s ease,transform .95s ease;
-}
-#splashScreen.fade-out{opacity:0;transform:scale(1.02);pointer-events:none}
-.ring-wrap{
- width:176px;height:176px;border-radius:50%;padding:8px;
- background:conic-gradient(var(--gold-bright) 0deg,#f5bd36 0deg,rgba(255,255,255,.14) 0deg);
- display:grid;place-items:center;box-shadow:0 0 42px rgba(245,189,54,.48);
- transition:background .16s linear;
-}
-.ring-inner{
- width:100%;height:100%;border-radius:50%;
- background:radial-gradient(circle at 30% 25%,#253654,#051022 76%);
- display:flex;flex-direction:column;align-items:center;justify-content:center;
- border:2px solid rgba(245,189,54,.45);position:relative;
-}
-.ring-crown{width:54px;height:28px;margin-bottom:2px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
-.ring-hk{font-family:Georgia,serif;font-size:34px;font-weight:900;background:linear-gradient(180deg,#fff2b2,#f5bd36 55%,#b87d0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
-.ring-pct{margin-top:6px;font-size:14px;font-weight:800;color:var(--gold-bright);letter-spacing:.6px}
-#splashScreen h1{margin-top:22px;font-family:Georgia,serif;font-size:24px;color:var(--gold-bright)}
-#splashScreen p{margin-top:6px;color:#ffd86b;font-size:13px;min-height:18px}
-.splash-steps{display:flex;gap:8px;margin-top:16px;justify-content:center;flex-wrap:wrap}
-.splash-step{font-size:10px;padding:4px 9px;border-radius:999px;border:1px solid rgba(245,189,54,.35);color:#cbd5e1;transition:all .35s ease}
-.splash-step.active{background:rgba(245,189,54,.2);color:#ffd86b;border-color:var(--gold)}
+    .start-wrap {
+      min-height: 100dvh; display: grid; place-items: center; padding: 20px;
+      background: radial-gradient(circle at top, #188a55, var(--green-dark));
+      color: #fff; text-align: center;
+    }
+    .start-card {
+      width: 100%; max-width: 430px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(240, 213, 140, 0.55);
+      border-radius: 26px; padding: 32px 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+    .hk-crest {
+      width: 86px; height: 86px; border-radius: 24px;
+      border: 2px solid #f0d58c; background: rgba(9, 53, 34, 0.75);
+      display: grid; place-items: center; font-size: 2rem; font-weight: 900;
+      color: #f9e7b0; margin: 0 auto 14px;
+    }
 
-/* Welcome */
-#welcomeScreen{width:100%;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(circle at 50% 18%,#3a2804,#070709 70%);color:#fff;text-align:center;opacity:0;transform:translateY(14px);transition:opacity .85s ease,transform .85s ease}
-#welcomeScreen.ready{opacity:1;transform:translateY(0)}
-.welcome-card{width:100%;max-width:410px;padding:26px 20px;border-radius:26px;background:linear-gradient(180deg,rgba(16,18,26,.92),rgba(6,8,14,.96));border:2px solid var(--gold);box-shadow:0 20px 60px rgba(0,0,0,.65)}
-.hk-crest{width:118px;height:118px;border-radius:50%;position:relative;margin:0 auto;background:radial-gradient(circle at 30% 25%,#253654,#061124 72%);border:4px solid var(--gold);box-shadow:0 0 28px rgba(245,189,54,.55);display:grid;place-items:center}
-.hk-crest svg.crown{position:absolute;top:-24px;width:68px;height:38px}
-.hk-crest .hk-txt{font-family:Georgia,serif;font-size:38px;font-weight:900;background:linear-gradient(180deg,#fff2b2,#f5bd36 55%,#b87d0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
-.hk-crest .hk-sub{position:absolute;bottom:13px;font-size:10px;font-weight:800;letter-spacing:.6px;color:var(--gold-bright);background:#051022;padding:2px 8px;border-radius:999px;border:1px solid rgba(245,189,54,.5)}
-.welcome-card h2{font-family:Georgia,serif;font-size:30px;color:var(--gold-bright);letter-spacing:1.2px;margin-top:18px}
-.welcome-card .tag{color:#fff;font-size:14px;font-weight:700;margin-top:6px}
-.welcome-card .motto{font-style:italic;color:#ffd86b;font-size:13px;margin-top:4px}
-.owner-pill{margin:16px auto;padding:10px 14px;border-radius:999px;border:1.5px solid var(--gold);background:rgba(245,189,54,.1);font-size:12px;color:#f3f5fa}
-.owner-pill b{color:var(--gold-bright)}
-.start-btn{width:100%;padding:14px 18px;border-radius:999px;border:2px solid #fff0a8;background:linear-gradient(180deg,#ffe07d,#e5a41c);color:#081224;font-size:16px;font-weight:900;box-shadow:0 0 24px rgba(245,189,54,.45)}
-.start-btn:active{transform:scale(.98)}
+    .page-wrap {
+      min-height: 100dvh; display: grid; place-items: center; padding: 18px;
+      background: linear-gradient(180deg, #e3f1e9, var(--bg));
+    }
+    .page-card {
+      width: 100%; max-width: 450px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 22px; padding: 24px 20px;
+      box-shadow: var(--shadow); text-align: center;
+    }
 
-/* Login */
-#loginScreen{width:100%;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#082d63 0%,#dce9fc 45%,#07295b 100%);opacity:0;transition:opacity .65s ease}
-#loginScreen.ready{opacity:1}
-.login-card{background:#fff;padding:26px;border-radius:22px;width:100%;max-width:395px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35);border:2px solid var(--gold)}
-.login-banner{background:linear-gradient(90deg,#061b3d,#0d4388,#061b3d);color:#fff;padding:7px 14px;border-radius:999px;font-size:13px;font-weight:700;display:inline-block;margin:12px 0 14px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.tab-btn{padding:10px;border-radius:12px;border:1px solid var(--line);background:#f3f7fd;color:var(--navy);font-weight:700;font-size:13px}
-.tab-btn.active{background:var(--navy);color:var(--gold-bright);border-color:var(--navy)}
-.login-card input{width:100%;padding:13px;margin:8px 0;border:1px solid var(--line);border-radius:12px}
-.primary{background:var(--navy);color:#fff;border:0;padding:12px 18px;border-radius:12px;font-weight:bold}
-.primary:active,.action:active,.secondary:active,.quick:active,.stat:active,.chip:active{transform:scale(.97)}
-.primary:disabled{opacity:.6;cursor:not-allowed}
-.login-card .primary{width:100%;margin-top:10px}
-.trust-note{margin-top:12px;font-size:12px;color:var(--navy);font-weight:700}
+    header {
+      position: sticky; top: 0; z-index: 60;
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      color: #fff; border-bottom: 3px solid var(--gold);
+      padding: 10px 14px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px;
+      border: 1.5px solid #f0d58c; display: grid; place-items: center;
+      font-weight: 900; color: #f9e7b0; font-size: 0.95rem;
+    }
+    .role-pill {
+      background: var(--gold); color: #111; font-size: 0.68rem;
+      font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    }
 
-/* App */
-#app{width:100%;max-width:880px;margin:0 auto;min-height:100dvh;padding-bottom:98px;opacity:0;transition:opacity .65s ease}
-#app.ready{opacity:1}
-.topbar{background:linear-gradient(120deg,#041630,#092d60);color:#fff;padding:13px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:30;border-bottom:2px solid var(--gold);box-shadow:0 6px 20px rgba(4,22,48,.18)}
-.dots-btn{font-size:24px;background:none;color:var(--gold);border:1px solid rgba(245,189,54,.45);border-radius:10px;padding:4px 10px;line-height:1}
-.search-icon-btn{font-size:16px;background:var(--gold-soft);color:var(--gold-bright);border:1px solid var(--gold);border-radius:10px;padding:6px 10px;line-height:1}
-.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
-.brand-logo{height:48px;width:48px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:18px;font-weight:bold;flex-shrink:0;background:radial-gradient(circle,#163c73,#051226)}
-.brand h2{font-family:Georgia,serif;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand small{color:#ffd45c;font-size:11px;display:block}
+    .btn {
+      border: none; border-radius: 11px; padding: 8px 12px;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-outline { background: #fff; color: var(--green); border: 1.5px solid var(--green); }
+    .btn-soft { background: #eef3f0; color: var(--text); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-full { width: 100%; padding: 13px; font-size: 0.95rem; }
 
-.dots-menu{position:absolute;top:68px;right:14px;width:235px;background:#fff;border:2px solid var(--gold);border-radius:16px;box-shadow:0 18px 40px rgba(4,22,48,.32);z-index:60;overflow:hidden}
-.dots-menu button{width:100%;border:0;background:#fff;color:var(--navy);padding:12px 14px;text-align:left;font-size:13px;font-weight:bold;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eef2f8}
-.dots-menu button:last-child{border-bottom:0}
-.dots-menu button:hover{background:#f4f8fe}
+    .main-hub { max-width: 1260px; margin: 14px auto 60px; padding: 0 12px; }
+    .top-bar {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      box-shadow: var(--shadow);
+    }
+    .search-wrap {
+      flex: 1; min-width: 200px; display: flex; align-items: center; gap: 8px;
+      background: #f5f9f6; border: 1px solid var(--border); border-radius: 11px; padding: 6px 10px;
+    }
+    .search-wrap input { border: none; background: transparent; width: 100%; font-size: 0.88rem; outline: none; }
 
-.welcome{margin:0 0 12px;background:linear-gradient(110deg,#061a38,#0b3972);color:#fff;padding:18px;border-radius:0 0 22px 22px;border-bottom:4px solid var(--gold);position:relative;overflow:hidden}
-.welcome:after{content:"♛";position:absolute;right:18px;top:4px;font-size:80px;color:rgba(245,189,54,.18)}
-.welcome h2{font-size:21px;margin-bottom:4px}
-.welcome p{color:#f5cf66;font-weight:bold;font-size:13px}
-.date{margin-top:8px;display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:5px 12px;font-size:12px}
-.mini-month-picker{margin-top:10px;display:inline-flex;align-items:center;gap:6px;background:rgba(4,22,48,.55);border:1px solid var(--gold);border-radius:999px;padding:4px 10px}
-.mini-month-picker select{border:0;background:transparent;color:#ffe082;font-size:12px;font-weight:700;outline:none}
-.mini-month-picker option{color:#061b3d;background:#fff}
+    .stats-strip { margin-top: 12px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    @media (max-width: 600px) { .stats-strip { grid-template-columns: repeat(2, 1fr); } }
+    .stat-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px; text-align: center; border-top: 3px solid var(--gold);
+    }
+    .stat-val { font-size: 1.15rem; font-weight: 900; color: var(--green-dark); }
+    .stat-lbl { font-size: 0.66rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
 
-.chip{border:1px solid var(--line);background:#f5f8fe;color:var(--navy);padding:6px 11px;border-radius:999px;font-size:12px;font-weight:bold}
-.chip.active{background:var(--navy);color:var(--gold-bright);border-color:var(--navy)}
+    .section-title {
+      margin: 16px 0 8px; font-size: 0.95rem; font-weight: 800; color: var(--green-dark);
+      display: flex; align-items: center; justify-content: space-between;
+    }
 
-.guard-note{margin:0 0 12px;background:#fff9e6;border:1px solid #f0cf75;color:#6c4b00;padding:9px 12px;border-radius:12px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .branch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .branch-box {
+      background: var(--box-bg, #fff);
+      border: 1.5px solid var(--box-color, var(--green));
+      border-top: 6px solid var(--box-color, var(--green));
+      border-radius: 18px; padding: 15px; box-shadow: var(--shadow);
+      cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .branch-box.all-box {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      color: #fff; border-color: var(--gold);
+    }
+    .branch-box.all-box .branch-sub { color: #f0e6c2; }
+    .branch-name { font-size: 1.05rem; font-weight: 900; }
+    .branch-sub { font-size: 0.78rem; color: var(--muted); }
+    .branch-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
-main{padding:0 14px}
-.page{display:none;opacity:0;transform:translateX(8px);transition:opacity .25s ease,transform .25s ease}
-.page.active{display:block}
-.page.show{opacity:1;transform:translateX(0)}
+    .search-results {
+      margin-top: 12px; display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px;
+    }
 
-/* Professional 3-Box Bracket (Total / Taken / Remaining) */
-.bracket-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
-.bracket-box{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 8px;text-align:center;box-shadow:0 4px 12px rgba(12,40,85,.06)}
-.bracket-box.active{border-color:var(--gold);background:#fffdf4;box-shadow:0 6px 18px rgba(245,189,54,.22)}
-.bracket-box small{display:block;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase}
-.bracket-box strong{display:block;font-size:18px;color:var(--navy);margin:3px 0}
-.bracket-box span{font-size:10px;font-weight:700;color:var(--green)}
-.bracket-box.left span{color:#946200}
+    /* Framed Full-Screen Tree Page with Tall Thick Connectors */
+    .tree-page {
+      position: fixed; inset: 0; z-index: 80;
+      background: #e9f1ec; display: flex; flex-direction: column;
+      padding: 8px; gap: 8px;
+    }
+    .tree-hud {
+      flex-shrink: 0;
+      background: rgba(9, 53, 34, 0.98); color: #fff;
+      border: 2px solid var(--gold); border-radius: 14px;
+      padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    }
+    .tree-frame {
+      flex: 1; display: flex; flex-direction: column; min-height: 0;
+      border: 3px solid var(--gold);
+      border-radius: 20px;
+      box-shadow: inset 0 0 0 3px var(--green-dark), 0 12px 28px rgba(9, 53, 34, 0.16);
+      overflow: hidden;
+      background:
+        linear-gradient(to right, rgba(15, 118, 72, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 118, 72, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at top, #ffffff, #eef5f0);
+      background-size: 28px 28px;
+    }
+    .tree-stage {
+      overflow: auto; flex: 1; position: relative; touch-action: none; padding: 36px 26px 90px;
+    }
+    .tree-canvas { display: inline-block; min-width: 100%; }
+    .tree-zoom { transform-origin: top center; display: inline-flex; justify-content: center; min-width: 100%; }
 
-.pro-summary-card{background:#fff;border:1.5px solid var(--gold);border-radius:18px;padding:12px;margin:8px 0 12px;box-shadow:0 6px 18px rgba(6,27,61,.08)}
-.pro-summary-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
-.pro-summary-top h4{font-size:14px;color:var(--navy)}
-.pro-card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:10px;margin-top:8px;box-shadow:0 3px 10px rgba(6,27,61,.05)}
-.pro-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.pro-row-title{font-size:13px;font-weight:700;color:var(--navy)}
-.pro-line{font-size:12px;color:var(--navy);margin-top:3px;line-height:1.45}
-.pro-row-reason{font-size:11px;color:var(--navy);background:#fff9e6;border-left:3px solid var(--gold);padding:5px 8px;border-radius:7px;margin-top:5px}
-.pro-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;align-items:center}
-.pro-actions button,.pro-btn-group button{border:0;border-radius:8px;padding:5px 9px;font-size:11px;font-weight:700}
-.btn-view{background:#eef3fb;color:var(--navy)}
-.btn-edit{background:#e6efff;color:#123e79}
-.btn-del{background:#ffe9eb;color:#b51d32}
-.btn-pdf{background:#fff3d6;color:#7a4f00}
-.pro-btn-group{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+    .tree, .tree ul {
+      display: flex; justify-content: center; list-style: none;
+      padding-top: 46px; position: relative;
+    }
+    .tree li {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 46px 10px 0; position: relative;
+    }
+    .tree li::before, .tree li::after {
+      content: ""; position: absolute; top: 0; right: 50%;
+      width: 50%; height: 46px; border-top: 4.5px solid var(--branch-color, var(--gold));
+    }
+    .tree li::after { right: auto; left: 50%; border-left: 4.5px solid var(--branch-color, var(--gold)); }
+    .tree li:only-child::before, .tree li:only-child::after { display: none; }
+    .tree li:only-child { padding-top: 0; }
+    .tree li:first-child::before, .tree li:last-child::after { border: 0 none; }
+    .tree li:last-child::before { border-right: 4.5px solid var(--branch-color, var(--gold)); border-radius: 0 14px 0 0; }
+    .tree li:first-child::after { border-radius: 14px 0 0 0; }
+    .tree ul::before {
+      content: ""; position: absolute; top: 0; left: 50%;
+      border-left: 4.5px solid var(--branch-color, var(--gold)); width: 0; height: 46px;
+    }
 
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:10px 0 14px}
-.stat{background:#fff;border-radius:18px;padding:15px 13px;box-shadow:0 4px 14px rgba(12,40,85,.08);border:1px solid var(--line);cursor:pointer}
-.stat-icon{width:42px;height:42px;background:var(--navy);color:var(--gold);border-radius:50%;display:grid;place-items:center;font-size:20px;margin-bottom:8px}
-.stat h3{font-size:12px;color:var(--muted);font-weight:600}
-.stat strong{display:block;font-size:22px;margin:4px 0;color:var(--navy)}
-.stat small{color:var(--green);font-weight:bold;font-size:11px}
-.stat.due strong{color:var(--red)}
+    .node-card {
+      width: 192px;
+      background: var(--branch-bg, #ffffff);
+      border: 3px solid var(--branch-color, var(--gold));
+      border-top: 7px solid var(--branch-color, var(--gold));
+      border-radius: 20px; padding: 13px 10px; text-align: center;
+      box-shadow: 0 10px 22px rgba(9, 53, 34, 0.16); cursor: pointer;
+    }
+    .node-card.root {
+      width: 222px;
+      background: linear-gradient(180deg, var(--green-dark), var(--green));
+      color: #fff; border-color: #f0d58c;
+    }
+    .avatar {
+      width: 76px; height: 76px; border-radius: 50%; object-fit: cover;
+      border: 3.5px solid var(--branch-color, var(--gold));
+      margin: 0 auto 7px; display: block; background: #fff;
+    }
+    .node-name { font-size: 1.04rem; font-weight: 900; line-height: 1.25; }
+    .node-meta { font-size: 0.74rem; opacity: 0.88; margin-top: 3px; font-weight: 800; }
+    .node-actions { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; margin-top: 8px; }
+    .node-actions .btn { padding: 3px 6px; font-size: 0.65rem; border-radius: 8px; }
 
-.progress-card{background:linear-gradient(130deg,#061a38,#0b3972);color:#fff;border-radius:20px;padding:18px;margin:14px 0;border:1px solid rgba(245,189,54,.45)}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.section-head h3{font-size:17px}
-.progress-body{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.donut{width:122px;height:122px;border-radius:50%;background:conic-gradient(var(--gold) 0 0%,#dce5f5 0 100%);display:grid;place-items:center;flex-shrink:0}
-.donut-inner{width:94px;height:94px;background:#09264e;border-radius:50%;display:grid;place-content:center;text-align:center}
-.donut-inner strong{font-size:20px}
-.donut-inner small{font-size:10px;color:#d6e4ff}
-.progress-info{font-size:13px;line-height:2}
-.progress-info b{font-size:14px;color:#ffe082}
+    .full-screen-form {
+      position: fixed; inset: 0; z-index: 150;
+      background: var(--bg); overflow-y: auto; padding: 14px;
+    }
+    .form-screen-card {
+      max-width: 660px; margin: 0 auto; background: #fff;
+      border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px; box-shadow: var(--shadow);
+    }
 
-.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 16px}
-.quick{background:#fff;border:1px solid var(--line);border-radius:16px;min-height:88px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;color:var(--navy);padding:8px 4px;font-size:12px;font-weight:bold}
-.quick span{font-size:22px}
+    .field { text-align: left; margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid #cbd5e1; font-size: 0.9rem; font-family: inherit; background: #fff;
+    }
+    .error-box {
+      background: #fde8e8; color: var(--danger); font-size: 0.82rem;
+      padding: 8px 10px; border-radius: 10px; margin-bottom: 10px;
+    }
 
-.panel,.record,.bracket{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 4px 14px rgba(16,36,72,.06)}
-.bracket{border-left:5px solid var(--gold)}
-.activity{padding:10px 2px;border-top:1px solid #edf0f5;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.activity:first-child{border-top:0}
-.activity small{display:block;color:var(--muted);margin-top:3px}
+    .settings-list { display: grid; gap: 10px; margin-top: 14px; text-align: left; }
+    .settings-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+    }
 
-.page-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0;flex-wrap:wrap}
-.page-title h2{font-size:20px;color:var(--navy)}
-.action{background:var(--gold);border:0;color:var(--navy);border-radius:10px;padding:9px 13px;font-weight:bold;font-size:13px}
-.secondary{background:#eef3fb;color:var(--navy);border:0;padding:9px 13px;border-radius:10px;font-weight:bold;font-size:13px}
-.search{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;margin:6px 0 12px;background:#fff}
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(7, 25, 17, 0.62);
+      display: none; align-items: center; justify-content: center; padding: 12px; z-index: 130;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 540px; background: #fff; border-radius: 18px;
+      padding: 18px; max-height: 92vh; overflow-y: auto;
+    }
+    .kids-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .kid-stat {
+      background: var(--green-soft); border: 1px solid #b9dec9;
+      border-radius: 12px; padding: 8px; text-align: center;
+    }
+    .kid-stat b { display: block; font-size: 1.15rem; color: var(--green-dark); }
+    .kid-stat span { font-size: 0.68rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .detail-box {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 10px; font-size: 0.82rem;
+    }
+    .detail-box.full { grid-column: 1 / -1; }
+    .detail-box small { display: block; font-size: 0.64rem; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+    .form-grid .full { grid-column: 1 / -1; }
 
-.table-wrap{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:auto}
-table{width:100%;border-collapse:collapse;min-width:420px}
-th,td{padding:11px 12px;text-align:left;border-bottom:1px solid #eef2f8;font-size:13px;vertical-align:middle}
-th{background:#f5f8fe;color:var(--navy);font-weight:700}
-tr.clickable{cursor:pointer}
-tr.clickable:hover,tr.clickable:active{background:#f2f6ff}
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: var(--green-dark); color: #fff; border: 1.5px solid var(--gold);
+      padding: 9px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+      z-index: 250; box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+    }
 
-.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);background:#e7eefb;flex-shrink:0}
-.thumb{width:58px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--line);cursor:pointer}
-.member-cell{display:flex;align-items:center;gap:10px}
-.photo-strip{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-
-.pill{display:inline-block;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:bold}
-.pill.ok{background:#e3f7ed;color:var(--green)}
-.pill.warn{background:#fff3d6;color:#946200}
-.pill.bad{background:#ffe5e8;color:var(--red)}
-.pill.gift{background:linear-gradient(90deg,#ffe07d,#f5bd36);color:#061b3d;border:1px solid #fff0a8;font-size:13px;padding:6px 12px;box-shadow:0 4px 14px rgba(245,189,54,.35)}
-
-.gift-showcase{margin-top:10px;padding:12px;border-radius:14px;background:linear-gradient(120deg,#fff9e3,#ffefc2);border:2px solid var(--gold);color:#061b3d}
-.gift-showcase b{font-size:16px}
-
-.record-actions{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
-.record-actions button,.mini-btn{padding:6px 10px;border:0;border-radius:8px;font-size:11px;font-weight:bold}
-.edit{background:#e6efff;color:#123e79}
-.del{background:#ffe9eb;color:#b51d32}
-.save-quick{background:#dff7ec;color:#067a43}
-
-.winner-banner{background:linear-gradient(120deg,#061a38,#0d3d78);color:#fff;border:2px solid var(--gold);border-radius:18px;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-
-.bottom-nav{position:fixed;z-index:35;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:880px;background:#041832;color:#fff;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;border-top:2px solid var(--gold)}
-.bottom-nav button{border:0;background:none;color:#dce5f5;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 8px}
-.bottom-nav button span{font-size:19px}
-.bottom-nav button.active{color:#ffd04d}
-
-.modal-backdrop{position:fixed;inset:0;z-index:80;background:rgba(3,14,33,.66);backdrop-filter:blur(2px);display:flex;align-items:flex-end;justify-content:center;padding:12px}
-@media(min-width:650px){.modal-backdrop{align-items:center}}
-.modal-card{background:#fff;width:100%;max-width:560px;max-height:88dvh;overflow:auto;border-radius:22px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.modal-close{background:#f0f4fa;border:0;width:34px;height:34px;border-radius:50%;font-size:18px;color:var(--navy)}
-.field{margin:10px 0}
-.field label{display:block;font-size:12px;font-weight:bold;color:var(--navy);margin-bottom:5px}
-.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
-.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #e6ecf5;font-size:13px}
-.kv span{color:var(--muted)}
-.kv b{color:var(--navy);text-align:right}
-.modal-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-
-#lightbox{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px}
-#lightbox img{max-width:100%;max-height:86dvh;border-radius:12px;border:2px solid var(--gold)}
-
-@media(min-width:650px){
- #app{padding:14px 20px 104px}
- .topbar{border-radius:18px}
- .welcome{border-radius:18px;margin-top:12px}
- .stats{grid-template-columns:repeat(4,1fr)}
-}
-</style>
+    #printSheet { display: none; }
+    @media print {
+      body * { visibility: hidden; }
+      #printSheet, #printSheet * { visibility: visible; }
+      #printSheet { display: block; position: absolute; inset: 0; padding: 20px; background: #fff; color: #111; }
+    }
+  </style>
 </head>
 <body>
 
-<template id="crownSvgTpl">
- <svg class="crown" viewBox="0 0 120 60" aria-hidden="true">
-  <path d="M10 48 L20 18 L44 34 L60 10 L76 34 L100 18 L110 48 Z" fill="#f5bd36" stroke="#fff0a8" stroke-width="2.5" stroke-linejoin="round"/>
-  <circle cx="60" cy="10" r="5" fill="#fff3b0"/>
-  <circle cx="20" cy="18" r="4" fill="#fff3b0"/>
-  <circle cx="100" cy="18" r="4" fill="#fff3b0"/>
-  <rect x="12" y="48" width="96" height="8" rx="4" fill="#d99b18"/>
- </svg>
-</template>
-
-<!-- 1. Circular 1-100 Slow Step Loader -->
-<div id="splashScreen">
- <div class="ring-wrap" id="splashRing">
-  <div class="ring-inner">
-   <svg class="ring-crown" viewBox="0 0 120 60" aria-hidden="true">
-    <path d="M10 48 L20 18 L44 34 L60 10 L76 34 L100 18 L110 48 Z" fill="#f5bd36" stroke="#fff0a8" stroke-width="2.5"/>
-   </svg>
-   <div class="ring-hk">HK</div>
-   <div class="ring-pct" id="splashPct">0%</div>
-  </div>
- </div>
- <h1>HK Committee</h1>
- <p id="splashStatus">Initializing HK Committee Portal...</p>
- <div class="splash-steps">
-  <span class="splash-step active" id="step1">1. Crest</span>
-  <span class="splash-step" id="step2">2. Security</span>
-  <span class="splash-step" id="step3">3. Cycle Sync</span>
-  <span class="splash-step" id="step4">4. Ready</span>
- </div>
-</div>
-
-<div class="no-rotate-shell">
-<!-- 2. Welcome (Always shown on every app open before login/app) -->
-<section id="welcomeScreen" class="hidden">
- <div class="welcome-card">
-  <div class="hk-crest" id="welcomeCrest">
-   <span class="hk-txt">HK</span>
-   <span class="hk-sub">COMMITTEE</span>
-  </div>
-  <h2>WELCOME</h2>
-  <div class="tag">TO HK ONLINE COMMITTEE</div>
-  <div class="motto">Together We Grow Stronger</div>
-  <div class="owner-pill">👥 <b>Owners:</b> Hamza Khan &amp; Siraj Khan</div>
-  <button class="start-btn" type="button" id="getStartedBtn">GET STARTED →</button>
- </div>
-</section>
-
-<!-- 3. Login -->
-<section id="loginScreen" class="hidden">
- <div class="login-card">
-  <div class="hk-crest" id="loginCrest" style="width:96px;height:96px">
-   <span class="hk-txt" style="font-size:32px">HK</span>
-   <span class="hk-sub">COMMITTEE</span>
-  </div>
-  <div class="login-banner">Login to Continue</div>
-  <div class="tabs">
-   <button type="button" class="tab-btn active" id="tabReg">Reg. No (View Only)</button>
-   <button type="button" class="tab-btn" id="tabAdmin">Admin Login</button>
-  </div>
-  <div id="regPanel">
-   <input id="memberCode" type="text" placeholder="Registration Number (e.g. HK-2026-19)" autocomplete="off">
-   <button class="primary" type="button" id="memberEnterBtn">Enter (View &amp; Messages Only)</button>
-  </div>
-  <form id="loginForm" class="hidden">
-   <input id="email" type="email" placeholder="Admin Email" required>
-   <input id="password" type="password" placeholder="Password" required>
-   <button class="primary" type="submit">Secure Login</button>
-  </form>
-  <p id="loginError" style="color:#c51d32;margin-top:12px;font-size:13px"></p>
-  <div class="trust-note">🛡️ Persistent Login • Secure &amp; Trusted</div>
- </div>
-</section>
-
-<div id="app" class="hidden">
- <header class="topbar">
-  <div class="brand">
-   <div class="brand-logo">HK</div>
-   <div><h2>HK Committee</h2><small>19 Members • Rs. 28,500 Pool</small></div>
-  </div>
-  <button class="search-icon-btn" id="searchIconBtn" type="button" aria-label="Search" onclick="openSearchModal()">🔍</button>
-  <button class="dots-btn" id="dotsBtn" aria-label="Menu" onclick="toggleDotsMenu(event)">⋮</button>
-  <div id="dotsMenu" class="dots-menu hidden" onclick="event.stopPropagation()">
-   <button onclick="openMessagesModal();closeDotsMenu()">💬 Messages / Notices <span>›</span></button>
-   <button onclick="openNotificationsModal();closeDotsMenu()">🔔 Notifications <span id="notifCount" class="pill warn">20th</span></button>
-   <button onclick="showPage('payments');closeDotsMenu()">🧾 Payment History <span>›</span></button>
-   <button onclick="showPage('reports');closeDotsMenu()">📄 Reports <span>›</span></button>
-   <button onclick="showPage('settings');closeDotsMenu()">⚙️ Settings <span>›</span></button>
-  </div>
- </header>
-
- <section class="welcome">
-  <h2>Welcome Back! 👋</h2>
-  <p id="welcomeRoleText">♛ Hamza Khan (Admin)</p>
-  <div class="date" id="today"></div>
-  <div class="mini-month-picker">
-   <span>📅</span>
-   <select id="monthFilterSelect" aria-label="Select Month" onchange="selectMonth(this.value)"></select>
-  </div>
- </section>
-
- <main>
-  <section id="dashboard" class="page active show">
-   <div class="guard-note" id="guardNote">
-    <span id="guardNoteText">20th-to-20th Cycle Active</span>
-    <button class="secondary hidden" id="clearMonthFilterBtn" style="padding:4px 9px;font-size:11px" type="button" onclick="clearSearchedMonth()">Show All Months</button>
-   </div>
-
-   <!-- 3-Box Bracket: Total / Taken / Remaining -->
-   <div class="bracket-grid">
-    <button type="button" class="bracket-box" id="sumBoxAll" onclick="toggleBracket('all')">
-     <small>Total Members</small>
-     <strong id="sumAllCount">19</strong>
-     <span>All Directory</span>
-    </button>
-    <button type="button" class="bracket-box" id="sumBoxTaken" onclick="toggleBracket('taken')">
-     <small>Taken / Won</small>
-     <strong id="sumTakenCount">0/19</strong>
-     <span>Paid &amp; Locked</span>
-    </button>
-    <button type="button" class="bracket-box left" id="sumBoxLeft" onclick="toggleBracket('left')">
-     <small>Remaining</small>
-     <strong id="sumLeftCount">19</strong>
-     <span id="sumNextMonthLabel">Next</span>
-    </button>
-   </div>
-   <div class="pro-summary-card hidden" id="summaryDrawer"></div>
-
-   <div class="winner-banner" id="activeWinnerBanner"></div>
-   <div class="stats">
-    <div class="stat" onclick="showPage('members')"><div class="stat-icon">👥</div><h3>Total Members</h3><strong id="totalMembers">0</strong><small>Directory &amp; Avatars</small></div>
-    <div class="stat" onclick="showPage('payments')"><div class="stat-icon">🪙</div><h3>Cycle Collection</h3><strong id="totalCollection">Rs. 0</strong><small id="activeMonthLabel1">Dec 2026</small></div>
-    <div class="stat" onclick="showPage('payments')"><div class="stat-icon">💳</div><h3>Paid Members</h3><strong id="paidMembers">0</strong><small id="paidPercent">0%</small></div>
-    <div class="stat due" onclick="showPage('payments')"><div class="stat-icon">◷</div><h3>Remaining</h3><strong id="remaining">Rs. 0</strong><small>Active Cycle Due</small></div>
-   </div>
-
-   <div class="progress-card">
-    <div class="section-head"><h3>📊 Cycle Progress</h3><span id="winnerCounter">0 / 19 Won</span></div>
-    <div class="progress-body">
-     <div class="donut" id="donut"><div class="donut-inner"><strong id="progressPercent">0%</strong><small>Completed</small></div></div>
-     <div class="progress-info">
-      <div>🔵 Paid Amount <b id="progressPaid">Rs. 0</b></div>
-      <div>⚪ Remaining <b id="progressRemaining">Rs. 0</b></div>
-      <div>🏆 Monthly Pool <b>Rs. 28,500</b></div>
-      <div>🎁 Gifts to Hamza (19M) <b id="totalGiftsSummary">Rs. 0</b></div>
-     </div>
+  <div id="startPage" class="start-wrap">
+    <div class="start-card">
+      <div class="hk-crest">HK</div>
+      <h1 style="font-size:1.5rem; letter-spacing:0.5px;">HK FAMILY TREE</h1>
+      <p style="color:#f0e6c2; font-size:0.9rem; margin:6px 0 18px;">Hamza Khan Lineage Portal • Khasta Gul Baba</p>
+      <button class="btn btn-gold btn-full" onclick="onGetStarted()">Get Started</button>
     </div>
-   </div>
-
-   <div class="quick-grid">
-    <button class="quick" onclick="showPage('members')"><span>👥</span>Members</button>
-    <button class="quick" onclick="showPage('payments')"><span>🧾</span>History</button>
-    <button class="quick admin-only" onclick="openPaymentEditor()"><span>➕</span>+ Receipt</button>
-    <button class="quick" onclick="openMessagesModal()"><span>💬</span>Messages</button>
-   </div>
-
-   <div class="panel">
-    <div class="section-head"><h3>〰 Active Cycle Activity</h3><button class="action" onclick="showPage('payments')">History →</button></div>
-    <div id="recentActivity"><div class="activity"><div>No payments in selected cycle yet.</div></div></div>
-   </div>
-  </section>
-
-  <section id="members" class="page">
-   <div class="page-title">
-    <h2>Total Members</h2>
-    <div style="display:flex;gap:8px;flex-wrap:wrap" class="admin-only">
-     <button class="secondary" onclick="seedDefaultMembers()">Seed 19 Members</button>
-     <button class="action" onclick="openMemberEditor()">+ Add Member</button>
-    </div>
-   </div>
-   <input class="search" id="memberSearch" placeholder="Search member by name, phone, address, CNIC or legal status..." oninput="renderMembers()">
-   <div class="table-wrap">
-    <table>
-     <thead><tr><th>No.</th><th>Member &amp; Photo</th><th>Winner Status</th></tr></thead>
-     <tbody id="memberTableBody"></tbody>
-    </table>
-   </div>
-  </section>
-
-  <section id="calendar" class="page">
-   <div class="page-title"><h2>19-Month Archive (20th Cycle)</h2><span class="pill ok">Feb 2026 – Aug 2027</span></div>
-   <div id="calendarList"></div>
-  </section>
-
-  <section id="payments" class="page">
-   <div class="page-title">
-    <h2>Payment History (Month Brackets)</h2>
-    <div style="display:flex;gap:8px;flex-wrap:wrap" class="admin-only">
-     <button class="secondary" onclick="collectAllUnpaidForMonth()">Collect All Unpaid</button>
-     <button class="action" onclick="openPaymentEditor()">+ Add Payment</button>
-    </div>
-   </div>
-   <input class="search" id="paymentSearch" placeholder="Search payments by member or month..." oninput="renderPayments()">
-   <div id="paymentList"></div>
-  </section>
-
-  <section id="winners" class="page">
-   <div class="page-title"><h2>Winners Brackets, Gifts to Hamza &amp; Proof</h2><button class="action admin-only" onclick="openWinnerEditor()">+ Lock Winner</button></div>
-   <input class="search" id="winnerSearch" placeholder="Search winners, gift to Hamza or month..." oninput="renderWinners()">
-   <div id="winnerList"></div>
-  </section>
-
-  <section id="reports" class="page">
-   <div class="page-title"><h2>Monthly Report</h2><div style="display:flex;gap:8px"><button class="secondary" onclick="printMonthWinnerPdf(activeMonthKey)">PDF / Print Sheet</button></div></div>
-   <div class="panel">
-    <h3 id="reportMonthHeading">Summary</h3>
-    <div class="activity"><div>Total Members: <b id="rMembers">0</b></div></div>
-    <div class="activity"><div>Cycle Contributions: <b id="rPaid">Rs. 0</b></div></div>
-    <div class="activity"><div>Cycle Pending: <b id="rPending">Rs. 0</b></div></div>
-    <div class="activity"><div>Gift to Hamza (Cycle): <b id="rGift">Rs. 0</b></div></div>
-    <div class="activity"><div>Total Locked Winners (19M): <b id="rWinners">0 / 19</b></div></div>
-   </div>
-  </section>
-
-  <section id="settings" class="page">
-   <div class="page-title"><h2>Settings &amp; Committee Details</h2></div>
-   <div class="panel">
-    <h3>Committee Information</h3>
-    <div class="kv"><span>Committee Name</span><b>HK Committee</b></div>
-    <div class="kv"><span>Owners</span><b>Hamza Khan &amp; Siraj Khan</b></div>
-    <div class="kv"><span>Cycle Rule</span><b>20th to 20th Auto Rollover</b></div>
-    <div class="kv"><span>Monthly Installment</span><b>Rs. 1,500</b></div>
-    <div class="kv"><span>Monthly Pool</span><b>Rs. 28,500</b></div>
-    <div class="kv"><span>Total Gifts to Hamza (19M)</span><b id="sGiftsTotal">Rs. 0</b></div>
-    <div class="kv"><span>Winners Locked</span><b id="sWinners">0 / 19</b></div>
-    <div class="kv"><span>Winners Remaining</span><b id="sWinnersLeft">19</b></div>
-    <div class="kv"><span>Active Cycle Paid</span><b id="sPaidCount">0 / 19</b></div>
-    <div class="kv"><span>Active Cycle Remaining</span><b id="sRemainingAmt">Rs. 0</b></div>
-   </div>
-   <button class="primary" style="width:100%" onclick="logout()">Logout</button>
-  </section>
- </main>
-
- <nav class="bottom-nav">
-  <button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span>⌂</span>Home</button>
-  <button data-page="members" onclick="showPage('members')"><span>👥</span>Members</button>
-  <button data-page="payments" onclick="showPage('payments')"><span>🧾</span>History</button>
-  <button data-page="winners" onclick="showPage('winners')"><span>🏆</span>Winners</button>
-  <button data-page="settings" onclick="showPage('settings')"><span>⚙️</span>Profile</button>
- </nav>
-</div>
-</div>
-
-<div id="modalBackdrop" class="modal-backdrop hidden" onclick="if(event.target===this)closeModal()">
- <div class="modal-card">
-  <div class="modal-head">
-   <h3 id="modalTitle">Details</h3>
-   <button class="modal-close" onclick="closeModal()">✕</button>
   </div>
-  <div id="modalBody"></div>
- </div>
-</div>
 
-<div id="lightbox" class="hidden" onclick="this.classList.add('hidden')">
- <img id="lightboxImg" src="" alt="Preview">
-</div>
-
-<script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import{getFirestore,collection,doc,getDoc,addDoc,setDoc,updateDoc,deleteDoc,onSnapshot,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-const firebaseConfig={
- apiKey:"AIzaSyARQTqaZFgFeBYWk1FrlCY2GU6MGoSh37A",
- authDomain:"hk--online-committee-67ba9.firebaseapp.com",
- projectId:"hk--online-committee-67ba9",
- storageBucket:"hk--online-committee-67ba9.firebasestorage.app",
- messagingSenderId:"988779090688",
- appId:"1:988779090688:web:282bc7fdf30da31358d9e5",
- measurementId:"G-BY5VCNEMB6"
-};
-
-const appFirebase=initializeApp(firebaseConfig);
-const auth=getAuth(appFirebase);
-const db=getFirestore(appFirebase);
-
-const FALLBACK_MEMBER_CODE="HK-2026-19";
-const PERSIST_KEY="hk_persistent_session_v1";
-
-try{screen.orientation?.lock?.("portrait").catch(()=>{})}catch{}
-
-const $=id=>document.getElementById(id);
-const crownTpl=$("crownSvgTpl");
-["welcomeCrest","loginCrest"].forEach(id=>{
- if($(id)&&crownTpl)$(id).prepend(crownTpl.content.cloneNode(true));
-});
-
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-
-function build19Months(){
- const list=[];
- let y=2026,m=2;
- for(let i=0;i<19;i++){
-  const key=`${y}-${String(m).padStart(2,"0")}`;
-  const label=new Date(y,m-1,1).toLocaleDateString("en-US",{month:"long",year:"numeric"});
-  const shortLabel=new Date(y,m-1,1).toLocaleDateString("en-US",{month:"short",year:"numeric"});
-  list.push({key,label,shortLabel,index:i+1});
-  m++;if(m>12){m=1;y++}
- }
- return list;
-}
-const MONTHS=build19Months();
-
-function getAuto20thCycleKey(){
- const now=new Date();
- let y=now.getFullYear(),m=now.getMonth()+1;
- if(now.getDate()>=20){m++;if(m>12){m=1;y++}}
- const key=`${y}-${String(m).padStart(2,"0")}`;
- return MONTHS.some(x=>x.key===key)?key:MONTHS[MONTHS.length-1].key;
-}
-const AUTO_CYCLE_KEY=getAuto20thCycleKey();
-let activeMonthKey=AUTO_CYCLE_KEY;
-let onlySearchedMonth=false;
-let activeBracket=""; // "", "all", "taken", "left"
-
-const SEED_MEMBERS=[
- "Hamza Khan","Sadiq Wife","Kamran Khan","Asif Ali","Zahid Mehmood",
- "Muhammad Bilal","Ayesha Bibi","Tariq Mahmood","Nadia Hussain","Usman Ghani",
- "Salman Ahmad","Farhana Begum","Imran Shah","Kashif Raza","Sana Tariq",
- "Naveed Iqbal","Rubina Kausar","Waqar Ahmad","Zainab Malik"
-];
-
-const FALLBACK_AVATAR="data:image/svg+xml;utf8,"+encodeURIComponent(
- `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="#061b3d"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#f5bd36" font-size="28" font-family="Arial">HK</text></svg>`
-);
-
-let members=[],payments=[],winners=[],notices=[],currentUser=null,userRole="guest",unsubs=[];
-let pendingRole="guest",authReady=false,splashDone=false;
-const money=n=>"Rs. "+Number(n||0).toLocaleString("en-PK");
-const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const getMonthMeta=key=>MONTHS.find(m=>m.key===key)||MONTHS[0];
-const isAdmin=()=>userRole==="admin";
-
-function setSplashStep(num){
- ["step1","step2","step3","step4"].forEach((id,idx)=>{
-  const el=$(id);
-  if(el)el.classList.toggle("active",idx<num);
- });
-}
-
-async function runCircularLoader100(){
- const ring=$("splashRing"),pct=$("splashPct"),status=$("splashStatus");
- for(let i=1;i<=100;i++){
-  const deg=i*3.6;
-  ring.style.background=`conic-gradient(#ffd86b 0deg,#f5bd36 ${deg}deg,rgba(255,255,255,.14) ${deg}deg 360deg)`;
-  pct.textContent=`${i}%`;
-  if(i<=25){setSplashStep(1);status.textContent="Initializing HK Committee Portal..."}
-  else if(i<=50){setSplashStep(2);status.textContent="Verifying luxury crest & security..."}
-  else if(i<=75){setSplashStep(3);status.textContent="Syncing 20th-to-20th cycle & records..."}
-  else if(i<100){setSplashStep(4);status.textContent="Preparing live dashboard & search..."}
-  else{setSplashStep(4);status.textContent="Ready! Opening Welcome..."}
-  const delay=(i===25||i===50||i===75)?650:(i===100?950:115);
-  await wait(delay);
- }
- $("splashScreen").classList.add("fade-out");
- await wait(900);
- $("splashScreen").classList.add("hidden");
- splashDone=true;
- showWelcome();
-}
-const loaderPromise=runCircularLoader100();
-
-function applyRoleUI(){
- const admin=isAdmin();
- $("welcomeRoleText").textContent=admin?"♛ Hamza Khan (Admin)":"👥 Member View (View & Messages Only)";
- document.querySelectorAll(".admin-only").forEach(el=>el.classList.toggle("hidden",!admin));
-}
-
-function showWelcome(){
- stopListeners();
- $("app").classList.add("hidden");$("app").classList.remove("ready");
- $("loginScreen").classList.add("hidden");$("loginScreen").classList.remove("ready");
- $("welcomeScreen").classList.remove("hidden");
- requestAnimationFrame(()=>$("welcomeScreen").classList.add("ready"));
-}
-
-function showLogin(){
- stopListeners();
- userRole="guest";
- $("app").classList.add("hidden");$("app").classList.remove("ready");
- $("welcomeScreen").classList.add("hidden");$("welcomeScreen").classList.remove("ready");
- $("loginScreen").classList.remove("hidden");
- requestAnimationFrame(()=>$("loginScreen").classList.add("ready"));
-}
-
-function showApp(role){
- userRole=role;
- localStorage.setItem(PERSIST_KEY,role);
- applyRoleUI();
- $("welcomeScreen").classList.add("hidden");$("welcomeScreen").classList.remove("ready");
- $("loginScreen").classList.add("hidden");$("loginScreen").classList.remove("ready");
- $("app").classList.remove("hidden");
- requestAnimationFrame(()=>$("app").classList.add("ready"));
- startLiveSync();
-}
-
-// Always show Welcome screen first on every open; GET STARTED enters saved session or login
-$("getStartedBtn").addEventListener("click",()=>{
- if(pendingRole==="admin"||pendingRole==="member"){
-  showApp(pendingRole);
- }else{
-  showLogin();
- }
-});
-
-$("tabReg").addEventListener("click",()=>{
- $("tabReg").classList.add("active");$("tabAdmin").classList.remove("active");
- $("regPanel").classList.remove("hidden");$("loginForm").classList.add("hidden");
- $("loginError").textContent="";
-});
-$("tabAdmin").addEventListener("click",()=>{
- $("tabAdmin").classList.add("active");$("tabReg").classList.remove("active");
- $("loginForm").classList.remove("hidden");$("regPanel").classList.add("hidden");
- $("loginError").textContent="";
-});
-
-function updateClock(){
- const now=new Date();
- const d=now.toLocaleDateString("en-PK",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
- const t=now.toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
- $("today").textContent=`${d} • ${t}`;
-}
-updateClock();setInterval(updateClock,1000);
-
-window.toggleDotsMenu=e=>{e.stopPropagation();$("dotsMenu").classList.toggle("hidden")};
-window.closeDotsMenu=()=>$("dotsMenu").classList.add("hidden");
-document.addEventListener("click",()=>closeDotsMenu());
-
-window.openLightbox=src=>{if(!src)return;$("lightboxImg").src=src;$("lightbox").classList.remove("hidden")};
-function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modalBackdrop").classList.remove("hidden")}
-window.closeModal=()=>$("modalBackdrop").classList.add("hidden");
-
-async function compressImage(file,maxDim=720,quality=0.72){
- if(!file)return "";
- return new Promise((resolve,reject)=>{
-  const reader=new FileReader();
-  reader.onload=()=>{
-   const img=new Image();
-   img.onload=()=>{
-    const scale=Math.min(1,maxDim/Math.max(img.width,img.height));
-    const canvas=document.createElement("canvas");
-    canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
-    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-    resolve(canvas.toDataURL("image/jpeg",quality));
-   };
-   img.onerror=reject;img.src=reader.result;
-  };
-  reader.onerror=reject;reader.readAsDataURL(file);
- });
-}
-
-function renderCycleFilters(){
- const meta=getMonthMeta(activeMonthKey);
- $("monthFilterSelect").innerHTML=MONTHS.map(m=>
-  `<option value="${m.key}" ${m.key===activeMonthKey?"selected":""}>${m.shortLabel}${m.key===AUTO_CYCLE_KEY?" (Current)":""}</option>`
- ).join("");
- $("guardNoteText").textContent=`Active Month: ${meta.label}${onlySearchedMonth?" (Filtered View)":" (20th-to-20th Cycle)"}. ${isAdmin()?"Admin Edit Mode":"Read-Only Member Mode"}.`;
- $("clearMonthFilterBtn")?.classList.toggle("hidden",!onlySearchedMonth);
- $("activeMonthLabel1").textContent=meta.shortLabel;
- $("reportMonthHeading").textContent=`${meta.label} Summary`;
-}
-window.selectMonth=key=>{activeMonthKey=key;onlySearchedMonth=true;renderAll()};
-window.clearSearchedMonth=()=>{onlySearchedMonth=false;renderAll()};
-
-window.openSearchModal=()=>{
- openModal("Search Month or Member",`
-  <input id="modalSearchInput" class="search" type="search" placeholder="Search month (e.g. February) or member..." oninput="runModalSearch(this.value)">
-  <div id="modalSearchResults"></div>
- `);
- setTimeout(()=>$("modalSearchInput")?.focus(),40);
-};
-window.runModalSearch=val=>{
- const q=(val||"").trim().toLowerCase();
- const box=$("modalSearchResults");
- if(!box)return;
- if(!q){box.innerHTML="";return}
- const mMatches=MONTHS.filter(m=>m.label.toLowerCase().includes(q)||m.shortLabel.toLowerCase().includes(q)||m.key.includes(q));
- const memMatches=members.filter(m=>`${m.name||""} ${m.phone||""} ${m.cnic||""}`.toLowerCase().includes(q));
- box.innerHTML=
-  mMatches.map(m=>`<div class="pro-card"><div class="pro-row-title">📅 ${safe(m.label)}</div><div class="pro-actions"><button class="action" onclick="selectMonth('${m.key}');closeModal()">Open Only This Month</button><button class="btn-pdf" onclick="printMonthWinnerPdf('${m.key}')">PDF</button></div></div>`).join("")+
-  memMatches.map(m=>`<div class="pro-card"><div class="pro-row-title">👤 ${safe(m.name)}</div><div class="pro-line">${safe(m.phone||"No phone")}</div><div class="pro-actions"><button class="btn-view" onclick="closeModal();viewMember('${m.id}')">View</button></div></div>`).join("")||
-  `<div class="activity"><div>No matching month or member found.</div></div>`;
-};
-
-window.toggleBracket=tab=>{
- activeBracket=activeBracket===tab?"":tab;
- renderBracketDrawer();
-};
-
-function getMonthPayments(monthKey=activeMonthKey){
- const meta=getMonthMeta(monthKey);
- return payments.filter(p=>p.monthKey===monthKey||(!p.monthKey&&p.month===meta.label));
-}
-function getMonthWinner(monthKey=activeMonthKey){
- const meta=getMonthMeta(monthKey);
- return winners.find(w=>w.monthKey===monthKey||(!w.monthKey&&w.month===meta.label));
-}
-
-function getTakenAndRemaining(){
- const takenMap=new Map();
- MONTHS.forEach(m=>{
-  const w=getMonthWinner(m.key);
-  if(w){
-   const mem=members.find(x=>x.id===w.memberId);
-   const key=w.memberId||w.memberName||m.key;
-   if(!takenMap.has(key)){
-    takenMap.set(key,{...w,monthKey:m.key,photoUrl:w.proofPhotoUrl||mem?.photoUrl||FALLBACK_AVATAR});
-   }
-  }
- });
- const takenList=[...takenMap.values()];
- const takenIds=new Set(takenList.map(x=>x.memberId).filter(Boolean));
- const takenNames=new Set(takenList.map(x=>(x.memberName||"").toLowerCase()).filter(Boolean));
- const remainingList=members.filter(m=>!takenIds.has(m.id)&&!takenNames.has((m.name||"").toLowerCase()));
- return {takenList,remainingList};
-}
-
-function actionBar(monthKey,hasWinner,extraHtml=""){
- const k=safe(monthKey);
- return `
-  <div class="pro-actions">
-   <button type="button" class="btn-view" onclick="event.stopPropagation();viewWinner('${k}')">👁 View</button>
-   ${isAdmin()?`<button type="button" class="btn-edit" onclick="event.stopPropagation();openWinnerEditor('${k}')">✏️ Edit</button>`:""}
-   ${isAdmin()&&hasWinner?`<button type="button" class="btn-del" onclick="event.stopPropagation();unlockWinner('${k}')">🗑️ Delete</button>`:""}
-   <button type="button" class="btn-pdf" onclick="event.stopPropagation();printMonthWinnerPdf('${k}')">📄 PDF</button>
-   ${extraHtml}
-  </div>`;
-}
-
-function renderBracketDrawer(){
- const drawer=$("summaryDrawer");
- if(!drawer)return;
- const {takenList,remainingList}=getTakenAndRemaining();
- const total=members.length||19;
- const nextMonth=MONTHS.find(m=>!getMonthWinner(m.key))||getMonthMeta(activeMonthKey);
-
- $("sumAllCount").textContent=String(total);
- $("sumTakenCount").textContent=`${takenList.length}/${total}`;
- $("sumLeftCount").textContent=String(Math.max(0,total-takenList.length));
- $("sumNextMonthLabel").textContent=`Next: ${nextMonth.shortLabel}`;
-
- $("sumBoxAll")?.classList.toggle("active",activeBracket==="all");
- $("sumBoxTaken")?.classList.toggle("active",activeBracket==="taken");
- $("sumBoxLeft")?.classList.toggle("active",activeBracket==="left");
-
- if(!activeBracket){
-  drawer.classList.add("hidden");drawer.innerHTML="";return;
- }
-
- let html="";
- if(activeBracket==="all"){
-  html=`<div class="pro-summary-top"><h4>👥 Total (${members.length})</h4><div class="pro-btn-group">${isAdmin()?`<button type="button" class="action" onclick="openMemberEditor()">+ Add</button>`:""}<button type="button" class="secondary" onclick="toggleBracket('all')">Close</button></div></div>`+
-   members.map((m,i)=>{
-    const won=winners.find(w=>w.memberId===m.id);
-    return `<div class="pro-card">
-     <div class="pro-card-top">
-      <div class="member-cell">
-       <img class="avatar" src="${safe(m.photoUrl||FALLBACK_AVATAR)}" onclick="openLightbox(this.src)">
-       <div>
-        <div class="pro-row-title">#${i+1} ${safe(m.name)}</div>
-        <div class="pro-line">${won?`Won: <b>${safe(getMonthMeta(won.monthKey).shortLabel)}</b>`:`Pending • Need: ${safe(m.desiredNeed||"Not set")}`}</div>
-       </div>
+  <div id="loginPage" class="page-wrap hidden">
+    <div class="page-card">
+      <div class="hk-crest" style="background:var(--green-dark);">HK</div>
+      <h2 style="color:var(--green-dark); margin-bottom:4px;">Sign In</h2>
+      <p style="color:var(--muted); font-size:0.82rem; margin-bottom:14px;">Hamza Khan Family Tree Portal</p>
+      <div id="loginErr" class="error-box hidden"></div>
+      <form onsubmit="doLogin(event)">
+        <div class="field"><label>Registration ID</label><input id="regInput" required placeholder="HK-ADMIN-2026" /></div>
+        <div class="field"><label>Passcode</label><input id="passInput" type="password" required placeholder="Enter passcode" /></div>
+        <button class="btn btn-primary btn-full" type="submit">Sign In</button>
+      </form>
+      <div style="margin-top:12px; font-size:0.75rem; color:var(--muted); background:var(--gold-soft); padding:9px; border-radius:10px; line-height:1.5;">
+        <b>New Admin:</b> HK-ADMIN-2026 / 9090<br/>
+        <b>Admin:</b> ADMIN-01 / 1234 &nbsp;|&nbsp; <b>Family:</b> HK-2026 / 1122
       </div>
-      <span class="pill ${won?"ok":"warn"}">${won?"Taken":"Left"}</span>
-     </div>
-     <div class="pro-actions">
-      <button type="button" class="btn-view" onclick="viewMember('${m.id}')">👁 View</button>
-      ${isAdmin()?`<button type="button" class="btn-edit" onclick="openMemberEditor('${m.id}')">✏️ Edit</button>`:""}
-      ${isAdmin()?`<button type="button" class="btn-del" onclick="removeMember('${m.id}')">🗑️ Delete</button>`:""}
-      ${won?`<button type="button" class="btn-pdf" onclick="printMonthWinnerPdf('${won.monthKey}')">📄 PDF</button>`:""}
-     </div>
-    </div>`;
-   }).join("");
- }
-
- if(activeBracket==="taken"){
-  html=`<div class="pro-summary-top"><h4>🏆 Taken (${takenList.length}/${total})</h4><div class="pro-btn-group">${isAdmin()?`<button type="button" class="action" onclick="openWinnerEditor('${nextMonth.key}')">+ Lock</button>`:""}<button type="button" class="secondary" onclick="toggleBracket('taken')">Close</button></div></div>`+
-   (takenList.map((w,i)=>{
-    const meta=getMonthMeta(w.monthKey);
-    const agreedTxt=w.agreed===false?"Not Agreed ❌":"Agreed ✅";
-    const wit=[w.witness1,w.witness2,w.witness3].filter(Boolean).join(", ");
-    return `<div class="pro-card">
-     <div class="pro-card-top">
-      <div class="member-cell">
-       <img class="avatar" src="${safe(w.photoUrl)}" onclick="openLightbox(this.src)">
-       <div>
-        <div class="pro-row-title">#${i+1} ${safe(w.memberName)} — <span class="pill ok">Paid / Received</span></div>
-        <div class="pro-line">Month: <b>${safe(meta.shortLabel)}</b> • Date: <b>${safe(w.date||"-")}</b> ${safe(w.time||"")} • <b>${agreedTxt}</b></div>
-        <div class="pro-line">Pool: <b>${money(w.amount||28500)}</b> • 🎁 Gift: <b>${money(w.giftAmount||0)}</b></div>
-        <div class="pro-row-reason"><b>Reason:</b> ${safe(w.takeReason||w.note||"Not set")} ${wit?`• <b>Witnesses:</b> ${safe(wit)}`:""}</div>
-       </div>
-      </div>
-      ${w.proofPhotoUrl?`<img class="thumb" src="${safe(w.proofPhotoUrl)}" onclick="openLightbox(this.src)">`:""}
-     </div>
-     ${actionBar(w.monthKey,true)}
-    </div>`;
-   }).join("")||`<div class="pro-card"><div class="pro-line">No committees marked as taken yet.</div></div>`);
- }
-
- if(activeBracket==="left"){
-  html=`<div class="pro-summary-top"><h4>⏳ Remaining (${remainingList.length})</h4><button type="button" class="secondary" onclick="toggleBracket('left')">Close</button></div>`+
-   (remainingList.map((m,i)=>`<div class="pro-card">
-    <div class="pro-card-top">
-     <div class="member-cell">
-      <img class="avatar" src="${safe(m.photoUrl||FALLBACK_AVATAR)}" onclick="openLightbox(this.src)">
-      <div>
-       <div class="pro-row-title">#${i+1} ${safe(m.name)}</div>
-       <div class="pro-row-reason"><b>Need / Month:</b> ${safe(m.desiredNeed||"Not set")}</div>
-      </div>
-     </div>
-     <span class="pill warn">Pending</span>
     </div>
-    <div class="pro-actions">
-     <button type="button" class="btn-view" onclick="viewMember('${m.id}')">👁 View</button>
-     ${isAdmin()?`<button type="button" class="save-quick" onclick="openWinnerEditor('${nextMonth.key}','${m.id}')">🔒 Lock</button>`:""}
-     ${isAdmin()?`<button type="button" class="btn-del" onclick="removeMember('${m.id}')">🗑️ Delete</button>`:""}
+  </div>
+
+  <div id="mainPage" class="hidden">
+    <header>
+      <div class="brand">
+        <div class="brand-mark">HK</div>
+        <div>
+          <div style="font-weight:900; font-size:0.98rem;">HK FAMILY TREE</div>
+          <div id="sessionInfo" style="font-size:0.7rem; opacity:0.9;">Hamza Khan Lineage</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <span id="rolePill" class="role-pill">VIEW</span>
+        <button class="btn btn-soft" onclick="exportTreePdf()">PDF</button>
+        <button class="btn btn-outline" style="background:#fff;" onclick="openPage('settingsPage')">Settings</button>
+      </div>
+    </header>
+
+    <div class="main-hub">
+      <div class="top-bar">
+        <div class="search-wrap">
+          <span>🔍</span>
+          <input id="searchInput" placeholder="Search name, residence, marriage, notes..." oninput="renderSearch()" />
+        </div>
+        <button id="hubAddBtn" class="btn btn-gold hidden" onclick="openForm('')">+ Add Member</button>
+        <button class="btn btn-primary" onclick="openBranchTree('all')">All Family Tree</button>
+      </div>
+
+      <div id="searchResults" class="search-results hidden"></div>
+
+      <div class="stats-strip">
+        <div class="stat-card"><div id="stTotal" class="stat-val">0</div><div class="stat-lbl">Total Members</div></div>
+        <div class="stat-card"><div id="stMale" class="stat-val">0</div><div class="stat-lbl">Males</div></div>
+        <div class="stat-card"><div id="stFemale" class="stat-val">0</div><div class="stat-lbl">Females</div></div>
+        <div class="stat-card"><div id="stGen" class="stat-val">0</div><div class="stat-lbl">Generations</div></div>
+      </div>
+
+      <div class="section-title">
+        <span>Separate Lineage Boxes (الگ الگ شجرہ پیجز)</span>
+      </div>
+
+      <div id="branchBoxes" class="branch-grid"></div>
     </div>
-   </div>`).join("")||`<div class="pro-card"><div class="pro-line">All 19 committees completed.</div></div>`);
- }
-
- drawer.innerHTML=html;
- drawer.classList.remove("hidden");
-}
-
-$("memberEnterBtn").addEventListener("click",async()=>{
- const enteredCode=$("memberCode").value.trim();
- if(!enteredCode){$("loginError").textContent="Please enter a registration number.";return}
- $("loginError").textContent="Verifying registration number...";
- try{
-  const snap=await getDoc(doc(db,"access_codes","member_code"));
-  const savedCode=snap.exists()?String(snap.data().code||"").trim():FALLBACK_MEMBER_CODE;
-  const isActive=snap.exists()?snap.data().active!==false:true;
-  if(isActive&&enteredCode===savedCode){$("loginError").textContent="";showApp("member")}
-  else{$("loginError").textContent="Invalid or inactive registration number."}
- }catch(err){
-  if(enteredCode===FALLBACK_MEMBER_CODE){$("loginError").textContent="";showApp("member")}
-  else{$("loginError").textContent="Verification failed: "+err.message}
- }
-});
-
-$("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
- $("loginError").textContent="Signing in...";
- try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}
- catch(err){$("loginError").textContent="Login failed: "+err.message}
-});
-
-function stopListeners(){unsubs.forEach(fn=>{try{fn()}catch{}});unsubs=[]}
-function startLiveSync(){
- stopListeners();
- unsubs.push(onSnapshot(collection(db,"members"),snap=>{
-  members=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.role!=="admin")
-   .sort((a,b)=>Number(a.memberNumber||999)-Number(b.memberNumber||999));
-  renderAll();
- },()=>{}));
- unsubs.push(onSnapshot(collection(db,"payments"),snap=>{payments=snap.docs.map(d=>({id:d.id,...d.data()}));renderAll()},()=>{}));
- unsubs.push(onSnapshot(collection(db,"winners"),snap=>{winners=snap.docs.map(d=>({id:d.id,...d.data()}));renderAll()},()=>{}));
- unsubs.push(onSnapshot(collection(db,"notices"),snap=>{
-  notices=snap.docs.map(d=>({id:d.id,...d.data()}));
-  if($("notifCount"))$("notifCount").textContent=notices.length?String(notices.length):"20th";
- },()=>{}));
-}
-
-onAuthStateChanged(auth,async user=>{
- if(user){
-  try{
-   const snap=await getDoc(doc(db,"members",user.uid));
-   if(!snap.exists()||snap.data().role!=="admin"||snap.data().active!==true){
-    await signOut(auth);localStorage.removeItem(PERSIST_KEY);pendingRole="guest";authReady=true;return;
-   }
-   currentUser=user;pendingRole="admin";authReady=true;
-   if(splashDone&&!$("app").classList.contains("hidden"))showApp("admin");
-   return;
-  }catch{await signOut(auth)}
- }
- currentUser=null;
- const savedRole=localStorage.getItem(PERSIST_KEY);
- pendingRole=(savedRole==="member"||savedRole==="admin")?savedRole:"guest";
- authReady=true;
-});
-
-function showPage(id){
- document.querySelectorAll(".page").forEach(p=>{p.classList.remove("active","show")});
- const next=$(id);if(!next)return;
- next.classList.add("active");requestAnimationFrame(()=>next.classList.add("show"));
- document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
-}
-window.showPage=showPage;
-
-window.seedDefaultMembers=async()=>{
- if(!isAdmin()){alert("Read-Only mode.");return}
- if(members.length){alert("Members already exist.");return}
- if(!confirm("Seed 19 member slots to Firebase?"))return;
- for(let i=0;i<SEED_MEMBERS.length;i++){
-  await addDoc(collection(db,"members"),{name:SEED_MEMBERS[i],relationType:"Father",fatherName:"",address:"",cnic:"",isMuslim:"Not Specified",legalStatus:"Verified / Standard",desiredNeed:"",joinDate:"01 February 2026",memberNumber:String(i+1).padStart(2,"0"),winnerNumber:String(i+1).padStart(2,"0"),phone:"",photoUrl:"",active:true,role:"member",createdAt:serverTimestamp()});
- }
- alert("19 members seeded online.");
-};
-
-function renderDashboard(){
- const meta=getMonthMeta(activeMonthKey),total=members.length;
- const mPayments=getMonthPayments(activeMonthKey),paidPayments=mPayments.filter(p=>p.status!=="Pending");
- const paidIds=new Set(paidPayments.map(p=>p.memberId));
- const collectionTotal=paidPayments.reduce((s,p)=>s+Number(p.amount||0),0);
- const expected=total*1500,remaining=Math.max(0,expected-collectionTotal);
- const percent=expected?Math.min(100,collectionTotal/expected*100):0;
- const win=getMonthWinner(activeMonthKey),winMember=win?members.find(m=>m.id===win.memberId):null;
- const totalGiftsAll=winners.reduce((s,w)=>s+Number(w.giftAmount||0),0);
- const giftAmt=Number(win?.giftAmount||0);
-
- $("activeWinnerBanner").innerHTML=`
-  <div class="member-cell" style="cursor:pointer" onclick="viewWinner('${activeMonthKey}')">
-   <img class="avatar" src="${safe(win?.proofPhotoUrl||winMember?.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)">
-   <div>
-    <small style="color:#ffd45c;font-weight:bold">${safe(meta.label.toUpperCase())} WINNER</small>
-    <div style="font-size:16px;font-weight:bold">${win?safe(win.memberName)+" ("+safe(win.status||"Successful")+")":"Not Locked Yet"}</div>
-    ${win?`<div style="margin-top:4px"><span class="pill gift">🎁 Gift to Hamza: ${money(giftAmt)}</span></div>`:""}
-   </div>
   </div>
-  <div class="pro-btn-group">${actionBar(activeMonthKey,Boolean(win))}</div>`;
 
- $("totalMembers").textContent=total;$("totalCollection").textContent=money(collectionTotal);
- $("paidMembers").textContent=paidIds.size;$("paidPercent").textContent=(total?paidIds.size/total*100:0).toFixed(1)+"%";
- $("remaining").textContent=money(remaining);$("progressPaid").textContent=money(collectionTotal);
- $("progressRemaining").textContent=money(remaining);$("progressPercent").textContent=percent.toFixed(1)+"%";
- $("totalGiftsSummary").textContent=money(totalGiftsAll);
- $("winnerCounter").textContent=`${winners.length} / 19 Won`;
- $("donut").style.background=`conic-gradient(#f5bd36 0 ${percent}%,#dce5f5 ${percent}% 100%)`;
- $("sGiftsTotal").textContent=money(totalGiftsAll);
- $("sWinners").textContent=`${winners.length} / 19`;$("sWinnersLeft").textContent=Math.max(0,19-winners.length);
- $("sPaidCount").textContent=`${paidIds.size} / ${total}`;$("sRemainingAmt").textContent=money(remaining);
-
- const recent=[...mPayments].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))).slice(0,5);
- $("recentActivity").innerHTML=recent.length
-  ?recent.map(p=>`<div class="activity" style="cursor:pointer" onclick="viewPayment('${p.id}')"><div>📢 <b>${safe(p.memberName||"Member")}</b> — ${safe(p.status||"Paid")} <small>${safe(meta.shortLabel)} · ${safe(p.date||"")} · ${safe(p.time||"")} · ${safe(p.method||"Cash")} · ${money(p.amount)}</small></div><div class="record-actions" style="margin:0">${isAdmin()?`<button class="edit" onclick="event.stopPropagation();openPaymentEditor('${p.id}')">Edit</button><button class="del" onclick="event.stopPropagation();removePayment('${p.id}')">Delete</button>`:""}</div></div>`).join("")
-  :`<div class="activity"><div>No payments in ${safe(meta.shortLabel)} yet.</div></div>`;
-}
-
-function renderMembers(){
- const q=($("memberSearch")?.value||"").toLowerCase();
- const list=members.filter(m=>`${m.name||""} ${m.phone||""} ${m.address||""} ${m.cnic||""} ${m.isMuslim||""} ${m.legalStatus||""}`.toLowerCase().includes(q));
- $("memberTableBody").innerHTML=list.map((m,i)=>{
-  const won=winners.find(w=>w.memberId===m.id);
-  return `<tr class="clickable" onclick="viewMember('${m.id}')"><td>${safe(m.memberNumber||String(i+1).padStart(2,"0"))}</td><td><div class="member-cell"><img class="avatar" src="${safe(m.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)"><div><b>${safe(m.name||"Unnamed")}</b><small style="display:block;color:var(--muted)">${safe(m.phone||"No phone")}</small></div></div></td><td>${won?`<span class="pill ok">Won ${safe(getMonthMeta(won.monthKey).shortLabel)}</span>`:`<span class="pill warn">Pending</span>`}</td></tr>`;
- }).join("")||'<tr><td colspan="3">No members found.</td></tr>';
-}
-
-window.viewMember=id=>{
- const m=members.find(x=>x.id===id);if(!m)return;
- const wonList=winners.filter(w=>w.memberId===m.id);
- const mPayList=payments.filter(p=>p.memberId===m.id&&p.status!=="Pending");
- openModal(`Member #${safe(m.memberNumber||"-")}`,`
-  <div style="text-align:center;margin-bottom:12px"><img class="avatar" style="width:74px;height:74px" src="${safe(m.photoUrl||FALLBACK_AVATAR)}" onclick="openLightbox(this.src)"></div>
-  <div class="kv"><span>Name</span><b>${safe(m.name)}</b></div>
-  <div class="kv"><span>Need / Desired Month</span><b>${safe(m.desiredNeed||"-")}</b></div>
-  <div class="kv"><span>Phone</span><b>${safe(m.phone||"-")}</b></div>
-  <div class="kv"><span>Paid Months</span><b>${mPayList.length} / 19</b></div>
-  <div class="kv"><span>Committee Won</span><b>${wonList.length?wonList.map(w=>`${getMonthMeta(w.monthKey).shortLabel} (${money(w.amount||28500)})`).join(", "):"Not Won Yet"}</b></div>
-  ${isAdmin()?`<div class="modal-actions"><button class="action" onclick="closeModal();openMemberEditor('${m.id}')">Edit</button><button class="btn-del" onclick="removeMember('${m.id}');closeModal()">Delete</button></div>`:""}`);
-};
-
-window.openMemberEditor=(id=null)=>{
- if(!isAdmin())return;
- const m=id?members.find(x=>x.id===id):{};
- openModal(id?"Edit Member":"Add Member",`<form id="memberFormEl">
-  <div class="field"><label>Full Name</label><input name="name" value="${safe(m.name||"")}" required></div>
-  <div class="field"><label>Need / Desired Month (Optional)</label><input name="desiredNeed" value="${safe(m.desiredNeed||"")}" placeholder="e.g. Jan 2027"></div>
-  <div class="field"><label>Phone Number (Optional)</label><input name="phone" value="${safe(m.phone||"")}" placeholder="03xx-xxxxxxx"></div>
-  <div class="field"><label>Address (Optional)</label><input name="address" value="${safe(m.address||"")}"></div>
-  <div class="field"><label>Muslim? (Optional)</label><select name="isMuslim"><option ${!m.isMuslim||m.isMuslim==="Not Specified"?"selected":""}>Not Specified</option><option ${m.isMuslim==="Yes (Muslim)"?"selected":""}>Yes (Muslim)</option><option ${m.isMuslim==="No"?"selected":""}>No</option></select></div>
-  <div class="field"><label>Legal Status (Optional)</label><select name="legalStatus"><option ${!m.legalStatus||m.legalStatus==="Verified / Standard"?"selected":""}>Verified / Standard</option><option ${m.legalStatus==="Agreed & Signed"?"selected":""}>Agreed &amp; Signed</option></select></div>
-  <div class="field"><label>CNIC (Optional)</label><input name="cnic" value="${safe(m.cnic||"")}"></div>
-  <div class="field"><label>Committee Number (Optional)</label><input name="memberNumber" value="${safe(m.memberNumber||"")}"></div>
-  <div class="field"><label>Profile Photo (Optional)</label><input name="photoFile" type="file" accept="image/*"></div>
-  <div class="modal-actions"><button class="primary" type="submit" id="memberSaveBtn">Save Member</button><button class="secondary" type="button" onclick="closeModal()">Cancel</button></div>
- </form>`);
- $("memberFormEl").onsubmit=async e=>{
-  e.preventDefault();
-  const btn=$("memberSaveBtn");if(btn){btn.disabled=true;btn.textContent="Saving..."}
-  const fd=new FormData(e.target),file=fd.get("photoFile");
-  const photoUrl=file&&file.size?await compressImage(file,320,0.75):(m.photoUrl||"");
-  const data={name:fd.get("name").trim(),desiredNeed:fd.get("desiredNeed").trim(),phone:fd.get("phone").trim(),address:fd.get("address").trim(),isMuslim:fd.get("isMuslim"),legalStatus:fd.get("legalStatus"),cnic:fd.get("cnic").trim(),memberNumber:fd.get("memberNumber").trim(),photoUrl,active:true,role:"member",updatedAt:serverTimestamp()};
-  try{if(id)await updateDoc(doc(db,"members",id),data);else{data.joinDate="01 February 2026";data.createdAt=serverTimestamp();await addDoc(collection(db,"members"),data)}closeModal()}
-  catch(err){if(btn){btn.disabled=false;btn.textContent="Save Member"}alert(err.message)}
- };
-};
-window.removeMember=async id=>{if(!isAdmin()||!confirm("Delete this member?"))return;await deleteDoc(doc(db,"members",id))};
-
-function renderCalendar(){
- const sourceMonths=onlySearchedMonth?MONTHS.filter(m=>m.key===activeMonthKey):MONTHS;
- $("calendarList").innerHTML=sourceMonths.map(m=>{
-  const mp=getMonthPayments(m.key).filter(p=>p.status!=="Pending"),collected=mp.reduce((s,p)=>s+Number(p.amount||0),0),win=getMonthWinner(m.key);
-  const gAmt=Number(win?.giftAmount||0);
-  return `<div class="bracket" onclick="selectMonth('${m.key}');showPage('payments')" style="cursor:pointer"><div class="section-head" style="margin-bottom:4px"><h4>${safe(m.label)}</h4><span class="pill ${win?"ok":"warn"}">${win?"Locked":"Open"}</span></div><p>Winner: <b>${safe(win?.memberName||"Pending")}</b> · Collected: <b>${money(collected)}</b> / Rs. 28,500${gAmt>0?` · 🎁 Gift: <b>${money(gAmt)}</b>`:""}</p>${actionBar(m.key,Boolean(win))}</div>`;
- }).join("");
-}
-
-function renderPayments(){
- const q=($("paymentSearch")?.value||"").toLowerCase();
- const baseMonths=onlySearchedMonth?MONTHS.filter(m=>m.key===activeMonthKey):MONTHS;
- $("paymentList").innerHTML=baseMonths.filter(m=>m.label.toLowerCase().includes(q)||getMonthPayments(m.key).some(p=>(p.memberName||"").toLowerCase().includes(q))).map(m=>{
-  const win=getMonthWinner(m.key);
-  const mp=getMonthPayments(m.key).filter(p=>(p.memberName||"").toLowerCase().includes(q)||m.label.toLowerCase().includes(q));
-  const paidList=mp.filter(p=>p.status!=="Pending");
-  const totalAmt=paidList.reduce((s,p)=>s+Number(p.amount||0),0);
-  const gAmt=Number(win?.giftAmount||0);
-  const thumbs=paidList.filter(p=>p.receiptUrl).slice(0,5).map(p=>`<img class="thumb" src="${safe(p.receiptUrl)}" onclick="event.stopPropagation();openLightbox(this.src)">`).join("");
-  return `<div class="bracket" style="cursor:pointer" onclick="openMonthHistoryModal('${m.key}')">
-   <div class="section-head" style="margin-bottom:6px">
-    <div><h4>${safe(m.label)} Bracket</h4><small style="color:var(--muted)">Winner: <b>${safe(win?.memberName||"Pending")}</b> · Paid: <b>${paidList.length}/${members.length||19}</b> · Total: <b>${money(totalAmt)}</b>${win?` · 🎁 Gift: <b>${money(gAmt)}</b>`:""}</small></div>
-    <span class="pill ${win?"ok":"warn"}">${win?"Completed":"Active"}</span>
-   </div>
-   ${thumbs?`<div class="photo-strip">${thumbs}</div>`:""}
-   <div class="record-actions" onclick="event.stopPropagation()">
-    <button class="edit" onclick="openMonthHistoryModal('${m.key}')">Open Month</button>
-    ${isAdmin()?`<button class="edit" onclick="selectMonth('${m.key}');openPaymentEditor()">+ Add Receipt</button>`:""}
-    ${actionBar(m.key,Boolean(win))}
-   </div>
-  </div>`;
- }).join("");
-}
-
-window.openMonthHistoryModal=monthKey=>{
- const meta=getMonthMeta(monthKey),win=getMonthWinner(monthKey);
- const paidList=getMonthPayments(monthKey).filter(p=>p.status!=="Pending");
- const gAmt=Number(win?.giftAmount||0);
- const rows=paidList.length
-  ?paidList.map(p=>{
-    const mem=members.find(x=>x.id===p.memberId);
-    return `<div class="activity" onclick="viewPayment('${p.id}')" style="cursor:pointer"><div class="member-cell"><img class="avatar" src="${safe(mem?.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)"><div><b>${safe(p.memberName)}</b><small>${money(p.amount)} · ${safe(p.method||"Cash")} · ${safe(p.date||"")}</small></div></div>${isAdmin()?`<div style="display:flex;gap:6px"><button class="edit" style="border:0;padding:5px 8px;border-radius:7px;font-size:11px;font-weight:bold" onclick="event.stopPropagation();activeMonthKey='${monthKey}';closeModal();openPaymentEditor('${p.id}')">Edit</button><button class="del" style="border:0;padding:5px 8px;border-radius:7px;font-size:11px;font-weight:bold" onclick="event.stopPropagation();removePayment('${p.id}').then(()=>openMonthHistoryModal('${monthKey}'))">Del</button></div>`:""}</div>`;
-   }).join("")
-  :`<div class="activity"><div>No payments recorded for ${safe(meta.label)}.</div></div>`;
- openModal(`${meta.label} — Full History`,`
-  <div class="gift-showcase">
-   <div>🏆 Winner: <b>${safe(win?.memberName||"Not Locked Yet")}</b></div>
-   <div>🎁 Gift to Hamza: <b>${money(gAmt)}</b>${win?.giftNote?` — ${safe(win.giftNote)}`:""}</div>
+  <div id="settingsPage" class="page-wrap hidden">
+    <div class="page-card">
+      <h2 style="color:var(--green-dark); margin-bottom:4px;">Settings</h2>
+      <p id="settingsMeta" style="color:var(--muted); font-size:0.8rem;"></p>
+      <div class="settings-list">
+        <div class="settings-row">
+          <div><b>Export PDF</b><div style="font-size:0.74rem;color:var(--muted);">Print or save complete register</div></div>
+          <button class="btn btn-outline" onclick="exportTreePdf()">PDF</button>
+        </div>
+        <div class="settings-row">
+          <div><b>Backup JSON</b><div style="font-size:0.74rem;color:var(--muted);">Download full data + photos</div></div>
+          <button class="btn btn-soft" onclick="exportJson()">Backup</button>
+        </div>
+        <div id="setImportRow" class="settings-row hidden">
+          <div><b>Restore JSON</b><div style="font-size:0.74rem;color:var(--muted);">Merge backup into v18</div></div>
+          <label class="btn btn-primary" style="cursor:pointer;">
+            Restore <input type="file" accept=".json" hidden onchange="importJson(event)" />
+          </label>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:14px;">
+        <button class="btn btn-soft" style="flex:1;" onclick="openPage('mainPage')">Main Page</button>
+        <button class="btn btn-danger" style="flex:1;" onclick="logout()">Logout</button>
+      </div>
+    </div>
   </div>
-  <div style="margin-top:10px">${rows}</div>
-  <div class="modal-actions">${actionBar(monthKey,Boolean(win))}</div>
- `);
-};
 
-window.viewPayment=id=>{
- const p=payments.find(x=>x.id===id);if(!p)return;const m=members.find(x=>x.id===p.memberId);
- openModal("Payment Receipt Details",`<div style="text-align:center;margin-bottom:12px"><img class="avatar" style="width:72px;height:72px" src="${safe(m?.photoUrl||FALLBACK_AVATAR)}" onclick="openLightbox(this.src)"></div><div class="kv"><span>Member</span><b>${safe(p.memberName||"-")}</b></div><div class="kv"><span>Month</span><b>${safe(p.month||getMonthMeta(p.monthKey).label)}</b></div><div class="kv"><span>Amount</span><b>${money(p.amount)}</b></div><div class="kv"><span>Date &amp; Time</span><b>${safe(p.date||"-")} • ${safe(p.time||"-")}</b></div><div class="kv"><span>Method</span><b>${safe(p.method||"Cash")}</b></div>${p.receiptUrl?`<div style="margin-top:12px;text-align:center"><img src="${safe(p.receiptUrl)}" style="max-width:100%;max-height:220px;border-radius:12px" onclick="openLightbox(this.src)"></div>`:""}`);
-};
-
-window.openPaymentEditor=(id=null,presetMemberId="")=>{
- if(!isAdmin())return;
- const meta=getMonthMeta(activeMonthKey),nowTime=new Date().toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit"});
- const p=id?payments.find(x=>x.id===id):{memberId:presetMemberId,monthKey:activeMonthKey,amount:1500,status:"Paid",date:`${activeMonthKey}-05`,time:nowTime,method:"Cash",collectedBy:"Hamza Khan",receivedBy:"Committee Pool",witness:"",refNo:"",note:""};
- const paidMemberIds=new Set(getMonthPayments(activeMonthKey).filter(x=>x.status!=="Pending"&&x.id!==id).map(x=>x.memberId));
- const availableMembers=members.filter(m=>!paidMemberIds.has(m.id)||m.id===p.memberId);
- if(!id&&!availableMembers.length){alert(`All members have already paid for ${meta.label}.`);return}
- openModal(id?`Edit Payment (${meta.shortLabel})`:`Add Payment (${meta.shortLabel})`,`<form id="paymentFormEl"><div class="field"><label>Member</label><select name="memberId" required>${availableMembers.map(m=>`<option value="${m.id}" ${m.id===p.memberId?"selected":""}>${safe(m.name)}</option>`).join("")}</select></div><div class="field"><label>Amount (Rs.)</label><input name="amount" type="number" value="${safe(p.amount??1500)}" required></div><div class="field"><label>Method</label><select name="method"><option ${p.method==="Cash"?"selected":""}>Cash</option><option ${p.method==="JazzCash"?"selected":""}>JazzCash</option><option ${p.method==="EasyPaisa"?"selected":""}>EasyPaisa</option><option ${p.method==="Bank Transfer"?"selected":""}>Bank Transfer</option></select></div><div class="field"><label>Date</label><input name="date" type="date" value="${safe(p.date||`${activeMonthKey}-05`)}" required></div><div class="field"><label>Time</label><input name="time" value="${safe(p.time||nowTime)}"></div><div class="field"><label>Receipt Photo (Optional)</label><input name="receiptFile" type="file" accept="image/*"></div><div class="modal-actions"><button class="primary" type="submit" id="paymentSaveBtn">Save Payment</button><button class="secondary" type="button" onclick="closeModal()">Cancel</button></div></form>`);
- $("paymentFormEl").onsubmit=async e=>{
-  e.preventDefault();
-  const btn=$("paymentSaveBtn");if(btn){btn.disabled=true;btn.textContent="Saving..."}
-  const fd=new FormData(e.target),dateVal=String(fd.get("date")||""),memberId=fd.get("memberId");
-  const dup=getMonthPayments(activeMonthKey).find(x=>x.memberId===memberId&&x.id!==id&&x.status!=="Pending");
-  if(dup){if(btn){btn.disabled=false;btn.textContent="Save Payment"}alert("Duplicate payment blocked.");return}
-  const member=members.find(m=>m.id===memberId),file=fd.get("receiptFile");
-  const receiptUrl=file&&file.size?await compressImage(file,800,0.72):(p.receiptUrl||"");
-  const data={monthKey:activeMonthKey,month:meta.label,memberId:member?.id||"",memberName:member?.name||"",amount:Number(fd.get("amount")||1500),method:fd.get("method")||"Cash",date:dateVal,time:fd.get("time"),collectedBy:"Hamza Khan",receivedBy:"Committee Pool",status:"Paid",receiptUrl,updatedAt:serverTimestamp()};
-  try{if(id)await updateDoc(doc(db,"payments",id),data);else{data.createdAt=serverTimestamp();await addDoc(collection(db,"payments"),data)}closeModal()}
-  catch(err){if(btn){btn.disabled=false;btn.textContent="Save Payment"}alert(err.message)}
- };
-};
-
-window.collectAllUnpaidForMonth=async()=>{
- if(!isAdmin())return;
- const meta=getMonthMeta(activeMonthKey),paidIds=new Set(getMonthPayments(activeMonthKey).filter(p=>p.status!=="Pending").map(p=>p.memberId));
- const unpaid=members.filter(m=>!paidIds.has(m.id));if(!unpaid.length){alert("All paid.");return}
- if(!confirm(`Collect Rs. 1,500 for ${unpaid.length} unpaid members in ${meta.label}?`))return;
- const timeVal=new Date().toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit"});
- for(const m of unpaid)await addDoc(collection(db,"payments"),{monthKey:activeMonthKey,month:meta.label,memberId:m.id,memberName:m.name,amount:1500,method:"Bulk Cash",date:`${activeMonthKey}-05`,time:timeVal,collectedBy:"Hamza Khan",receivedBy:"Committee Pool",status:"Paid",receiptUrl:"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
-};
-window.removePayment=async id=>{if(!isAdmin()||!confirm("Delete this payment?"))return;await deleteDoc(doc(db,"payments",id))};
-
-function renderWinners(){
- const q=($("winnerSearch")?.value||"").toLowerCase();
- const baseMonths=onlySearchedMonth?MONTHS.filter(m=>m.key===activeMonthKey):MONTHS;
- $("winnerList").innerHTML=baseMonths.filter(m=>{
-  const w=getMonthWinner(m.key);
-  return m.label.toLowerCase().includes(q)||(w?.memberName||"").toLowerCase().includes(q)||(w?.giftNote||"").toLowerCase().includes(q);
- }).map(m=>{
-  const w=getMonthWinner(m.key),mem=w?members.find(x=>x.id===w.memberId):null;
-  const paidCount=new Set(getMonthPayments(m.key).filter(p=>p.status!=="Pending").map(p=>p.memberId)).size;
-  const wit=[w?.witness1,w?.witness2,w?.witness3].filter(Boolean).join(", ");
-  const gAmt=Number(w?.giftAmount||0);
-  return `<div class="bracket" style="cursor:pointer" onclick="viewWinner('${m.key}')">
-   <div class="section-head" style="margin-bottom:6px">
-    <div class="member-cell"><img class="avatar" src="${safe(w?.proofPhotoUrl||mem?.photoUrl||FALLBACK_AVATAR)}" onclick="event.stopPropagation();openLightbox(this.src)"><div><h4>${safe(m.label)} Winner Bracket</h4><small style="color:var(--muted)">${w?safe(w.memberName)+" • "+money(w.amount||28500)+" • "+(w.agreed===false?"Not Agreed":"Agreed ✅"):"Open"}</small></div></div>
-    <span class="pill ${w?"ok":"warn"}">${w?"Successful":"Open"}</span>
-   </div>
-   ${w?`<div class="gift-showcase">🎁 <b>Gift to Hamza: ${money(gAmt)}</b>${w.giftNote?`<div style="font-size:12px;margin-top:3px">${safe(w.giftNote)}</div>`:""}</div>`:""}
-   <p style="font-size:12px;color:var(--muted);margin-top:8px">Collection: <b>${paidCount}/${members.length||19}</b>${w?.takeReason?` · Reason: <b>${safe(w.takeReason)}</b>`:""}${wit?` · Witnesses: <b>${safe(wit)}</b>`:""}</p>
-   ${actionBar(m.key,Boolean(w))}
-  </div>`;
- }).join("");
-}
-
-window.viewWinner=monthKey=>{
- const meta=getMonthMeta(monthKey),w=getMonthWinner(monthKey);
- if(!w){if(isAdmin())openWinnerEditor(monthKey);return}
- const gAmt=Number(w.giftAmount||0);
- openModal(`${meta.label} — Winner Bracket`,`
-  <div class="gift-showcase">
-   <div>🏆 Winner: <b>${safe(w.memberName)}</b></div>
-   <div>🎁 Gift to Hamza: <b>${money(gAmt)}</b>${w.giftNote?`<div style="font-size:12px;margin-top:3px">${safe(w.giftNote)}</div>`:""}</div>
+  <div id="treePage" class="tree-page hidden">
+    <div class="tree-hud">
+      <button class="btn btn-soft" onclick="openPage('mainPage')">Main Page</button>
+      <span id="treeTitle" style="font-weight:900; font-size:0.84rem; color:#f9e7b0; padding:0 4px;">Tree</span>
+      <button id="hudAddBtn" class="btn btn-gold hidden" onclick="openForm(activeBranchRoot)">+ Add</button>
+      <button class="btn btn-outline" style="background:#fff;" onclick="savePictureHd()">Picture HD</button>
+      <button class="btn btn-soft" onclick="fitTreeToScreen()">Fit Screen</button>
+      <button class="btn btn-soft" onclick="zoomBy(-0.08)">-</button>
+      <span id="hudZoomLabel" style="font-size:0.74rem; font-weight:800; min-width:42px; text-align:center;">100%</span>
+      <button class="btn btn-soft" onclick="zoomBy(0.08)">+</button>
+      <button class="btn btn-soft" onclick="resetZoom()">100%</button>
+    </div>
+    <div class="tree-frame">
+      <div id="treeStage" class="tree-stage">
+        <div id="treeCanvas" class="tree-canvas">
+          <div id="treeZoom" class="tree-zoom"></div>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="kv"><span>Payout</span><b>${money(w.amount||28500)}</b></div>
-  <div class="kv"><span>Reason / Need</span><b>${safe(w.takeReason||"-")}</b></div>
-  <div class="kv"><span>Full Received?</span><b>${w.fullReceived===false?"No (Partial)":"Yes (Complete)"}</b></div>
-  <div class="kv"><span>Agreed?</span><b>${w.agreed===false?"No":"Yes (Agreed)"}</b></div>
-  <div class="kv"><span>Date &amp; Time</span><b>${safe(w.date||"-")} • ${safe(w.time||"-")}</b></div>
-  <div class="kv"><span>With Whom / By</span><b>${safe(w.withPerson||"-")}</b></div>
-  <div class="kv"><span>Witness 1</span><b>${safe(w.witness1||"-")}</b></div>
-  <div class="kv"><span>Witness 2</span><b>${safe(w.witness2||"-")}</b></div>
-  <div class="kv"><span>Witness 3</span><b>${safe(w.witness3||"-")}</b></div>
-  ${w.note?`<div class="kv"><span>Note</span><b>${safe(w.note)}</b></div>`:""}
-  ${w.proofPhotoUrl?`<div style="margin-top:12px;text-align:center"><img src="${safe(w.proofPhotoUrl)}" style="max-width:100%;max-height:220px;border-radius:12px" onclick="openLightbox(this.src)"></div>`:""}
-  <div class="modal-actions">${actionBar(monthKey,true)}</div>
- `);
-};
 
-window.openWinnerEditor=(monthKey=activeMonthKey,presetMemberId="")=>{
- if(!isAdmin())return;
- const meta=getMonthMeta(monthKey),existing=getMonthWinner(monthKey),nowTime=new Date().toLocaleTimeString("en-PK",{hour:"2-digit",minute:"2-digit"});
- const lockedOtherIds=new Set(winners.filter(w=>w.monthKey!==monthKey).map(w=>w.memberId).filter(Boolean));
- const selectedMemberId=existing?.memberId||presetMemberId||(members.find(m=>!lockedOtherIds.has(m.id))?.id||"");
- openModal(`Winner Lock • ${meta.shortLabel}`,`<form id="winnerFormEl">
-  <div class="field"><label>Winner (Duplicate Lock)</label><select name="memberId" required>${members.map(m=>{
-   const dup=lockedOtherIds.has(m.id);
-   return `<option value="${m.id}" ${m.id===selectedMemberId?"selected":""} ${dup?"disabled":""}>${safe(m.name)}${dup?" (Already Taken)":""}</option>`;
-  }).join("")}</select></div>
-  <div class="field"><label>Payout Amount (Rs.)</label><input name="amount" type="number" value="${safe(existing?.amount??28500)}" required></div>
-  <div class="field"><label>Reason / Why They Took It</label><input name="takeReason" value="${safe(existing?.takeReason||"")}" placeholder="e.g. Medical / School Fee"></div>
-  <div class="field"><label>🎁 Gift to Hamza (Rs.)</label><input name="giftAmount" type="number" min="0" value="${safe(existing?.giftAmount??0)}"></div>
-  <div class="field"><label>Gift Note</label><input name="giftNote" value="${safe(existing?.giftNote||"")}"></div>
-  <div class="field"><label>Full Amount Received?</label><select name="fullReceived"><option value="yes" ${existing?.fullReceived!==false?"selected":""}>Yes</option><option value="no" ${existing?.fullReceived===false?"selected":""}>No (Partial)</option></select></div>
-  <div class="field"><label>Agreed / Confirmed?</label><select name="agreed"><option value="yes" ${existing?.agreed!==false?"selected":""}>Yes</option><option value="no" ${existing?.agreed===false?"selected":""}>No</option></select></div>
-  <div class="field"><label>Handover Date</label><input name="date" type="date" value="${safe(existing?.date||`${monthKey}-06`)}" required></div>
-  <div class="field"><label>Handover Time</label><input name="time" value="${safe(existing?.time||nowTime)}"></div>
-  <div class="field"><label>With Whom / Going With</label><input name="withPerson" value="${safe(existing?.withPerson||"Hamza Khan & Siraj Khan")}"></div>
-  <div class="field"><label>Witness 1</label><input name="witness1" value="${safe(existing?.witness1||"")}"></div>
-  <div class="field"><label>Witness 2</label><input name="witness2" value="${safe(existing?.witness2||"")}"></div>
-  <div class="field"><label>Witness 3</label><input name="witness3" value="${safe(existing?.witness3||"")}"></div>
-  <div class="field"><label>Thanks Note</label><textarea name="note" rows="2">${safe(existing?.note||"")}</textarea></div>
-  <div class="field"><label>Proof Photo (Optional)</label><input name="proofFile" type="file" accept="image/*"></div>
-  <div class="modal-actions"><button class="primary" type="submit" id="winnerSaveBtn">Save &amp; Lock Winner</button></div>
- </form>`);
- $("winnerFormEl").onsubmit=async e=>{
-  e.preventDefault();
-  const btn=$("winnerSaveBtn");if(btn){btn.disabled=true;btn.textContent="Saving..."}
-  const fd=new FormData(e.target),memberId=fd.get("memberId");
-  if(lockedOtherIds.has(memberId)){if(btn){btn.disabled=false;btn.textContent="Save & Lock Winner"}alert("Duplicate Lock: This member is already locked in another month.");return}
-  const member=members.find(m=>m.id===memberId),file=fd.get("proofFile");
-  const proofPhotoUrl=file&&file.size?await compressImage(file,800,0.72):(existing?.proofPhotoUrl||"");
-  const w1=fd.get("witness1").trim(),w2=fd.get("witness2").trim(),w3=fd.get("witness3").trim();
-  try{
-   await setDoc(doc(db,"winners",`month_${monthKey}`),{
-    monthKey,month:meta.label,memberId:member?.id||"",memberName:member?.name||"Winner",
-    amount:Number(fd.get("amount")||28500),takeReason:fd.get("takeReason").trim(),
-    giftAmount:Number(fd.get("giftAmount")||0),giftNote:fd.get("giftNote").trim(),
-    fullReceived:fd.get("fullReceived")!=="no",agreed:fd.get("agreed")!=="no",
-    date:fd.get("date"),time:fd.get("time"),withPerson:fd.get("withPerson").trim(),
-    witness1:w1,witness2:w2,witness3:w3,witness:[w1,w2,w3].filter(Boolean).join(", "),
-    note:fd.get("note").trim(),proofPhotoUrl,status:"Successful",updatedAt:serverTimestamp()
-   },{merge:true});
-   closeModal();
-  }catch(err){if(btn){btn.disabled=false;btn.textContent="Save & Lock Winner"}alert(err.message)}
- };
-};
-window.unlockWinner=async monthKey=>{if(!isAdmin()||!confirm("Delete / unlock winner?"))return;await deleteDoc(doc(db,"winners",`month_${monthKey}`))};
+  <div id="profileModal" class="modal-bg" onclick="closeModal('profileModal')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div style="text-align:center; margin-bottom:10px;">
+        <img id="pAvatar" class="avatar" style="width:86px; height:86px;" />
+        <h3 id="pName" style="color:var(--green-dark); font-size:1.18rem;"></h3>
+        <div id="pSub" style="font-size:0.82rem; color:var(--muted); font-weight:700;"></div>
+      </div>
+      <div id="pKidsSummary" class="kids-summary"></div>
+      <div id="pBody" class="detail-grid"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
+        <button class="btn btn-gold" onclick="exportProfilePdf()">Save PDF</button>
+        <button class="btn btn-gold admin-only hidden" onclick="addChildFromProfile()">+ Child</button>
+        <button class="btn btn-primary admin-only hidden" onclick="editFromProfile()">Edit</button>
+        <button class="btn btn-danger admin-only hidden" onclick="deleteFromProfile()">Delete</button>
+        <button class="btn btn-soft" onclick="closeModal('profileModal')">Close</button>
+      </div>
+    </div>
+  </div>
 
-window.printMonthWinnerPdf=monthKey=>{
- const meta=getMonthMeta(monthKey),w=getMonthWinner(monthKey),mPayments=getMonthPayments(monthKey);
- const winMember=w?members.find(m=>m.id===w.memberId):null;
- const winnerPhoto=w?.proofPhotoUrl||winMember?.photoUrl||FALLBACK_AVATAR;
- const paidList=mPayments.filter(p=>p.status!=="Pending");
- const gAmt=Number(w?.giftAmount||0);
- const wit=[w?.witness1,w?.witness2,w?.witness3].filter(Boolean).join(" | ");
- const rowsHtml=members.map((m,i)=>{
-  const pay=paidList.find(p=>p.memberId===m.id);
-  const avatar=m.photoUrl||FALLBACK_AVATAR;
-  return `<tr><td>${i+1}</td><td><img src="${safe(avatar)}" style="width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px"><b>${safe(m.name)}</b></td><td>${pay?money(pay.amount):"Rs. 0"}</td><td>${pay?"Paid":"Pending"}</td><td>${pay?`${safe(pay.date||"-")} ${safe(pay.time||"")}`:"-"}</td></tr>`;
- }).join("");
- const proofBlock=w?.proofPhotoUrl?`<div style="margin-top:10px"><b>Proof Photo:</b><br><img src="${safe(w.proofPhotoUrl)}" style="max-width:260px;max-height:190px;border-radius:8px;border:1px solid #dce4f1;margin-top:4px"></div>`:"";
- const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${safe(meta.label)} Sheet</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#102448}.box{display:flex;gap:14px;align-items:flex-start;border:2px solid #f5bd36;background:#fffdf5;padding:12px;border-radius:10px;margin-bottom:12px;font-size:12px;line-height:1.6}.win-pic{width:84px;height:84px;border-radius:12px;object-fit:cover;border:2px solid #061b3d;flex-shrink:0}table{width:100%;border-collapse:collapse}th,td{border:1px solid #dce4f1;padding:6px 8px;font-size:11px;text-align:left}th{background:#061b3d;color:#fff}@media print{.actions{display:none}}</style></head><body><div class="actions"><button onclick="window.print()">Print / Save PDF</button> <button onclick="window.close()">Close</button></div><h2>HK Committee — ${safe(meta.label)} Sheet</h2><div class="box"><img class="win-pic" src="${safe(winnerPhoto)}" alt="Winner Photo"><div><b>Winner:</b> ${safe(w?.memberName||"Pending")} | <b>Payout:</b> ${money(w?.amount||28500)} | <b>Gift:</b> ${money(gAmt)} | <b>Agreed:</b> ${w?.agreed===false?"No":"Yes"}<br><b>Reason:</b> ${safe(w?.takeReason||"-")} | <b>Date/Time:</b> ${safe(w?.date||"-")} ${safe(w?.time||"")} | <b>With:</b> ${safe(w?.withPerson||"-")}<br><b>Witnesses:</b> ${safe(wit||"-")}${proofBlock}</div></div><table><thead><tr><th>#</th><th>Member</th><th>Amount</th><th>Status</th><th>Date/Time</th></tr></thead><tbody>${rowsHtml}</tbody></table></body></html>`;
- const winTab=window.open("","_blank");if(!winTab){alert("Allow popups to print PDF.");return}
- winTab.document.open();winTab.document.write(html);winTab.document.close();
-};
+  <div id="formScreen" class="full-screen-form hidden">
+    <div class="form-screen-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 id="formTitle" style="color:var(--green-dark);">Add Family Member</h3>
+        <button class="btn btn-soft" type="button" onclick="closeFormScreen()">Back</button>
+      </div>
+      <form onsubmit="saveMember(event)">
+        <input type="hidden" id="fId" />
+        <div class="form-grid">
+          <div class="field full"><label>Full Name *</label><input id="fName" required placeholder="e.g., Member / Child Name" /></div>
+          <div class="field"><label>Lineage / Branch Box (خودکار سنک)</label><select id="fParent"></select></div>
+          <div class="field"><label>Gender</label><select id="fGender"><option value="male">Male</option><option value="female">Female</option></select></div>
+          <div class="field"><label>Status (Alive / Late)</label><select id="fStatus" onchange="toggleDeathField()"><option value="Alive">Alive</option><option value="Late (Marhoom)">Late (Marhoom)</option></select></div>
+          <div class="field"><label>Date of Birth</label><input id="fDob" placeholder="e.g., 1995-04-10" /></div>
+          <div id="deathWrap" class="field hidden"><label>Date of Death (Wafat)</label><input id="fDod" placeholder="e.g., 2020-03-18" /></div>
+          <div class="field"><label>Marriage Date (Shadi Kab Hui)</label><input id="fMarriageDate" placeholder="e.g., 2015-08-12" /></div>
+          <div class="field"><label>Birth Place (Where Born)</label><input id="fBirthPlace" placeholder="e.g., Swabi" /></div>
+          <div class="field"><label>Previously Lived In (Before)</label><input id="fPrevLoc" placeholder="e.g., Bani Gala" /></div>
+          <div class="field"><label>Now Lives In (Current)</label><input id="fLoc" placeholder="e.g., Islamabad" /></div>
+          <div class="field"><label>Spouse / Husband-Wife Link</label><select id="fSpouse"></select></div>
+          <div class="field"><label>Mother / Cousin Link (No Duplicate)</label><select id="fMother"></select></div>
+          <div class="field"><label>Wife / Wives</label><input id="fWives" placeholder="Names" /></div>
+          <div class="field"><label>Sisters</label><input id="fSisters" placeholder="Names" /></div>
+          <div class="field"><label>Occupation</label><input id="fJob" placeholder="Job / Role" /></div>
+          <div class="field"><label>Phone</label><input id="fPhone" placeholder="+92..." /></div>
+          <div class="field"><label>Photo (Auto-compressed)</label><input id="fPhoto" type="file" accept="image/*" /></div>
+          <div class="field"><label>Wife Photo (Optional)</label><input id="fWifePhoto" type="file" accept="image/*" /></div>
+          <div class="field full"><label>Notes</label><textarea id="fNotes" rows="2" placeholder="Details..."></textarea></div>
+        </div>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button class="btn btn-primary" style="flex:1; padding:11px;" type="submit">Save Permanently</button>
+          <button class="btn btn-soft" type="button" onclick="closeFormScreen()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-window.openMessagesModal=()=>{
- const meta=getMonthMeta(activeMonthKey),defaultNotice=`Please submit your ${meta.label} committee installment (Rs. 1,500) before the 20th cycle cutoff.`;
- const list=[...notices].sort((a,b)=>String(b.stamp||"").localeCompare(String(a.stamp||"")));
- openModal("Messages & Notices",`
-  ${isAdmin()?`<form id="noticeFormEl"><div class="field"><label>Send Notice (${meta.shortLabel})</label><textarea name="text" rows="3" required>${safe(defaultNotice)}</textarea></div><div class="modal-actions"><button class="primary" type="submit" id="noticeSaveBtn">Broadcast Notice</button></div></form>`:`<div class="pill ok" style="margin-bottom:10px">Inbox: Admin notices appear here in real time.</div>`}
-  <div style="margin-top:12px">${list.map(n=>`<div class="activity"><div>📢 <b>${safe(n.text||"")}</b><small>${safe(n.month||"")} · ${safe(n.stamp||"")}</small></div>${isAdmin()?`<button class="del" style="border:0;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:bold" onclick="removeNotice('${n.id}')">Delete</button>`:""}</div>`).join("")||`<div class="activity"><div>${safe(defaultNotice)}</div></div>`}</div>
- `);
- if(isAdmin()){
-  $("noticeFormEl").onsubmit=async e=>{
-   e.preventDefault();
-   const btn=$("noticeSaveBtn");if(btn){btn.disabled=true;btn.textContent="Sending..."}
-   const text=new FormData(e.target).get("text").trim();
-   await addDoc(collection(db,"notices"),{text,monthKey:activeMonthKey,month:meta.label,stamp:new Date().toLocaleString("en-PK"),createdAt:serverTimestamp()});
-   openMessagesModal();
-  };
- }
-};
-window.removeNotice=async id=>{if(!isAdmin()||!confirm("Delete notice?"))return;await deleteDoc(doc(db,"notices",id));openMessagesModal()};
+  <div id="toast" class="toast hidden">Saved</div>
+  <div id="printSheet"></div>
 
-window.openNotificationsModal=()=>{
- const meta=getMonthMeta(activeMonthKey),paidCount=new Set(getMonthPayments(activeMonthKey).filter(p=>p.status!=="Pending").map(p=>p.memberId)).size;
- const latest=notices.length?notices[notices.length-1].text:"No new broadcast.";
- openModal("Notifications",`<div class="activity"><div>🔔 Auto Cycle Rule: Rollover happens on the <b>20th</b> of each month.</div></div><div class="activity"><div>✅ ${safe(meta.label)} Paid: <b>${paidCount} / ${members.length}</b></div></div><div class="activity"><div>📢 Latest Notice: <b>${safe(latest)}</b></div></div>`);
-};
+  <script>
+    const DATA_KEY = "hk_tree_permanent_v18";
+    const LEGACY_KEYS = ["hk_tree_permanent_v17", "hk_tree_permanent_v16", "hk_tree_permanent_v15", "hk_tree_permanent_v14", "hk_tree_permanent_v13", "hk_tree_permanent_v12", "hk_tree_permanent_v11", "hk_tree_permanent_v10", "hk_tree_permanent_v9", "hk_tree_permanent_v8", "hk_tree_permanent_v7", "hk_tree_permanent_v6", "hk_tree_permanent_v5", "hk_tree_permanent_v4", "hk_tree_permanent_v3"];
+    const LEGACY_DBS = ["hk_family_db_v17", "hk_family_db_v16", "hk_family_db_v15", "hk_family_db_v14", "hk_family_db_v13", "hk_family_db_v12", "hk_family_db_v11", "hk_family_db_v10", "hk_family_db_v9", "hk_family_db_v8", "hk_family_db_v7", "hk_family_db_v6", "hk_family_db"];
+    const SESSION_KEY = "hk_tree_session_v1";
+    const ACCOUNTS = [
+      { reg: "HK-ADMIN-2026", pass: "9090", role: "admin" },
+      { reg: "ADMIN-01", pass: "1234", role: "admin" },
+      { reg: "HK-2026", pass: "1122", role: "viewer" }
+    ];
 
-function renderReports(){
- const paid=getMonthPayments(activeMonthKey).filter(p=>p.status!=="Pending").reduce((s,p)=>s+Number(p.amount||0),0);
- const win=getMonthWinner(activeMonthKey);
- $("rMembers").textContent=members.length;
- $("rPaid").textContent=money(paid);
- $("rPending").textContent=money(Math.max(0,members.length*1500-paid));
- $("rGift").textContent=money(win?.giftAmount||0);
- $("rWinners").textContent=`${winners.length} / 19`;
-}
-function renderAll(){renderCycleFilters();renderBracketDrawer();renderDashboard();renderMembers();renderCalendar();renderPayments();renderWinners();renderReports()}
-window.logout=async()=>{localStorage.removeItem(PERSIST_KEY);pendingRole="guest";stopListeners();if(auth.currentUser)await signOut(auth);showWelcome()};
-</script>
-<script>
-if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
-</script>
+    const BRANCH_BOXES = [
+      { id: "m-gul", title: "شجرہ محمد گل (Muhammad Gul)", color: "#0f7648", bg: "#eefaf3" },
+      { id: "i-gul", title: "شجرہ اسلام گل (Islam Gul)", color: "#1d4ed8", bg: "#eff6ff" },
+      { id: "a-gul", title: "شجرہ استاب گل (Astab Gul)", color: "#b45309", bg: "#fffbeb" },
+      { id: "b-gul", title: "شجرہ بادشاہ گل (Badshah Gul)", color: "#7e22ce", bg: "#faf5ff" },
+      { id: "sisters", title: "شجرہ بہنیں / خواتین (Sisters)", color: "#be123c", bg: "#fff1f2" }
+    ];
+
+    const SEED = [
+      { id: "root", parentId: "", motherId: "", spouseId: "", name: "Khasta Gul Baba", gender: "male", dob: "c. 1910", dod: "c. 1985", status: "Late (Marhoom)", marriageDate: "", birthPlace: "Swabi", prevLoc: "", wives: "Family Matriarch", sisters: "", loc: "Swabi / Bani Gala", job: "Grand Patriarch", phone: "", notes: "Root ancestor.", photo: "", wifePhoto: "" },
+      { id: "m-gul", parentId: "root", motherId: "", spouseId: "", name: "Muhammad Gul", gender: "male", dob: "c. 1940", dod: "", status: "Late (Marhoom)", marriageDate: "", birthPlace: "Swabi", prevLoc: "", wives: "BiBi Ayesha", sisters: "", loc: "Bani Gala", job: "Elder", phone: "", notes: "1st son.", photo: "", wifePhoto: "" },
+      { id: "i-gul", parentId: "root", motherId: "", spouseId: "", name: "Islam Gul", gender: "male", dob: "c. 1944", dod: "", status: "Late (Marhoom)", marriageDate: "", birthPlace: "Swabi", prevLoc: "", wives: "BiBi Zainab", sisters: "", loc: "Swabi", job: "Elder", phone: "", notes: "2nd son.", photo: "", wifePhoto: "" },
+      { id: "a-gul", parentId: "root", motherId: "", spouseId: "", name: "Astab Gul", gender: "male", dob: "c. 1948", dod: "", status: "Late (Marhoom)", marriageDate: "", birthPlace: "Swabi", prevLoc: "", wives: "BiBi Ruqaiya", sisters: "", loc: "Islamabad", job: "Civil Servant", phone: "", notes: "3rd son.", photo: "", wifePhoto: "" },
+      { id: "b-gul", parentId: "root", motherId: "", spouseId: "", name: "Badshah Gul", gender: "male", dob: "c. 1952", dod: "", status: "Late (Marhoom)", marriageDate: "", birthPlace: "Swabi", prevLoc: "", wives: "BiBi Khadija", sisters: "", loc: "Bani Gala, Islamabad", job: "Entrepreneur", phone: "", notes: "4th son.", photo: "", wifePhoto: "" },
+      { id: "sisters", parentId: "root", motherId: "", spouseId: "", name: "Family Sisters & Daughters", gender: "female", dob: "", dod: "", status: "Alive", marriageDate: "", birthPlace: "", prevLoc: "", wives: "", sisters: "Lineage Sisters", loc: "Swabi / Islamabad", job: "", phone: "", notes: "Dedicated sisters branch.", photo: "", wifePhoto: "" },
+      { id: "mg-1", parentId: "m-gul", motherId: "", spouseId: "", name: "Liaqat Khan", gender: "male", dob: "", dod: "", status: "Alive", marriageDate: "", birthPlace: "", prevLoc: "", wives: "", sisters: "", loc: "Bani Gala", job: "", phone: "", notes: "Son of Muhammad Gul.", photo: "", wifePhoto: "" },
+      { id: "mg-2", parentId: "m-gul", motherId: "", spouseId: "", name: "Sharafat Khan", gender: "male", dob: "", dod: "", status: "Alive", marriageDate: "", birthPlace: "", prevLoc: "", wives: "", sisters: "", loc: "Bani Gala", job: "", phone: "", notes: "Son of Muhammad Gul.", photo: "", wifePhoto: "" },
+      { id: "mg-3", parentId: "m-gul", motherId: "", spouseId: "", name: "Silsilat Khan", gender: "male", dob: "", dod: "", status: "Alive", marriageDate: "", birthPlace: "", prevLoc: "", wives: "", sisters: "", loc: "Swabi", job: "", phone: "", notes: "Son of Muhammad Gul.", photo: "", wifePhoto: "" },
+      { id: "mg-4", parentId: "m-gul", motherId: "", spouseId: "", name: "Sar Daraz Khan", gender: "male", dob: "", dod: "", status: "Alive", marriageDate: "", birthPlace: "", prevLoc: "", wives: "", sisters: "", loc: "Bani Gala", job: "", phone: "", notes: "Son of Muhammad Gul.", photo: "", wifePhoto: "" }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(showToast._tm);
+      showToast._tm = setTimeout(() => t.classList.add("hidden"), 2300);
+    }
+
+    function idbOpenAndGet(dbName) {
+      return new Promise(res => {
+        if (!("indexedDB" in window)) return res(null);
+        const req = indexedDB.open(dbName, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore("store");
+        req.onsuccess = () => {
+          const tx = req.result.transaction("store", "readonly");
+          const g = tx.objectStore("store").get("members");
+          g.onsuccess = () => res(Array.isArray(g.result) ? g.result : null);
+          g.onerror = () => res(null);
+        };
+        req.onerror = () => res(null);
+      });
+    }
+
+    function idbSet(list) {
+      return new Promise(res => {
+        if (!("indexedDB" in window)) return res(false);
+        const req = indexedDB.open("hk_family_db_v18", 1);
+        req.onupgradeneeded = () => req.result.createObjectStore("store");
+        req.onsuccess = () => {
+          const tx = req.result.transaction("store", "readwrite");
+          tx.objectStore("store").put(list, "members");
+          tx.oncomplete = () => res(true);
+          tx.onerror = () => res(false);
+        };
+        req.onerror = () => res(false);
+      });
+    }
+
+    function mergeLists(baseList, extraList) {
+      if (!Array.isArray(extraList) || !extraList.length) return baseList;
+      const map = new Map(baseList.map(m => [m.id, m]));
+      extraList.forEach(m => {
+        if (!map.has(m.id)) map.set(m.id, m);
+        else {
+          const cur = map.get(m.id);
+          map.set(m.id, { ...m, ...cur, photo: cur.photo || m.photo || "", wifePhoto: cur.wifePhoto || m.wifePhoto || "" });
+        }
+      });
+      return Array.from(map.values());
+    }
+
+    function loadMembersSync() {
+      let list = SEED.slice();
+      for (const k of [...LEGACY_KEYS].reverse().concat(DATA_KEY)) {
+        try {
+          const raw = localStorage.getItem(k);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) list = mergeLists(list, parsed);
+          }
+        } catch (_) {}
+      }
+      return list;
+    }
+
+    let members = loadMembersSync();
+    let session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+    let activeBranch = "all";
+    let activeBranchRoot = "";
+    let zoom = 0.85;
+    let expanded = new Set();
+    let selectedId = null;
+
+    async function saveMembersSafe() {
+      await idbSet(members);
+      try { localStorage.setItem(DATA_KEY, JSON.stringify(members)); } catch (_) {}
+    }
+
+    function getChildren(id) {
+      const person = members.find(m => m.id === id);
+      const spouseIds = new Set(members.filter(m => m.spouseId === id || (person && person.spouseId === m.id)).map(m => m.id));
+      const seen = new Set();
+      return members.filter(m => {
+        if (seen.has(m.id)) return false;
+        const match = m.parentId === id || m.motherId === id || (spouseIds.has(m.parentId) && m.motherId === id);
+        if (match) seen.add(m.id);
+        return match;
+      });
+    }
+
+    function countDescendants(id, seen = new Set()) {
+      if (seen.has(id)) return 0;
+      seen.add(id);
+      const kids = members.filter(m => m.parentId === id);
+      return kids.reduce((sum, k) => sum + 1 + countDescendants(k.id, seen), 0);
+    }
+
+    const avatar = m => m.photo || (m.gender === "female"
+      ? "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" fill="#fce7f3"/><circle cx="48" cy="36" r="17" fill="#be185d"/><path d="M18 88c4-18 15-28 30-28s26 10 30 28" fill="#be185d"/></svg>`)
+      : "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><rect width="96" height="96" fill="#dcfce7"/><circle cx="48" cy="36" r="17" fill="#15803d"/><path d="M18 88c4-18 15-28 30-28s26 10 30 28" fill="#15803d"/></svg>`));
+
+    (async function init(){
+      for (const db of [...LEGACY_DBS, "hk_family_db_v18"]) {
+        const data = await idbOpenAndGet(db);
+        if (data && data.length) members = mergeLists(members, data);
+      }
+      await saveMembersSafe();
+      members.forEach(m => expanded.add(m.id));
+      setupPinchZoom();
+    })();
+
+    function onGetStarted() {
+      applyRole();
+      if (session && session.role) { renderHub(); openPage("mainPage"); }
+      else { openPage("loginPage"); }
+    }
+
+    function openPage(id) {
+      ["startPage", "loginPage", "mainPage", "settingsPage", "treePage"].forEach(v => {
+        document.getElementById(v).classList.toggle("hidden", v !== id);
+      });
+      if (id === "mainPage") renderHub();
+      if (id === "treePage") {
+        renderTree();
+        requestAnimationFrame(fitTreeToScreen);
+      }
+    }
+
+    function setupPinchZoom() {
+      const stage = document.getElementById("treeStage");
+      let startDist = 0, startZoom = 0.85, panX = 0, panY = 0, startL = 0, startT = 0;
+      const dist = (a, b) => Math.hypot(b.clientX - a.clientX, b.clientY - a.clientY);
+
+      stage.addEventListener("touchstart", e => {
+        if (e.touches.length === 2) {
+          startDist = dist(e.touches[0], e.touches[1]);
+          startZoom = zoom;
+        } else if (e.touches.length === 1) {
+          panX = e.touches[0].clientX; panY = e.touches[0].clientY;
+          startL = stage.scrollLeft; startT = stage.scrollTop;
+        }
+      }, { passive: true });
+
+      stage.addEventListener("touchmove", e => {
+        if (e.touches.length === 2 && startDist > 0) {
+          e.preventDefault();
+          setZoom(startZoom * (dist(e.touches[0], e.touches[1]) / startDist));
+        } else if (e.touches.length === 1) {
+          stage.scrollLeft = startL - (e.touches[0].clientX - panX);
+          stage.scrollTop = startT - (e.touches[0].clientY - panY);
+        }
+      }, { passive: false });
+
+      stage.addEventListener("touchend", e => {
+        if (e.touches.length < 2) startDist = 0;
+      }, { passive: true });
+    }
+
+    function doLogin(e) {
+      e.preventDefault();
+      const reg = document.getElementById("regInput").value.trim().toUpperCase();
+      const pass = document.getElementById("passInput").value.trim();
+      const acc = ACCOUNTS.find(a => a.reg === reg && a.pass === pass);
+      if (!acc) {
+        const err = document.getElementById("loginErr");
+        err.textContent = "Invalid Registration ID or Passcode.";
+        err.classList.remove("hidden");
+        return;
+      }
+      session = { reg: acc.reg, role: acc.role };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      applyRole(); renderHub(); openPage("mainPage");
+    }
+
+    function logout() {
+      session = null; localStorage.removeItem(SESSION_KEY);
+      applyRole(); openPage("loginPage");
+    }
+
+    function applyRole() {
+      const isAdmin = session && session.role === "admin";
+      document.getElementById("rolePill").textContent = isAdmin ? "ADMIN" : "VIEW";
+      document.getElementById("sessionInfo").textContent = session ? `${session.reg} • Hamza Khan Lineage` : "Guest";
+      document.getElementById("settingsMeta").textContent = session ? `${session.reg} • ${members.length} members saved` : "Not signed in";
+      document.getElementById("hubAddBtn").classList.toggle("hidden", !isAdmin);
+      document.getElementById("hudAddBtn").classList.toggle("hidden", !isAdmin);
+      document.getElementById("setImportRow").classList.toggle("hidden", !isAdmin);
+      document.querySelectorAll(".admin-only").forEach(el => el.classList.toggle("hidden", !isAdmin));
+    }
+
+    function getDepth(id, seen = new Set()) {
+      if (seen.has(id)) return 1;
+      seen.add(id);
+      const kids = members.filter(m => m.parentId === id);
+      return kids.length ? 1 + Math.max(...kids.map(k => getDepth(k.id, seen))) : 1;
+    }
+
+    function renderHub() {
+      document.getElementById("stTotal").textContent = members.length;
+      document.getElementById("stMale").textContent = members.filter(m => m.gender !== "female").length;
+      document.getElementById("stFemale").textContent = members.filter(m => m.gender === "female").length;
+      const roots = members.filter(m => !m.parentId);
+      document.getElementById("stGen").textContent = roots.length ? Math.max(...roots.map(r => getDepth(r.id))) : 0;
+
+      const isAdmin = session && session.role === "admin";
+      const allBox = `
+        <div class="branch-box all-box" onclick="openBranchTree('all')">
+          <div>
+            <div class="branch-name">مکمل خاندان کا شجرہ (Complete Family Tree)</div>
+            <div class="branch-sub">Khasta Gul Baba • ${members.length} Total Members</div>
+          </div>
+          <div class="branch-actions" onclick="event.stopPropagation()">
+            <button class="btn btn-gold" onclick="openBranchTree('all')">Open Full Tree</button>
+            ${isAdmin ? `<button class="btn btn-soft" onclick="openForm('root')">+ Add Member</button>` : ""}
+          </div>
+        </div>
+      `;
+
+      const boxes = BRANCH_BOXES.map(b => {
+        const count = countDescendants(b.id);
+        return `
+          <div class="branch-box" style="--box-color:${b.color};--box-bg:${b.bg};" onclick="openBranchTree('${b.id}')">
+            <div>
+              <div class="branch-name" style="color:${b.color};">${b.title}</div>
+              <div class="branch-sub">${count} members in this branch</div>
+            </div>
+            <div class="branch-actions" onclick="event.stopPropagation()">
+              <button class="btn btn-primary" style="background:${b.color};" onclick="openBranchTree('${b.id}')">Open Page</button>
+              ${isAdmin ? `<button class="btn btn-soft" onclick="openForm('${b.id}')">+ Add</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("branchBoxes").innerHTML = allBox + boxes;
+    }
+
+    function renderSearch() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const box = document.getElementById("searchResults");
+      if (!q) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+      const hits = members.filter(m => [m.name, m.wives, m.sisters, m.loc, m.prevLoc, m.birthPlace, m.marriageDate, m.job, m.phone, m.notes, m.dob, m.dod].join(" ").toLowerCase().includes(q));
+      box.classList.remove("hidden");
+      box.innerHTML = hits.length
+        ? hits.map(m => `
+            <div class="branch-box" onclick="openProfile('${m.id}')">
+              <div style="display:flex;gap:10px;align-items:center;">
+                <img class="avatar" style="margin:0;width:48px;height:48px;" src="${avatar(m)}" />
+                <div><b>${m.name}</b><div class="branch-sub">${m.loc || m.status || "Member"}</div></div>
+              </div>
+            </div>
+          `).join("")
+        : `<div class="branch-sub">No matching member found.</div>`;
+    }
+
+    function openBranchTree(branchId) {
+      activeBranch = branchId;
+      activeBranchRoot = branchId === "all" ? "root" : branchId;
+      const meta = BRANCH_BOXES.find(b => b.id === branchId);
+      document.getElementById("treeTitle").textContent = branchId === "all" ? "Complete Family Tree" : (meta ? meta.title : "Branch Tree");
+      openPage("treePage");
+    }
+
+    function setZoom(val) { zoom = Math.min(1.25, Math.max(0.22, +Number(val).toFixed(2))); applyZoom(); }
+    function zoomBy(d) { setZoom(zoom + d); }
+    function resetZoom() { setZoom(1); }
+
+    function fitTreeToScreen() {
+      const stage = document.getElementById("treeStage");
+      const z = document.getElementById("treeZoom");
+      z.style.transform = "scale(1)";
+      const naturalW = z.scrollWidth || 800;
+      const availW = Math.max(320, stage.clientWidth - 36);
+      const best = Math.min(1, Math.max(0.24, availW / naturalW));
+      setZoom(best);
+      stage.scrollLeft = Math.max(0, (stage.scrollWidth - stage.clientWidth) / 2);
+      stage.scrollTop = 0;
+    }
+
+    function applyZoom() {
+      const pct = Math.round(zoom * 100);
+      const z = document.getElementById("treeZoom");
+      const c = document.getElementById("treeCanvas");
+      z.style.transform = `scale(${zoom})`;
+      const rect = z.getBoundingClientRect();
+      c.style.height = Math.max(520, Math.ceil(rect.height + 56)) + "px";
+      document.getElementById("hudZoomLabel").textContent = pct + "%";
+    }
+
+    function toggleNode(id) { expanded.has(id) ? expanded.delete(id) : expanded.add(id); renderTree(); fitTreeToScreen(); }
+
+    function getBranchPalette(m, branchIdx = 0) {
+      const meta = BRANCH_BOXES.find(b => b.id === m.id || b.id === m.parentId);
+      if (meta) return { color: meta.color, bg: meta.bg };
+      const palette = [
+        { color: "#0f7648", bg: "#eefaf3" },
+        { color: "#1d4ed8", bg: "#eff6ff" },
+        { color: "#b45309", bg: "#fffbeb" },
+        { color: "#7e22ce", bg: "#faf5ff" },
+        { color: "#be123c", bg: "#fff1f2" }
+      ];
+      return palette[branchIdx % palette.length];
+    }
+
+    function renderNode(m, isRoot = false, branchIdx = 0) {
+      const kids = members.filter(k => k.parentId === m.id);
+      const isOpen = expanded.has(m.id);
+      const isAdmin = session && session.role === "admin";
+      const pal = getBranchPalette(m, branchIdx);
+      const styleAttr = isRoot ? "" : `style="--branch-color:${pal.color};--branch-bg:${pal.bg};"`;
+      const card = `
+        <div class="node-card ${isRoot ? "root" : ""}" ${styleAttr} onclick="openProfile('${m.id}')">
+          <img class="avatar" src="${avatar(m)}" alt="${m.name}" />
+          <div class="node-name">${m.name}</div>
+          <div class="node-meta">${kids.length ? kids.length + " kids" : (m.status || "Alive")}</div>
+          <div class="node-actions" onclick="event.stopPropagation()">
+            <button class="btn btn-soft" onclick="openProfile('${m.id}')">View</button>
+            ${kids.length ? `<button class="btn btn-outline" onclick="toggleNode('${m.id}')">${isOpen ? "Hide" : "Tree"}</button>` : ""}
+            ${isAdmin ? `<button class="btn btn-gold" onclick="openForm('${m.id}')">+ Child</button>` : ""}
+            ${isAdmin ? `<button class="btn btn-primary" onclick="openEditById('${m.id}')">Edit</button>` : ""}
+            ${isAdmin ? `<button class="btn btn-danger" onclick="deleteById('${m.id}')">Del</button>` : ""}
+          </div>
+        </div>
+      `;
+      if (!kids.length || !isOpen) return `<li ${styleAttr}>${card}</li>`;
+      return `<li ${styleAttr}>${card}<ul>${kids.map((k, i) => renderNode(k, false, m.parentId === "root" ? branchIdx : (branchIdx + i))).join("")}</ul></li>`;
+    }
+
+    function renderTree() {
+      const rootNode = activeBranch === "all"
+        ? members.find(m => m.id === "root") || members.find(m => !m.parentId)
+        : members.find(m => m.id === activeBranch);
+      if (!rootNode) return;
+      document.getElementById("treeZoom").innerHTML = `<ul class="tree">${renderNode(rootNode, true, 0)}</ul>`;
+      requestAnimationFrame(applyZoom);
+    }
+
+    function savePictureHd() {
+      const el = document.getElementById("treeZoom");
+      const rect = el.getBoundingClientRect();
+      const w = Math.max(900, Math.ceil(rect.width * 1.6));
+      const h = Math.max(560, Math.ceil(rect.height * 1.6));
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
+        <rect width="100%" height="100%" fill="#f3f7f4"/>
+        <foreignObject width="100%" height="100%">
+          <div xmlns="http://www.w3.org/1999/xhtml" style="transform:scale(1.6);transform-origin:top left;">${el.innerHTML}</div>
+        </foreignObject>
+      </svg>`;
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#f3f7f4"; ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0);
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = `hk-family-tree-${activeBranch}-hd.png`;
+        a.click();
+        showToast("HD Picture Saved");
+      };
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function openProfile(id) {
+      const m = members.find(x => x.id === id);
+      if (!m) return;
+      selectedId = id;
+      const parent = members.find(p => p.id === m.parentId);
+      const mother = members.find(p => p.id === m.motherId);
+      const spouse = members.find(p => p.id === m.spouseId) || members.find(p => p.spouseId === m.id);
+      const kids = getChildren(m.id);
+      const boys = kids.filter(k => k.gender !== "female").length;
+      const girls = kids.filter(k => k.gender === "female").length;
+      const kidsList = kids.length ? kids.map(k => `${k.name} (${k.gender === "female" ? "Daughter" : "Son"})`).join(", ") : "None";
+
+      document.getElementById("pAvatar").src = avatar(m);
+      document.getElementById("pName").textContent = m.name;
+      document.getElementById("pSub").textContent = `${m.gender === "female" ? "Female" : "Male"} • ${m.status || "Alive"}`;
+      document.getElementById("pKidsSummary").innerHTML = `
+        <div class="kid-stat"><b>${kids.length}</b><span>Total Children</span></div>
+        <div class="kid-stat"><b>${boys}</b><span>Sons (بیٹے)</span></div>
+        <div class="kid-stat"><b>${girls}</b><span>Daughters (بیٹیاں)</span></div>
+      `;
+      document.getElementById("pBody").innerHTML = `
+        <div class="detail-box"><small>Life Status</small>${m.status || "Alive"}</div>
+        <div class="detail-box"><small>Date of Birth</small>${m.dob || "—"}</div>
+        <div class="detail-box"><small>Date of Death</small>${m.dod || (m.status === "Late (Marhoom)" ? "Recorded" : "Alive")}</div>
+        <div class="detail-box"><small>Marriage Date</small>${m.marriageDate || "—"}</div>
+        <div class="detail-box"><small>Birth Place</small>${m.birthPlace || "—"}</div>
+        <div class="detail-box"><small>Previously Lived In</small>${m.prevLoc || "—"}</div>
+        <div class="detail-box"><small>Now Lives In</small>${m.loc || "—"}</div>
+        <div class="detail-box"><small>Spouse Link</small>${spouse ? spouse.name : "—"}</div>
+        <div class="detail-box"><small>Mother / Cousin Link</small>${mother ? mother.name : "—"}</div>
+        <div class="detail-box"><small>Parent Lineage</small>${parent ? parent.name : "Root"}</div>
+        <div class="detail-box"><small>Occupation</small>${m.job || "—"}</div>
+        <div class="detail-box"><small>Phone</small>${m.phone || "—"}</div>
+        <div class="detail-box full"><small>Wife / Wives</small>${m.wives || "—"}</div>
+        <div class="detail-box full"><small>Sisters</small>${m.sisters || "—"}</div>
+        <div class="detail-box full"><small>Children Names</small>${kidsList}</div>
+        <div class="detail-box full"><small>Notes</small>${m.notes || "—"}</div>
+        ${m.wifePhoto ? `<div class="detail-box full" style="text-align:center;"><small>Wife Photo</small><img src="${m.wifePhoto}" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);margin-top:4px;" /></div>` : ""}
+      `;
+      applyRole();
+      document.getElementById("profileModal").classList.add("open");
+    }
+
+    function toggleDeathField() {
+      document.getElementById("deathWrap").classList.toggle("hidden", document.getElementById("fStatus").value !== "Late (Marhoom)");
+    }
+
+    function fillFormSelects(excludeId, parentId, spouseId, motherId) {
+      const ps = document.getElementById("fParent");
+      ps.innerHTML = "";
+      members.filter(m => m.id !== excludeId).forEach(m => {
+        const op = document.createElement("option");
+        op.value = m.id; op.textContent = m.name;
+        if (m.id === parentId) op.selected = true;
+        ps.appendChild(op);
+      });
+
+      const ss = document.getElementById("fSpouse");
+      ss.innerHTML = `<option value="">None (No Spouse Link)</option>`;
+      const sm = document.getElementById("fMother");
+      sm.innerHTML = `<option value="">None (No Cousin Mother Link)</option>`;
+      members.filter(m => m.id !== excludeId).forEach(m => {
+        const os = document.createElement("option");
+        os.value = m.id; os.textContent = m.name;
+        if (m.id === spouseId) os.selected = true;
+        ss.appendChild(os);
+
+        const om = document.createElement("option");
+        om.value = m.id; om.textContent = m.name;
+        if (m.id === motherId) om.selected = true;
+        sm.appendChild(om);
+      });
+    }
+
+    function openForm(parentId) {
+      document.getElementById("fId").value = "";
+      ["fName","fDob","fDod","fMarriageDate","fBirthPlace","fPrevLoc","fWives","fSisters","fLoc","fJob","fPhone","fNotes","fPhoto","fWifePhoto"].forEach(id => document.getElementById(id).value = "");
+      document.getElementById("fGender").value = parentId === "sisters" ? "female" : "male";
+      document.getElementById("fStatus").value = "Alive";
+      toggleDeathField();
+      document.getElementById("formTitle").textContent = "Add Family Member";
+      fillFormSelects("", parentId || activeBranchRoot || "root", "", "");
+      document.getElementById("formScreen").classList.remove("hidden");
+    }
+
+    function closeFormScreen() { document.getElementById("formScreen").classList.add("hidden"); }
+    function addChildFromProfile() { const pid = selectedId; closeModal("profileModal"); openForm(pid); }
+    function editFromProfile() { const id = selectedId; closeModal("profileModal"); openEditById(id); }
+
+    function openEditById(id) {
+      const m = members.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById("fId").value = m.id;
+      document.getElementById("fName").value = m.name;
+      document.getElementById("fGender").value = m.gender || "male";
+      document.getElementById("fDob").value = m.dob || "";
+      document.getElementById("fStatus").value = m.status || "Alive";
+      document.getElementById("fDod").value = m.dod || "";
+      toggleDeathField();
+      document.getElementById("fMarriageDate").value = m.marriageDate || "";
+      document.getElementById("fBirthPlace").value = m.birthPlace || "";
+      document.getElementById("fPrevLoc").value = m.prevLoc || "";
+      document.getElementById("fWives").value = m.wives || "";
+      document.getElementById("fSisters").value = m.sisters || "";
+      document.getElementById("fLoc").value = m.loc || "";
+      document.getElementById("fJob").value = m.job || "";
+      document.getElementById("fPhone").value = m.phone || "";
+      document.getElementById("fNotes").value = m.notes || "";
+      document.getElementById("formTitle").textContent = "Edit Member";
+      fillFormSelects(m.id, m.parentId || "root", m.spouseId || "", m.motherId || "");
+      document.getElementById("formScreen").classList.remove("hidden");
+    }
+
+    function deleteFromProfile() { const id = selectedId; closeModal("profileModal"); deleteById(id); }
+    async function deleteById(id) {
+      if (!id || !confirm("Delete this member?")) return;
+      members = members.filter(m => m.id !== id && m.parentId !== id);
+      await saveMembersSafe(); renderHub(); renderTree(); showToast("Deleted");
+    }
+
+    function readFile(file, maxSize = 320, quality = 0.72) {
+      return new Promise(res => {
+        if (!file) return res(null);
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            res(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => res(reader.result);
+          img.src = reader.result;
+        };
+        reader.onerror = () => res(null);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function saveMember(e) {
+      e.preventDefault();
+      if (!session || session.role !== "admin") return alert("Sign in as HK-ADMIN-2026.");
+      const id = document.getElementById("fId").value;
+      const old = members.find(m => m.id === id);
+      const photo = await readFile(document.getElementById("fPhoto").files[0], 320, 0.72);
+      const wifePhoto = await readFile(document.getElementById("fWifePhoto").files[0], 260, 0.68);
+      const status = document.getElementById("fStatus").value;
+      const spouseId = document.getElementById("fSpouse").value;
+
+      const rec = {
+        id: id || "m-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        parentId: document.getElementById("fParent").value,
+        motherId: document.getElementById("fMother").value,
+        spouseId,
+        name: document.getElementById("fName").value.trim(),
+        gender: document.getElementById("fGender").value,
+        dob: document.getElementById("fDob").value.trim(),
+        status,
+        dod: status === "Late (Marhoom)" ? document.getElementById("fDod").value.trim() : "",
+        marriageDate: document.getElementById("fMarriageDate").value.trim(),
+        birthPlace: document.getElementById("fBirthPlace").value.trim(),
+        prevLoc: document.getElementById("fPrevLoc").value.trim(),
+        wives: document.getElementById("fWives").value.trim(),
+        sisters: document.getElementById("fSisters").value.trim(),
+        loc: document.getElementById("fLoc").value.trim(),
+        job: document.getElementById("fJob").value.trim(),
+        phone: document.getElementById("fPhone").value.trim(),
+        notes: document.getElementById("fNotes").value.trim(),
+        photo: photo || (old ? old.photo : ""),
+        wifePhoto: wifePhoto || (old ? old.wifePhoto : "")
+      };
+
+      members = id ? members.map(m => m.id === id ? rec : m) : [...members, rec];
+      if (spouseId) members = members.map(m => m.id === spouseId ? { ...m, spouseId: rec.id } : m);
+      if (rec.parentId) expanded.add(rec.parentId);
+      if (rec.motherId) expanded.add(rec.motherId);
+      expanded.add(rec.id);
+      await saveMembersSafe();
+      closeFormScreen();
+      renderHub();
+      if (!document.getElementById("treePage").classList.contains("hidden")) { renderTree(); fitTreeToScreen(); }
+      showToast("Saved & Synced: " + rec.name);
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function exportProfilePdf() {
+      const m = members.find(x => x.id === selectedId);
+      if (!m) return;
+      const parent = members.find(p => p.id === m.parentId);
+      const kids = getChildren(m.id);
+      document.getElementById("printSheet").innerHTML = `
+        <h1 style="color:#093522;border-bottom:3px solid #c6952b;padding-bottom:6px;">HK Family Tree — Record</h1>
+        <img src="${avatar(m)}" style="width:86px;height:86px;border-radius:50%;object-fit:cover;border:2px solid #c6952b;margin:10px 0;" />
+        <p><b>Name:</b> ${m.name} | <b>Status:</b> ${m.status || "Alive"}</p>
+        <p><b>Born:</b> ${m.dob || "—"} | <b>Died:</b> ${m.dod || "—"} | <b>Married:</b> ${m.marriageDate || "—"}</p>
+        <p><b>Birth Place:</b> ${m.birthPlace || "—"} | <b>Before:</b> ${m.prevLoc || "—"} | <b>Now:</b> ${m.loc || "—"}</p>
+        <p><b>Parent:</b> ${parent ? parent.name : "Root"} | <b>Children:</b> ${kids.map(k => k.name).join(", ") || "None"}</p>
+        <p><b>Job:</b> ${m.job || "—"} | <b>Phone:</b> ${m.phone || "—"} | <b>Notes:</b> ${m.notes || "—"}</p>
+      `;
+      window.print();
+    }
+
+    function exportTreePdf() {
+      const rows = members.map(m => {
+        const parent = members.find(p => p.id === m.parentId);
+        const kids = getChildren(m.id);
+        return `<tr>
+          <td style="border:1px solid #ccc;padding:6px;">${m.name}</td>
+          <td style="border:1px solid #ccc;padding:6px;">${m.status || "Alive"}</td>
+          <td style="border:1px solid #ccc;padding:6px;">${kids.length}</td>
+          <td style="border:1px solid #ccc;padding:6px;">${m.loc || "—"}</td>
+          <td style="border:1px solid #ccc;padding:6px;">${parent ? parent.name : "Root"}</td>
+        </tr>`;
+      }).join("");
+      document.getElementById("printSheet").innerHTML = `
+        <h1 style="color:#093522;border-bottom:3px solid #c6952b;padding-bottom:6px;">HK Family Tree — Register</h1>
+        <table style="width:100%;border-collapse:collapse;margin-top:12px;font-size:11px;">
+          <thead><tr>
+            <th style="border:1px solid #ccc;padding:6px;">Name</th>
+            <th style="border:1px solid #ccc;padding:6px;">Status</th>
+            <th style="border:1px solid #ccc;padding:6px;">Children</th>
+            <th style="border:1px solid #ccc;padding:6px;">Now In</th>
+            <th style="border:1px solid #ccc;padding:6px;">Parent</th>
+          </tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+      window.print();
+    }
+
+    function exportJson() {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(members, null, 2)], { type: "application/json" }));
+      a.download = "hk-family-tree-backup-v18.json";
+      a.click();
+    }
+
+    function importJson(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = async () => {
+        try {
+          const data = JSON.parse(r.result);
+          if (!Array.isArray(data)) throw new Error();
+          members = mergeLists(members, data); await saveMembersSafe(); renderHub(); showToast("Merged & Restored");
+        } catch { alert("Invalid JSON file."); }
+      };
+      r.readAsText(f);
+    }
+  </script>
 </body>
 </html>
